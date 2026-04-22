@@ -7,7 +7,7 @@
       "name": "sot-schema",
       "status": "completed",
       "started_at": "2026-04-22T14:37:55+0900",
-      "completed_at": "2026-04-22T15:30:00+0900",
+      "completed_at": "2026-04-22T14:46:56+0900",
       "summary": "SOT schema.yml + example.yml 검증 통과, sot_validate.py(schema+cross-ref) 및 module_contract_check.py 실제 구현 완료"
     },
     {
