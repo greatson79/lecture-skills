@@ -1,11 +1,181 @@
 meta:
-  title: "GA4 도입 워크숍 — 마케팅팀"
-  status: phase_a_ready
+  title: "마케팅 실무자용 GA4 도입 90분 워크숍"
+  status: phase_d_complete
   duration_min: 90
-intake: {}
-design: {}
-research: {}
-spine: {}
-content: {}
+
+intake:
+  audience:
+    role: "마케팅 실무자"
+    level: intermediate
+    count: 12
+    prior_knowledge: "UA(Universal Analytics) 기본 사용 경험 있음. GA4는 계정만 생성한 상태."
+    motivation: "UA 종료 후 GA4로 전환해야 하나 이벤트 기반 모델 이해 부족"
+  duration:
+    total_min: 90
+    sessions: []
+  format: offline
+  constraints:
+    - "프로젝터 있음"
+    - "인터넷 있음"
+  deliverables:
+    - "교안"
+    - "큐시트"
+    - "qa-guide"
+    - "prep-guide"
+    - "슬라이드"
+    - "핸드아웃"
+    - "워크시트"
+    - "복습과제"
+
+design:
+  outcomes:
+    - id: O1
+      statement: "GA4 이벤트 모델의 구조(이벤트·파라미터·사용자 속성)를 설명할 수 있다"
+      bloom: understand
+      evidence_refs: [A1, ACT1]
+    - id: O2
+      statement: "본인 업무 맥락에서 맞춤 이벤트 3개를 GA4 스키마로 설계할 수 있다"
+      bloom: apply
+      evidence_refs: [ACT1, A2]
+    - id: O3
+      statement: "GA4 보고서에서 이벤트 데이터를 해석하여 마케팅 의사결정에 활용할 수 있다"
+      bloom: analyze
+      evidence_refs: [ACT2, A3]
+  assessments:
+    - id: A1
+      type: quiz
+      targets: [O1]
+      description: "GA4 이벤트 구성요소 3가지를 단답형으로 작성"
+    - id: A2
+      type: peer_review
+      targets: [O2]
+      description: "팀원이 설계한 이벤트 스키마를 상호 평가"
+    - id: A3
+      type: observation
+      targets: [O3]
+      description: "데모 보고서에서 인사이트 1개를 도출하는 과정 관찰"
+    - id: ACT1
+      type: practice
+      targets: [O1, O2]
+      description: "본인 업무 이벤트 3개를 GA4 naming convention으로 재설계"
+    - id: ACT2
+      type: practice
+      targets: [O3]
+      description: "샘플 GA4 보고서에서 캠페인 성과 인사이트 도출"
+  moves:
+    - id: M1
+      type: lecture
+      serves: [O1]
+      minutes: 15
+    - id: M2
+      type: worked_example
+      serves: [O1, O2]
+      minutes: 10
+    - id: M3
+      type: practice
+      serves: [O2]
+      minutes: 25
+    - id: M4
+      type: lecture
+      serves: [O3]
+      minutes: 10
+    - id: M5
+      type: practice
+      serves: [O3]
+      minutes: 15
+
+research:
+  evidence_pack:
+    - id: E1
+      type: stat
+      content: "B2B 마케팅팀의 63%가 GA4 이벤트 설계에서 naming convention 문제를 보고 (Gartner 2025)"
+      source: "https://www.gartner.com/en/marketing/research/ga4-adoption-2025"
+      year: 2025
+      relevance: [O2]
+    - id: E2
+      type: case
+      content: "이커머스 A사는 맞춤 이벤트 도입 후 전환 추적 정확도 40% 향상"
+      source: "https://blog.google/products/marketingplatform/analytics/ga4-success-stories/"
+      year: 2025
+      relevance: [O2, O3]
+    - id: E3
+      type: faq
+      content: "UA 목표(Goal)와 GA4 전환 이벤트(Conversion Event)의 차이점은?"
+      source: "https://support.google.com/analytics/answer/12028236"
+      year: 2024
+      relevance: [O1]
+    - id: E4
+      type: counter
+      content: "GA4 이벤트 과다 설계 시 보고서 복잡도 증가 — 핵심 이벤트 10개 이내 권장"
+      source: "https://measureschool.com/ga4-event-best-practices/"
+      year: 2025
+      relevance: [O2]
+    - id: E5
+      type: citation
+      content: "이벤트 기반 분석은 사용자 여정의 미시적 행동을 포착하여 세션 기반 모델의 한계를 극복한다 (Kaushik 2024)"
+      source: "https://www.kaushik.net/avinash/event-driven-analytics/"
+      year: 2024
+      relevance: [O1, O3]
+
+spine:
+  total_min: 90
+  blocks:
+    - id: B1
+      start_min: 0
+      duration_min: 5
+      type: opening
+      slide_slots: [1, 2]
+      activity_ref: null
+      checkpoint: "출석 확인, 와이파이 연결"
+    - id: B2
+      start_min: 5
+      duration_min: 15
+      type: body
+      slide_slots: [3, 4, 5, 6]
+      activity_ref: null
+      checkpoint: null
+    - id: B3
+      start_min: 20
+      duration_min: 10
+      type: body
+      slide_slots: [7, 8]
+      activity_ref: null
+      checkpoint: "퀴즈 A1 실시"
+    - id: B4
+      start_min: 30
+      duration_min: 25
+      type: activity
+      slide_slots: [9]
+      activity_ref: ACT1
+      checkpoint: "타이머 20분"
+    - id: B5
+      start_min: 55
+      duration_min: 5
+      type: break
+      slide_slots: []
+      activity_ref: null
+      checkpoint: "휴식 안내"
+    - id: B6
+      start_min: 60
+      duration_min: 10
+      type: body
+      slide_slots: [10, 11]
+      activity_ref: null
+      checkpoint: null
+    - id: B7
+      start_min: 70
+      duration_min: 15
+      type: activity
+      slide_slots: [12]
+      activity_ref: ACT2
+      checkpoint: "타이머 12분"
+    - id: B8
+      start_min: 85
+      duration_min: 5
+      type: close
+      slide_slots: [13, 14]
+      activity_ref: null
+      checkpoint: "과제 안내, 설문 링크"
+
 artifacts: {}
 validation: {}
