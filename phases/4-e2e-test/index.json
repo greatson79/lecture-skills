@@ -29,7 +29,8 @@
     {
       "step": 3,
       "name": "issue-log-and-refinement",
-      "status": "pending"
+      "status": "pending",
+      "started_at": "2026-04-22T16:16:40+0900"
     }
   ],
   "created_at": "2026-04-22T16:08:38+0900"
