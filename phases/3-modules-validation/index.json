@@ -2,9 +2,29 @@
   "project": "lecture-design-v2-modular",
   "phase": "3-modules-validation",
   "steps": [
-    { "step": 0, "name": "phase-g-hard-rules", "status": "pending" },
-    { "step": 1, "name": "phase-g-instructor-walkthrough", "status": "pending" },
-    { "step": 2, "name": "phase-g-learner-walkthrough", "status": "pending" },
-    { "step": 3, "name": "phase-h-deliver", "status": "pending" }
-  ]
+    {
+      "step": 0,
+      "name": "phase-g-hard-rules",
+      "status": "completed",
+      "started_at": "2026-04-22T15:59:55+0900",
+      "completed_at": "2026-04-22T16:30:00+0900",
+      "summary": "phase-g-validate 모듈 완성: Hard Rules + G2/G3 병렬 워크스루 오케스트레이션"
+    },
+    {
+      "step": 1,
+      "name": "phase-g-instructor-walkthrough",
+      "status": "pending"
+    },
+    {
+      "step": 2,
+      "name": "phase-g-learner-walkthrough",
+      "status": "pending"
+    },
+    {
+      "step": 3,
+      "name": "phase-h-deliver",
+      "status": "pending"
+    }
+  ],
+  "created_at": "2026-04-22T15:59:55+0900"
 }
