@@ -1,0 +1,252 @@
+meta:
+  title: "GA4 이벤트 설계 실무 워크숍"
+  slug: "2026-05-ga4-workshop"
+  duration_min: 90
+  status: phase_h_complete
+  previous_status: phase_g_complete
+
+intake:
+  audience:
+    role: "마케팅 실무자"
+    level: intermediate
+    count: 12
+    prior_knowledge: "UA 경험 있음, GA4 전환 후 이벤트 설계 혼란 상태"
+    motivation: "실무에 GA4 이벤트를 바로 적용하고 싶음"
+  duration:
+    total_min: 90
+    sessions: []
+  format: offline
+  constraints:
+    - "프로젝터 있음"
+    - "인터넷 있음"
+    - "노트북 1인 1대"
+  deliverables:
+    - "교안"
+    - "핸드아웃"
+    - "슬라이드"
+    - "큐시트"
+    - "복습과제"
+    - "Q&A 대응집"
+    - "강의자 준비 가이드"
+
+design:
+  outcomes:
+    - id: O1
+      statement: "GA4 기본 이벤트 구조(이벤트명/파라미터)를 업무 맥락에서 설계할 수 있다"
+      bloom: apply
+      evidence_refs: [A1, ACT1]
+    - id: O2
+      statement: "naming convention 원칙을 적용하여 팀 표준 이벤트 목록을 작성할 수 있다"
+      bloom: apply
+      evidence_refs: [A2, ACT1]
+    - id: O3
+      statement: "GA4 디버그뷰를 사용해 이벤트 발화를 확인할 수 있다"
+      bloom: apply
+      evidence_refs: [A3, ACT2]
+  assessments:
+    - id: A1
+      type: quiz
+      targets: [O1]
+      description: "GA4 이벤트 구성요소 3가지 단답형"
+    - id: A2
+      type: activity_output
+      targets: [O2]
+      description: "팀별 표준 이벤트 목록 초안 제출"
+    - id: A3
+      type: activity_output
+      targets: [O3]
+      description: "디버그뷰 캡처 + 이벤트 확인 체크리스트"
+  moves:
+    - id: M1
+      type: lecture
+      serves: [O1]
+      minutes: 20
+    - id: M2
+      type: worked_example
+      serves: [O1, O2]
+      minutes: 15
+    - id: M3
+      type: practice
+      serves: [O2, O3]
+      minutes: 30
+
+spine:
+  total_min: 90
+  blocks:
+    - id: B1
+      start_min: 0
+      duration_min: 5
+      type: opening
+      slide_slots: [1, 2]
+      activity_ref: null
+      checkpoint: "출석 확인, 노트북 열기"
+    - id: B2
+      start_min: 5
+      duration_min: 20
+      type: body
+      slide_slots: [3, 4, 5, 6, 7, 8]
+      activity_ref: null
+      checkpoint: null
+    - id: B3
+      start_min: 25
+      duration_min: 15
+      type: body
+      slide_slots: [9, 10, 11, 12]
+      activity_ref: null
+      checkpoint: "O1 퀴즈 (3분)"
+    - id: B4
+      start_min: 40
+      duration_min: 30
+      type: activity
+      slide_slots: [13]
+      activity_ref: ACT1
+      checkpoint: "팀 발표 2팀"
+    - id: B5
+      start_min: 70
+      duration_min: 15
+      type: activity
+      slide_slots: [14, 15]
+      activity_ref: ACT2
+      checkpoint: "디버그뷰 확인 완료"
+    - id: B6
+      start_min: 85
+      duration_min: 5
+      type: closing
+      slide_slots: [16, 17]
+      activity_ref: null
+      checkpoint: "복습과제 안내"
+
+content:
+  glossary:
+    "이벤트": "GA4에서 사용자 행동을 기록하는 단위"
+    "파라미터": "이벤트에 첨부되는 추가 정보 키-값 쌍"
+    "디버그뷰": "GA4 실시간 이벤트 발화 확인 도구"
+    "naming convention": "이벤트명 작성 규칙 (snake_case, 동사_목적어)"
+  slides:
+    - id: S1
+      block_ref: B1
+      outcome_refs: []
+      title: "오늘 90분으로 무엇을 얻어가나"
+      body:
+        - "GA4 이벤트 구조 이해 → 설계 → 검증"
+        - "팀 표준 이벤트 목록 초안 완성"
+      visuals: ["오늘 흐름 타임라인 다이어그램"]
+      script:
+        opening: "노트북 켜시고, GA4 속성 하나 열어두세요."
+        core: "90분 후 여러분은 실제 업무 이벤트를 GA4에 맞게 재설계하고, 디버그뷰로 확인까지 해보실 겁니다."
+        analogy: null
+        transition: "먼저 왜 GA4 이벤트가 UA와 다른지부터 짚고 가겠습니다."
+    - id: S3
+      block_ref: B2
+      outcome_refs: [O1]
+      title: "UA vs GA4 — 데이터 모델의 근본적 차이"
+      body:
+        - "UA: 세션 → 페이지뷰 → 이벤트 (계층)"
+        - "GA4: 모든 것이 이벤트 (플랫)"
+        - "이벤트명 + 파라미터로 모든 행동 표현"
+      visuals: ["UA 계층 vs GA4 플랫 모델 비교도"]
+      script:
+        opening: "UA 쓰셨던 분들, 이 다이어그램 보시면 '아, 그래서 그랬구나' 하실 겁니다."
+        core: "UA에서 '이벤트 카테고리/액션/레이블'로 쪼개던 것을 GA4에서는 이벤트명 하나에 파라미터로 다 담습니다."
+        analogy: "엑셀로 치면 UA는 시트를 여러 개 쪼개놓은 것, GA4는 하나의 테이블에 컬럼으로 다 넣는 것입니다."
+        transition: "그럼 이 이벤트를 어떻게 설계하는지, 구체적 구조를 봅시다."
+  activities:
+    - id: ACT1
+      block_ref: B4
+      goal: "본인 팀 업무의 핵심 이벤트 3개를 GA4 스키마로 재설계하고 naming convention 적용"
+      duration_min: 30
+      raw_min: 25
+      materials:
+        - "워크시트 A (이벤트 설계 템플릿)"
+        - "포스트잇 (팀 발표용)"
+        - "GA4 naming convention 카드 (핸드아웃 p.3)"
+      steps:
+        - "(2분) 강사가 예시 이벤트 1개 실시간 설계"
+        - "(8분) 개인: 본인 업무 이벤트 3개 선정 + 파라미터 정의"
+        - "(15분) 팀 3인 1조: 교차 피드백 + naming convention 검토"
+        - "(5분) 팀별 대표 이벤트 1개 발표 (2팀 선정)"
+      contingency: "시간 부족 시 발표 1팀으로 축소. 개인 작업 시간 확보 우선."
+    - id: ACT2
+      block_ref: B5
+      goal: "GA4 디버그뷰에서 자신이 설계한 이벤트 발화 확인"
+      duration_min: 15
+      raw_min: 12
+      materials:
+        - "노트북 (1인 1대)"
+        - "GA4 테스트 속성 접근 권한"
+        - "워크시트 B (디버그뷰 체크리스트)"
+      steps:
+        - "(2분) 디버그뷰 활성화 방법 시연"
+        - "(10분) 개인: 이벤트 발화 → 디버그뷰 확인 → 체크리스트 작성"
+        - "(3분) 확인 완료자 손 들기, 막힌 사람 Q&A"
+      contingency: "GA4 접근 불가 시 강사 화면 공유로 대체. 체크리스트는 시뮬레이션으로 진행."
+
+artifacts:
+  slides_pptx: "output/2026-05-ga4-workshop/슬라이드.pptx"
+  instructor_docx: "output/2026-05-ga4-workshop/교안.docx"
+  handout_docx: "output/2026-05-ga4-workshop/핸드아웃.docx"
+  worksheet_docx: "output/2026-05-ga4-workshop/워크시트.docx"
+  cuesheet_docx: "output/2026-05-ga4-workshop/큐시트.docx"
+  assignment_docx: "output/2026-05-ga4-workshop/복습과제.docx"
+  qa_guide_docx: "output/2026-05-ga4-workshop/qa-guide.docx"
+  prep_guide_docx: "output/2026-05-ga4-workshop/prep-guide.docx"
+
+validation:
+  hard_rules:
+    - rule_id: 1
+      name: time_sum
+      status: pass
+      detail: "90 min (target 90 ± 5)"
+    - rule_id: 2
+      name: outcome_coverage
+      status: pass
+      detail: "3 outcomes, all covered"
+    - rule_id: 3
+      name: bullet_count
+      status: pass
+      detail: "max 3 bullets"
+    - rule_id: 4
+      name: activity_5elements
+      status: pass
+      detail: "2 activities, all 5 elements present"
+    - rule_id: 5
+      name: term_consistency
+      status: pass
+      detail: "4 glossary terms consistent across 7 files"
+    - rule_id: 6
+      name: activity_buffer
+      status: pass
+      detail: "ACT1: 30 >= 25*1.2=30 OK, ACT2: 15 >= 12*1.2=14.4 OK"
+  g2_instructor:
+    issues:
+      - location: "교안 S3 script.transition"
+        type: unclear_transition
+        description: "S3에서 S4로 넘어가는 전환 문장이 너무 짧아 청중의 시선 전환이 어색할 수 있음"
+        severity: low
+      - location: "큐시트 B4 40분 지점"
+        type: stumbling_point
+        description: "ACT1 시작 전 팀 구성(3인 1조) 시간이 큐시트에 명시되지 않아 강사가 즉흥적으로 처리해야 함"
+        severity: medium
+      - location: "교안 S3 script.analogy"
+        type: missing_fallback
+        description: "엑셀 비유를 청중이 모를 경우를 대비한 fallback 문장 없음"
+        severity: low
+  g3_learner:
+    persona: "마케팅 3년차, UA 경험 있으나 GA4 전환 후 이벤트 설계 미경험 실무자"
+    confusion_points:
+      - location: "슬라이드 S3"
+        type: undefined_term
+        description: "파라미터(parameter)가 처음 등장할 때 별도 정의 슬라이드 없이 바로 사용됨"
+        severity: high
+      - location: "워크시트 A 2번 항목"
+        type: unclear_instruction
+        description: "'파라미터 정의' 칸에 어떤 형식으로 써야 하는지 예시가 없어 빈칸으로 남길 가능성"
+        severity: medium
+      - location: "슬라이드 S3"
+        type: overloaded_slide
+        description: "UA vs GA4 비교가 한 슬라이드에 모여있어 처음 보는 학습자는 어디를 먼저 봐야 할지 혼란"
+        severity: medium
+      - location: "핸드아웃 p.3 naming convention 카드"
+        type: missing_context
+        description: "snake_case 규칙이 왜 필요한지 이유 없이 규칙만 나열되어 납득 없이 암기해야 하는 느낌"
+        severity: low

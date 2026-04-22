@@ -4,7 +4,6 @@ prerequisite_status: phase_a_ready
 reads_sot:
   - meta
 writes_sot:
-  - meta
   - intake
 invokes_agents: []
 parallel_execution: false
