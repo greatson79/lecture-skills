@@ -21,7 +21,10 @@
     {
       "step": 2,
       "name": "phase-g-learner-walkthrough",
-      "status": "pending"
+      "status": "completed",
+      "started_at": "2026-04-22T16:04:11+0900",
+      "completed_at": "2026-04-22T16:08:00+0900",
+      "summary": "G3 학습자 워크스루 에이전트 브리핑+persona-design+examples 완성"
     },
     {
       "step": 3,

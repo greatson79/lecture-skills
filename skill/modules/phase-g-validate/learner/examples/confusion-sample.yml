@@ -1,0 +1,15 @@
+g3_learner:
+  persona: "마케팅 실무 1년차, GA4 미경험"
+  confusion_points:
+    - location: "슬라이드 12"
+      description: "'dimension'이 처음 등장. 핸드아웃 용어집에도 없음."
+      severity: high
+    - location: "워크시트 활동 2"
+      description: "이벤트 3개 선정 지시가 있는데 어떤 기준으로 선정하는지 안 나옴."
+      severity: medium
+    - location: "슬라이드 18"
+      description: "앞 슬라이드와 연결 없이 'conversion' 개념이 갑자기 등장."
+      severity: medium
+    - location: "핸드아웃 p.3"
+      description: "슬라이드 15에서 다룬 'event parameter' 예시가 핸드아웃에 없어 복습 불가."
+      severity: low
