@@ -11,85 +11,98 @@ Checks:
     - reads_sot and writes_sot reference valid SOT sections (per schema.yml)
 
 Exit codes:
-    0 — all contracts valid (or no modules found)
+    0 — all contracts valid
     1 — contract violation
 """
-import re
+from __future__ import annotations
+
 import sys
 from pathlib import Path
 
-try:
-    import yaml
-except ImportError:
-    print("ERROR: pyyaml required. Run: pip install pyyaml", file=sys.stderr)
-    sys.exit(1)
+import yaml
+
 
 ROOT = Path(__file__).resolve().parents[2]
-MODULES_DIR = ROOT / "skill" / "modules"
 SCHEMA_PATH = ROOT / "skill" / "sot" / "schema.yml"
+MODULES_DIR = ROOT / "skill" / "modules"
 
-REQUIRED_KEYS = ["module_id", "prerequisite_status", "reads_sot", "writes_sot", "on_complete"]
+REQUIRED_KEYS = {"module_id", "prerequisite_status", "reads_sot", "writes_sot", "on_complete"}
 
 
-def get_sot_sections() -> set[str]:
+def load_sot_sections() -> set[str]:
     if not SCHEMA_PATH.exists():
+        print(f"WARNING: schema not found at {SCHEMA_PATH}", file=sys.stderr)
         return set()
     with open(SCHEMA_PATH, encoding="utf-8") as f:
         schema = yaml.safe_load(f)
     return set(schema.get("properties", {}).keys())
 
 
-def parse_frontmatter(path: Path) -> dict | None:
-    text = path.read_text(encoding="utf-8")
-    m = re.match(r"^---\s*\n(.*?)\n---", text, re.DOTALL)
-    if not m:
+def parse_frontmatter(readme_path: Path) -> dict | None:
+    text = readme_path.read_text(encoding="utf-8")
+    if not text.startswith("---"):
         return None
-    return yaml.safe_load(m.group(1))
+    end = text.find("---", 3)
+    if end == -1:
+        return None
+    return yaml.safe_load(text[3:end])
 
 
-def check_module(readme: Path, sot_sections: set[str]) -> list[str]:
+def validate_contract(fm: dict, sot_sections: set[str], readme_path: Path) -> list[str]:
     errors: list[str] = []
-    fm = parse_frontmatter(readme)
-    if fm is None:
-        errors.append(f"{readme}: missing YAML frontmatter")
+    module_label = readme_path.parent.name
+
+    missing = REQUIRED_KEYS - set(fm.keys())
+    if missing:
+        errors.append(f"{module_label}: missing required keys: {missing}")
         return errors
 
-    for key in REQUIRED_KEYS:
-        if key not in fm:
-            errors.append(f"{readme}: missing required key '{key}'")
-
-    for field in ("reads_sot", "writes_sot"):
-        for section in fm.get(field, []) or []:
-            if sot_sections and section not in sot_sections:
-                errors.append(f"{readme}: {field} references unknown SOT section '{section}'")
+    for key in ("reads_sot", "writes_sot"):
+        declared = fm.get(key, [])
+        if not isinstance(declared, list):
+            errors.append(f"{module_label}: {key} must be a list, got {type(declared).__name__}")
+            continue
+        for section in declared:
+            if section not in sot_sections:
+                errors.append(f"{module_label}: {key} references unknown SOT section '{section}'")
 
     return errors
 
 
 def main() -> None:
-    target_module = sys.argv[1] if len(sys.argv) > 1 else None
-    sot_sections = get_sot_sections()
+    filter_module = sys.argv[1] if len(sys.argv) > 1 else None
 
-    if target_module:
-        readmes = list((MODULES_DIR / target_module).glob("README.md"))
-    else:
-        readmes = sorted(MODULES_DIR.glob("*/README.md")) if MODULES_DIR.exists() else []
+    sot_sections = load_sot_sections()
+
+    if not MODULES_DIR.exists():
+        print(f"No modules directory at {MODULES_DIR} — 0 modules checked, OK")
+        sys.exit(0)
+
+    readmes = sorted(MODULES_DIR.glob("*/README.md"))
+
+    if filter_module:
+        readmes = [r for r in readmes if r.parent.name == filter_module]
 
     if not readmes:
-        print("OK: 0 modules checked (none found)")
+        print("0 modules found — OK")
         sys.exit(0)
 
     all_errors: list[str] = []
+
     for readme in readmes:
-        all_errors.extend(check_module(readme, sot_sections))
+        fm = parse_frontmatter(readme)
+        if fm is None:
+            all_errors.append(f"{readme.parent.name}: no YAML frontmatter found")
+            continue
+        all_errors.extend(validate_contract(fm, sot_sections, readme))
 
     if all_errors:
-        print(f"FAIL: {len(all_errors)} contract violation(s):")
+        print(f"CONTRACT VIOLATIONS ({len(all_errors)}):", file=sys.stderr)
         for e in all_errors:
-            print(f"  {e}")
+            print(f"  - {e}", file=sys.stderr)
         sys.exit(1)
 
-    print(f"OK: {len(readmes)} module(s) checked, all contracts valid")
+    print(f"{len(readmes)} module(s) checked — all contracts valid")
     sys.exit(0)
 
 

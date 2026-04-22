@@ -12,15 +12,14 @@ Exit codes:
     2 — cross-reference broken
     3 — file not found / parse error
 """
+from __future__ import annotations
+
 import sys
 from pathlib import Path
 
-try:
-    import yaml
-    import jsonschema
-except ImportError:
-    print("ERROR: pyyaml and jsonschema required. Run: pip install pyyaml jsonschema", file=sys.stderr)
-    sys.exit(3)
+import yaml
+from jsonschema import Draft7Validator
+
 
 SCHEMA_PATH = Path(__file__).resolve().parents[2] / "skill" / "sot" / "schema.yml"
 
@@ -30,67 +29,78 @@ def load_yaml(path: Path) -> dict:
         return yaml.safe_load(f)
 
 
-def validate_schema_only(schema: dict) -> bool:
+def validate_schema_itself(schema: dict) -> list[str]:
+    errors: list[str] = []
     try:
-        jsonschema.Draft7Validator.check_schema(schema)
-        print("OK: schema.yml is a valid JSON Schema (draft-07)")
-        return True
-    except jsonschema.SchemaError as e:
-        print(f"FAIL: schema.yml is not valid JSON Schema: {e.message}", file=sys.stderr)
-        return False
+        Draft7Validator.check_schema(schema)
+    except Exception as exc:
+        errors.append(f"Invalid JSON Schema: {exc}")
+    return errors
 
 
-def validate_instance(sot: dict, schema: dict) -> list[str]:
-    validator = jsonschema.Draft7Validator(schema)
-    errors = sorted(validator.iter_errors(sot), key=lambda e: list(e.absolute_path))
-    messages = []
-    for err in errors:
-        path = ".".join(str(p) for p in err.absolute_path) or "(root)"
-        messages.append(f"  [{path}] {err.message}")
-    return messages
+def validate_sot_against_schema(sot: dict, schema: dict) -> list[str]:
+    validator = Draft7Validator(schema)
+    return [e.message for e in sorted(validator.iter_errors(sot), key=lambda e: list(e.path))]
 
 
 def cross_reference_check(sot: dict) -> list[str]:
     errors: list[str] = []
+
     design = sot.get("design", {})
-    spine = sot.get("spine", {})
+    outcomes = {o["id"] for o in design.get("outcomes", [])}
+    assessments = {a["id"] for a in design.get("assessments", [])}
+
     content = sot.get("content", {})
-
-    outcome_ids = {o["id"] for o in design.get("outcomes", [])}
-    assessment_ids = {a["id"] for a in design.get("assessments", [])}
     activity_ids = {a["id"] for a in content.get("activities", [])}
-    block_ids = {b["id"] for b in spine.get("blocks", [])}
+    slide_ids = {s["id"] for s in content.get("slides", [])}
 
-    all_evidence_ids = assessment_ids | activity_ids
+    valid_evidence_targets = assessments | activity_ids
 
     for o in design.get("outcomes", []):
         for ref in o.get("evidence_refs", []):
-            if ref not in all_evidence_ids:
-                errors.append(f"  outcome {o['id']}.evidence_refs: '{ref}' not found in assessments or activities")
+            if ref not in valid_evidence_targets:
+                errors.append(
+                    f"outcome {o['id']} evidence_ref '{ref}' not found in assessments or activities"
+                )
 
     for a in design.get("assessments", []):
         for t in a.get("targets", []):
-            if t not in outcome_ids:
-                errors.append(f"  assessment {a['id']}.targets: '{t}' not found in outcomes")
+            if t not in outcomes:
+                errors.append(
+                    f"assessment {a['id']} target '{t}' not found in outcomes"
+                )
 
-    for s in content.get("slides", []):
-        if s.get("block_ref") and s["block_ref"] not in block_ids:
-            errors.append(f"  slide {s['id']}.block_ref: '{s['block_ref']}' not found in spine.blocks")
-
-    for act in content.get("activities", []):
-        if act.get("block_ref") and act["block_ref"] not in block_ids:
-            errors.append(f"  activity {act['id']}.block_ref: '{act['block_ref']}' not found in spine.blocks")
+    spine = sot.get("spine", {})
+    block_ids = {b["id"] for b in spine.get("blocks", [])}
 
     if content.get("slides"):
         slide_nums = set()
         for s in content["slides"]:
-            num = "".join(c for c in s["id"] if c.isdigit())
-            if num:
-                slide_nums.add(int(num))
+            sid = s["id"]
+            if sid.startswith("S"):
+                try:
+                    slide_nums.add(int(sid[1:]))
+                except ValueError:
+                    pass
+
         for b in spine.get("blocks", []):
-            for slot in b.get("slide_slots", []) or []:
+            for slot in b.get("slide_slots", []):
                 if slot not in slide_nums:
-                    errors.append(f"  spine block {b['id']}.slide_slots: slot {slot} has no matching slide")
+                    errors.append(
+                        f"spine block {b['id']} slide_slot {slot} has no matching slide S{slot}"
+                    )
+
+    for s in content.get("slides", []):
+        if s.get("block_ref") and s["block_ref"] not in block_ids:
+            errors.append(
+                f"slide {s['id']} block_ref '{s['block_ref']}' not found in spine blocks"
+            )
+
+    for a in content.get("activities", []):
+        if a.get("block_ref") and a["block_ref"] not in block_ids:
+            errors.append(
+                f"activity {a['id']} block_ref '{a['block_ref']}' not found in spine blocks"
+            )
 
     return errors
 
@@ -100,22 +110,31 @@ def main() -> None:
         print("usage: sot_validate.py <sot_path> [--schema-only]", file=sys.stderr)
         sys.exit(3)
 
-    sot_path = Path(sys.argv[1])
+    target_path = Path(sys.argv[1])
     schema_only = "--schema-only" in sys.argv
 
-    if not sot_path.exists():
-        print(f"ERROR: {sot_path} not found", file=sys.stderr)
+    if not target_path.exists():
+        print(f"ERROR: {target_path} not found", file=sys.stderr)
         sys.exit(3)
 
     try:
-        data = load_yaml(sot_path)
-    except Exception as e:
-        print(f"ERROR: YAML parse failed: {e}", file=sys.stderr)
+        target = load_yaml(target_path)
+    except Exception as exc:
+        print(f"ERROR: YAML parse failed — {exc}", file=sys.stderr)
+        sys.exit(3)
+
+    if target is None:
+        print("ERROR: YAML file is empty", file=sys.stderr)
         sys.exit(3)
 
     if schema_only:
-        ok = validate_schema_only(data)
-        sys.exit(0 if ok else 1)
+        errors = validate_schema_itself(target)
+        if errors:
+            for e in errors:
+                print(f"SCHEMA ERROR: {e}", file=sys.stderr)
+            sys.exit(1)
+        print("schema.yml is a valid JSON Schema (draft-07)")
+        sys.exit(0)
 
     if not SCHEMA_PATH.exists():
         print(f"ERROR: schema not found at {SCHEMA_PATH}", file=sys.stderr)
@@ -123,26 +142,25 @@ def main() -> None:
 
     try:
         schema = load_yaml(SCHEMA_PATH)
-    except Exception as e:
-        print(f"ERROR: schema parse failed: {e}", file=sys.stderr)
+    except Exception as exc:
+        print(f"ERROR: schema parse failed — {exc}", file=sys.stderr)
         sys.exit(3)
 
-    schema_errors = validate_instance(data, schema)
+    schema_errors = validate_sot_against_schema(target, schema)
     if schema_errors:
-        print(f"FAIL: {len(schema_errors)} schema violation(s):")
-        for msg in schema_errors:
-            print(msg)
+        print(f"SCHEMA VIOLATIONS ({len(schema_errors)}):", file=sys.stderr)
+        for e in schema_errors:
+            print(f"  - {e}", file=sys.stderr)
         sys.exit(1)
-    print("OK: schema validation passed")
 
-    xref_errors = cross_reference_check(data)
+    xref_errors = cross_reference_check(target)
     if xref_errors:
-        print(f"FAIL: {len(xref_errors)} cross-reference error(s):")
-        for msg in xref_errors:
-            print(msg)
+        print(f"CROSS-REFERENCE ERRORS ({len(xref_errors)}):", file=sys.stderr)
+        for e in xref_errors:
+            print(f"  - {e}", file=sys.stderr)
         sys.exit(2)
-    print("OK: cross-reference check passed")
 
+    print(f"VALID: {target_path}")
     sys.exit(0)
 
 
