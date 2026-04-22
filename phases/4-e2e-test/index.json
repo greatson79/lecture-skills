@@ -21,8 +21,10 @@
     {
       "step": 2,
       "name": "dry-run-phase-e-to-g",
-      "status": "pending",
-      "started_at": "2026-04-22T16:11:38+0900"
+      "status": "completed",
+      "started_at": "2026-04-22T16:11:38+0900",
+      "completed_at": "2026-04-22T16:35:00+0900",
+      "summary": "Phase E~G 시뮬레이션 완료, Hard Rules 6개 통과, SOT 검증 통과"
     },
     {
       "step": 3,
