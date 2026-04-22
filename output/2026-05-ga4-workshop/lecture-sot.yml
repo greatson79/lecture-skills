@@ -508,11 +508,14 @@ validation:
     persona: "마케팅 3년차, GA4 미경험, UA는 사용해봄"
     confusion_points:
       - location: "S3 — 파라미터 개념"
+        type: undefined_term
         description: "'파라미터'라는 단어가 개발자 용어처럼 느껴짐. 처음 등장 시 즉시 일상 언어 비유 없이 설명하면 혼란 가능."
         severity: medium
       - location: "S4 — Naming Convention"
-        description: "snake_case 표기 자체를 처음 보는 학습자가 왜 밑줄을 쓰는지 의아할 수 있음."
+        type: missing_context
+        description: "snake_case 표기 자체를 처음 보는 학습자가 왜 밑줄을 쓰는지 이유 없이 규칙만 제시됨."
         severity: low
       - location: "S10 — 탐색 분석"
+        type: undefined_term
         description: "'탐색 분석'이 GA4 메뉴 이름인지 일반 개념인지 구분이 안 될 수 있음. 화면 스크린샷과 함께 메뉴 경로 명시 권장."
         severity: medium

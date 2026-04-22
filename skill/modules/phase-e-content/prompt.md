@@ -47,6 +47,7 @@ SOT의 meta~spine 섹션 전체를 읽는다.
 **body**
 - 불릿 ≤ 7개 (Hard Rule 3)
 - 각 불릿은 완결된 짧은 문장 또는 핵심 구절
+- 규칙·원칙을 제시하는 불릿은 이유(why) 1문장을 괄호나 부연으로 포함 (예: "snake_case 소문자 사용 — GA4가 대소문자를 구분하기 때문")
 - 검증: 작성 직후 `len(body) <= 7` 확인. 초과 시 즉시 축소
 
 **visuals**
@@ -57,18 +58,22 @@ SOT의 meta~spine 섹션 전체를 읽는다.
 
 1. `explain_simple`
    - 강사가 읽으면 바로 전달되는 완성 문장 (2~4문장)
-   - 새 용어가 처음 등장하면 그 자리에서 정의
+   - 새 용어가 처음 등장하면 그 자리에서 즉시 정의 (glossary 용어와 대조 필수)
+   - 기술·전문 용어가 처음 등장하면 일상 언어로 풀어쓴 설명 1문장 포함
+   - UI 메뉴명은 큰따옴표로 표기하고 메뉴 경로를 함께 기술 (예: "탐색 분석" — 왼쪽 메뉴 > 탐색 > 탐색 분석)
    - `script-template.md` 의 explain_simple 원칙 참조
 
 2. `analogy`
    - 청중이 이해에 막힐 때 즉시 꺼낼 수 있는 비유
+   - **기술 용어(개발자 언어 계열) 슬라이드는 반드시 일상 언어 비유 포함** — 개념 이해와 비유를 같은 슬라이드에 배치
    - 일상 / 직업 / 역사 중 대상 수준에 맞는 유형 선택
    - `script-template.md` 의 analogy 유형 참조
 
-3. `fallback_phrase`
+3. `fallback_phrase` (공식 필드명: `fallback_phrase`)
    - 강사가 모르는 질문을 받았을 때 graceful하게 넘기는 문장
    - `script-template.md` 의 예시 5개 중 맥락에 맞는 것 선택 또는 변형
    - 절대 "모르겠습니다" 단문으로 끝내지 않는다
+   - **주의**: 설계 명세(SKILL_DESIGN.md)의 `fallback` 표기는 오래된 약어. SOT와 이 모듈의 공식 필드명은 `fallback_phrase`임
 
 4. `transition`
    - 이 슬라이드에서 다음 슬라이드로 자연스럽게 이어지는 연결 문장
@@ -150,8 +155,8 @@ activity 블록에도 해당 `slide_slots`의 슬라이드 작성 포함 (활동
 | 상황 | 처리 |
 |------|------|
 | spine 수정 시도 | 즉시 차단. "spine은 Phase D에서 락됨" 메시지 |
-| script 4개 필드 중 하나라도 누락 | 해당 슬라이드 불완전 처리, Phase F 진입 차단 |
-| research 없이 통계 인용 | 플레이스홀더 + 경고 기록 |
+| script 4개 필드 중 하나라도 누락 또는 `[플레이스홀더]` 미완성 상태 | 해당 슬라이드 불완전 처리, Phase F 진입 차단. **플레이스홀더는 허용되지 않는다** — 모든 script 필드는 Phase E 내에서 실제 내용으로 채워야 한다. |
+| research 없이 통계 인용 | 플레이스홀더 `[통계 필요: 주제]` + 경고 기록 (이 플레이스홀더만 허용) |
 | body 불릿 7개 초과 | 즉시 인라인 축소 |
 | activity duration 미달 | duration_min 상향 조정 |
 | SOT content 작성 실패 | phase_e_error 기록 + error_message |

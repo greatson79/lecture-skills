@@ -37,19 +37,34 @@ hard_rules:
 
 ### 전달 자료 (이것만 전달, 반드시 준수)
 
-- `SOT.artifacts.instructor_docx` 경로의 파일 내용
-- `SOT.artifacts.cuesheet_docx` 경로의 파일 내용
+docx/pptx는 바이너리 파일이므로 직접 전달 불가. **SOT에서 해당 섹션을 텍스트로 구성하여 전달**:
+
+- `SOT.content.slides` 전체 (title, body, script 포함)
+- `SOT.spine.blocks` (타임라인 흐름 확인용)
+- `SOT.content.activities` (활동 세부사항)
+
+전달 시 다음 형식으로 정리하여 에이전트에게 제공:
+```
+[교안 내용]
+슬라이드 S1 — {title}
+스크립트: {script.explain_simple}
+...
+
+[큐시트 타임라인]
+B1 (0~5분, opening): {checkpoint}
+...
+```
 
 ### 절대 전달 금지
 
-- SOT 파일 전체 또는 부분
+- SOT 파일 원본 또는 YAML 전체
 - `docs/` 하위 문서
-- Phase A~F의 설계 노트, 리서치 결과
+- Phase A~F의 설계 노트, 리서치 결과 (design, research 섹션)
 - 이 대화(Orchestrator)의 컨텍스트
 
 ### 에이전트 브리핑
 
-`skill/modules/phase-g-validate/instructor-prompt.md` 참조.
+`skill/modules/phase-g-validate/instructor/instructor-prompt.md` 참조.
 
 ### 결과 수신
 
@@ -88,7 +103,7 @@ g2_instructor:
 
 ### 에이전트 브리핑
 
-`skill/modules/phase-g-validate/learner-prompt.md` 참조.
+`skill/modules/phase-g-validate/learner/learner-prompt.md` 참조.
 
 ### 결과 수신
 
