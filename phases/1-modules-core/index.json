@@ -7,7 +7,8 @@
       "name": "phase-a-intake",
       "status": "completed",
       "started_at": "2026-04-22T15:02:48+0900",
-      "summary": "phase-a-intake 모듈 완성: README+prompt+examples 생성"
+      "summary": "phase-a-intake 모듈 완성: README+prompt+examples 생성",
+      "completed_at": "2026-04-22T15:07:11+0900"
     },
     {
       "step": 1,
