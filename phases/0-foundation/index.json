@@ -7,7 +7,7 @@
       "name": "sot-schema",
       "status": "completed",
       "started_at": "2026-04-22T14:37:55+0900",
-      "completed_at": "2026-04-22T15:30:00+0900",
+      "completed_at": "2026-04-22T14:45:07+0900",
       "summary": "SOT schema.yml (draft-07) + GA4 90분 example.yml + sot_validate.py 구현 + module_contract_check.py 부분 구현 완료"
     },
     {
