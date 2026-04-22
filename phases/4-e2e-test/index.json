@@ -15,7 +15,7 @@
       "name": "dry-run-phase-a-to-d",
       "status": "completed",
       "started_at": "2026-04-22T16:09:29+0900",
-      "completed_at": "2026-04-22T16:11:38+0900",
+      "completed_at": "2026-04-22T16:12:12+0900",
       "summary": "Phase A~D 시뮬레이션 완료, Hard Rule 1 통과"
     },
     {
