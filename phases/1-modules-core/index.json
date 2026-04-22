@@ -1,0 +1,10 @@
+{
+  "project": "lecture-design-v2-modular",
+  "phase": "1-modules-core",
+  "steps": [
+    { "step": 0, "name": "phase-a-intake", "status": "pending" },
+    { "step": 1, "name": "phase-b-design", "status": "pending" },
+    { "step": 2, "name": "phase-c-research", "status": "pending" },
+    { "step": 3, "name": "phase-d-spine", "status": "pending" }
+  ]
+}

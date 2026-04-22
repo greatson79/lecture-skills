@@ -1,0 +1,8 @@
+{
+  "project": "lecture-design-v2-modular",
+  "phase": "5-deploy",
+  "steps": [
+    { "step": 0, "name": "package-skill", "status": "pending" },
+    { "step": 1, "name": "install-guide", "status": "pending" }
+  ]
+}

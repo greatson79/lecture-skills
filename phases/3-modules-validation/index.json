@@ -1,0 +1,10 @@
+{
+  "project": "lecture-design-v2-modular",
+  "phase": "3-modules-validation",
+  "steps": [
+    { "step": 0, "name": "phase-g-hard-rules", "status": "pending" },
+    { "step": 1, "name": "phase-g-instructor-walkthrough", "status": "pending" },
+    { "step": 2, "name": "phase-g-learner-walkthrough", "status": "pending" },
+    { "step": 3, "name": "phase-h-deliver", "status": "pending" }
+  ]
+}

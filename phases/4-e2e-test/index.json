@@ -1,0 +1,10 @@
+{
+  "project": "lecture-design-v2-modular",
+  "phase": "4-e2e-test",
+  "steps": [
+    { "step": 0, "name": "fixture-setup", "status": "pending" },
+    { "step": 1, "name": "dry-run-phase-a-to-d", "status": "pending" },
+    { "step": 2, "name": "dry-run-phase-e-to-g", "status": "pending" },
+    { "step": 3, "name": "issue-log-and-refinement", "status": "pending" }
+  ]
+}

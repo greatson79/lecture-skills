@@ -1,0 +1,8 @@
+{
+  "project": "lecture-design-v2-modular",
+  "phase": "2-modules-content",
+  "steps": [
+    { "step": 0, "name": "phase-e-content", "status": "pending" },
+    { "step": 1, "name": "phase-f-artifacts", "status": "pending" }
+  ]
+}
