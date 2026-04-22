@@ -29,8 +29,21 @@
    - `design.assessments[*].id` 는 정규식 `^A[0-9]+$` 또는 `^ACT[0-9]+$`
    - `spine.blocks[*].type` 는 enum: `["opening", "body", "activity", "break", "close"]`
    - `content.slides[*].body` 는 array, maxItems 7 (Hard Rule 3)
-   - `content.activities[*]` 는 required: `[goal, duration_min, materials, steps, contingency]` (Hard Rule 4)
-   - `artifacts` 는 파일 경로 6개: `slides_pptx`, `instructor_docx`, `handout_docx`, `cuesheet_docx`, `assignment_docx`, `generated_at`
+   - `content.activities[*]` 는 required: `[goal, duration_min, raw_min, materials, steps, contingency]` (Hard Rule 4+6)
+   - `content.slides[*].script` 는 required: `[explain_simple, analogy, fallback_phrase, transition]`
+     - `explain_simple`: 비전문가가 읽으면 바로 전달 가능한 완성 문장
+     - `analogy`: 청중이 이해 못할 때 즉시 꺼낼 수 있는 비유
+     - `fallback_phrase`: 질문을 모를 때 gracefully 넘기는 문장
+     - `transition`: 다음 슬라이드로 자연스럽게 넘어가는 연결 문장
+   - `artifacts` 는 파일 경로 9개: `slides_pptx`, `instructor_docx`, `handout_docx`, `worksheet_docx`, `cuesheet_docx`, `assignment_docx`, `qa_guide_docx`, `prep_guide_docx`, `generated_at`
+     - `slides_pptx`: 슬라이드 (학습자용)
+     - `instructor_docx`: 교안 (강의자용 — 완전 낭독 스크립트)
+     - `handout_docx`: 핸드아웃 (학습자용 — 요약+용어집)
+     - `worksheet_docx`: 워크시트 (학습자용 — 강의 중 활동지, 핸드아웃과 분리)
+     - `cuesheet_docx`: 큐시트 (강의자용 — 분 단위 운영지침)
+     - `assignment_docx`: 복습과제 (학습자용)
+     - `qa_guide_docx`: Q&A 대응집 (강의자용 — 예상 질문 15-20개 + 전문가 답변 + fallback 문장)
+     - `prep_guide_docx`: 강의자 준비 가이드 (D-1/당일/강의후 체크리스트)
    - `validation.hard_rules` 는 6개 룰의 pass/fail 기록
    - `validation.g2_instructor.issues` 와 `validation.g3_learner.confusion_points` 는 array of `{location, type?, description, severity}`
    - `severity` 는 enum: `["low", "medium", "high"]`
