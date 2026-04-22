@@ -85,20 +85,23 @@ g2_instructor:
 
 ### 페르소나 결정
 
-`skill/modules/phase-g-validate/persona-design.md` 절차에 따라 SOT.intake에서 동적 유도.
+`skill/modules/phase-g-validate/learner/persona-design.md` 절차에 따라 SOT.intake에서 동적 유도.
 인테이크 정보 부족 시 기본값: "해당 도메인 비경험 실무자 (경력 3년차)"
 
 ### 전달 자료 (이것만 전달, 반드시 준수)
 
-- `SOT.artifacts.slides_pptx` 경로의 파일 내용
-- `SOT.artifacts.handout_docx` 경로의 파일 내용
-- `SOT.artifacts.worksheet_docx` 경로의 파일 내용
+docx/pptx는 바이너리 파일이므로 직접 전달 불가. **SOT에서 해당 섹션을 텍스트로 구성하여 전달**:
+
+- `SOT.content.slides` — 슬라이드 title, body만 (script 제외 — 강의자 전용)
+- `SOT.content.glossary` — 용어집
+- `SOT.content.activities` — 활동 목표, 단계, materials
 - 결정된 페르소나 프로필 문자열
 
 ### 절대 전달 금지
 
-- 교안, 큐시트, Q&A 대응집, 강의자 준비 가이드
-- SOT 파일 전체 또는 부분
+- 교안 script (explain_simple, analogy, fallback_phrase, transition)
+- 큐시트, Q&A 대응집, 강의자 준비 가이드
+- SOT YAML 원본, design 섹션, research 섹션
 - 설계 의도, 학습목표 원문, 교수 전략 노트
 
 ### 에이전트 브리핑
