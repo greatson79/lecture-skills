@@ -21,8 +21,10 @@
     {
       "step": 2,
       "name": "skill-md-skeleton",
-      "status": "pending",
-      "started_at": "2026-04-22T14:53:21+0900"
+      "status": "completed",
+      "started_at": "2026-04-22T14:53:21+0900",
+      "completed_at": "2026-04-22T15:05:00+0900",
+      "summary": "SKILL.md 골격 + _module-contract.md + skill/README.md 작성 완료"
     },
     {
       "step": 3,
