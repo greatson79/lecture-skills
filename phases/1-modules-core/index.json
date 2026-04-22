@@ -2,9 +2,28 @@
   "project": "lecture-design-v2-modular",
   "phase": "1-modules-core",
   "steps": [
-    { "step": 0, "name": "phase-a-intake", "status": "pending" },
-    { "step": 1, "name": "phase-b-design", "status": "pending" },
-    { "step": 2, "name": "phase-c-research", "status": "pending" },
-    { "step": 3, "name": "phase-d-spine", "status": "pending" }
-  ]
+    {
+      "step": 0,
+      "name": "phase-a-intake",
+      "status": "completed",
+      "started_at": "2026-04-22T15:02:48+0900",
+      "summary": "phase-a-intake 모듈 완성: README+prompt+examples 생성"
+    },
+    {
+      "step": 1,
+      "name": "phase-b-design",
+      "status": "pending"
+    },
+    {
+      "step": 2,
+      "name": "phase-c-research",
+      "status": "pending"
+    },
+    {
+      "step": 3,
+      "name": "phase-d-spine",
+      "status": "pending"
+    }
+  ],
+  "created_at": "2026-04-22T15:02:48+0900"
 }

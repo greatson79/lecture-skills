@@ -1,0 +1,29 @@
+meta:
+  title: "마케팅 실무자용 GA4 도입 90분 워크숍"
+  status: phase_a_complete
+  duration_min: 90
+
+intake:
+  audience:
+    role: "마케팅 실무자"
+    level: intermediate
+    count: 12
+    prior_knowledge: "UA(Universal Analytics) 기본 사용 경험 있음. GA4는 계정만 생성한 상태."
+    motivation: "UA 종료 후 GA4로 전환해야 하나 이벤트 기반 모델 이해 부족"
+  duration:
+    total_min: 90
+    sessions: []
+  format: offline
+  constraints:
+    - "프로젝터 있음"
+    - "인터넷 있음"
+    - "개인 노트북 지참"
+  deliverables:
+    - "교안"
+    - "핸드아웃"
+    - "워크시트"
+    - "슬라이드"
+    - "큐시트"
+    - "복습과제"
+    - "Q&A 대응집"
+    - "준비 가이드"
