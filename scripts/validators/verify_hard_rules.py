@@ -41,6 +41,9 @@ def rule_2_outcome_coverage(sot: dict) -> dict[str, Any]:
     assessments = design.get("assessments", [])
     slides = sot.get("content", {}).get("slides", [])
 
+    if "content" not in sot:
+        return {"rule": 2, "name": "outcome_coverage", "status": "skip", "detail": "content not yet generated (pre-Phase E)"}
+
     uncovered: list[str] = []
     for oid in outcomes:
         has_assessment = any(
