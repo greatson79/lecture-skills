@@ -2,9 +2,29 @@
   "project": "lecture-design-v2-modular",
   "phase": "0-foundation",
   "steps": [
-    { "step": 0, "name": "sot-schema", "status": "pending" },
-    { "step": 1, "name": "verify-scripts", "status": "pending" },
-    { "step": 2, "name": "skill-md-skeleton", "status": "pending" },
-    { "step": 3, "name": "module-contract-template", "status": "pending" }
-  ]
+    {
+      "step": 0,
+      "name": "sot-schema",
+      "status": "completed",
+      "started_at": "2026-04-22T14:37:55+0900",
+      "completed_at": "2026-04-22T15:30:00+0900",
+      "summary": "SOT schema.yml (draft-07) + GA4 90분 example.yml + sot_validate.py 구현 + module_contract_check.py 부분 구현 완료"
+    },
+    {
+      "step": 1,
+      "name": "verify-scripts",
+      "status": "pending"
+    },
+    {
+      "step": 2,
+      "name": "skill-md-skeleton",
+      "status": "pending"
+    },
+    {
+      "step": 3,
+      "name": "module-contract-template",
+      "status": "pending"
+    }
+  ],
+  "created_at": "2026-04-22T14:37:55+0900"
 }
