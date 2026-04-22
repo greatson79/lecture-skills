@@ -1,0 +1,177 @@
+meta:
+  title: "Test Lecture"
+  status: phase_h_complete
+  duration_min: 60
+
+intake:
+  audience:
+    role: "developer"
+    level: intermediate
+    count: 10
+    prior_knowledge: "basic Python"
+    motivation: "learn testing"
+  duration:
+    total_min: 60
+    sessions: []
+  format: offline
+  constraints: ["projector"]
+  deliverables: ["교안", "슬라이드"]
+
+design:
+  outcomes:
+    - id: O1
+      statement: "Can write unit tests"
+      bloom: apply
+      evidence_refs: [A1, ACT1]
+  assessments:
+    - id: A1
+      type: quiz
+      targets: [O1]
+      description: "Quiz on pytest basics"
+    - id: ACT1
+      type: practice
+      targets: [O1]
+      description: "Write 3 tests"
+  moves:
+    - id: M1
+      type: lecture
+      serves: [O1]
+      minutes: 20
+
+research:
+  evidence_pack:
+    - id: E1
+      type: stat
+      content: "80% of teams use pytest"
+      source: "https://example.com"
+      year: 2025
+      relevance: [O1]
+
+spine:
+  total_min: 60
+  blocks:
+    - id: B1
+      start_min: 0
+      duration_min: 5
+      type: opening
+      slide_slots: [1]
+      activity_ref: null
+      checkpoint: null
+    - id: B2
+      start_min: 5
+      duration_min: 20
+      type: body
+      slide_slots: [2, 3]
+      activity_ref: null
+      checkpoint: null
+    - id: B3
+      start_min: 25
+      duration_min: 30
+      type: activity
+      slide_slots: [4]
+      activity_ref: ACT1
+      checkpoint: "timer"
+    - id: B4
+      start_min: 55
+      duration_min: 5
+      type: close
+      slide_slots: [5]
+      activity_ref: null
+      checkpoint: null
+
+content:
+  glossary:
+    - term: "pytest"
+      definition: "Python testing framework"
+  slides:
+    - id: S1
+      block_ref: B1
+      outcome_refs: []
+      title: "Welcome"
+      body: ["Agenda"]
+      visuals: []
+      script:
+        explain_simple: "Welcome"
+        analogy: "Like cooking"
+        fallback_phrase: "See handout"
+        transition: "Let's start"
+    - id: S2
+      block_ref: B2
+      outcome_refs: [O1]
+      title: "Why test"
+      body: ["Confidence", "Refactor safety"]
+      visuals: []
+      script:
+        explain_simple: "Tests give confidence"
+        analogy: "Safety net"
+        fallback_phrase: "Good question"
+        transition: "Next"
+    - id: S3
+      block_ref: B2
+      outcome_refs: [O1]
+      title: "Pytest basics"
+      body: ["assert", "fixtures", "parametrize"]
+      visuals: []
+      script:
+        explain_simple: "Pytest uses assert"
+        analogy: "Like a checklist"
+        fallback_phrase: "See docs"
+        transition: "Let's practice"
+    - id: S4
+      block_ref: B3
+      outcome_refs: [O1]
+      title: "Practice"
+      body: ["Write 3 tests"]
+      visuals: []
+      script:
+        explain_simple: "Open your editor"
+        analogy: "Like training wheels"
+        fallback_phrase: "Ask neighbor"
+        transition: "Time's up"
+    - id: S5
+      block_ref: B4
+      outcome_refs: [O1]
+      title: "Wrap up"
+      body: ["Summary", "Next steps"]
+      visuals: []
+      script:
+        explain_simple: "Today we learned..."
+        analogy: "Foundation laid"
+        fallback_phrase: "Email me"
+        transition: "Thank you"
+  activities:
+    - id: ACT1
+      block_ref: B3
+      goal: "Write 3 unit tests"
+      duration_min: 30
+      raw_min: 24
+      materials: ["laptop", "pytest installed"]
+      steps:
+        - "(2min) instructions"
+        - "(20min) write tests"
+        - "(5min) review"
+        - "(3min) share"
+      contingency: "Skip sharing if short on time"
+
+artifacts:
+  slides_pptx: ""
+  instructor_docx: ""
+  handout_docx: ""
+  worksheet_docx: ""
+  cuesheet_docx: ""
+  assignment_docx: ""
+  qa_guide_docx: ""
+  prep_guide_docx: ""
+  generated_at: "2026-04-22T10:00:00+09:00"
+
+validation:
+  hard_rules:
+    - rule_id: 1
+      name: time_sum
+      status: pass
+      detail: "sum=60, target=60"
+  g2_instructor:
+    issues: []
+  g3_learner:
+    persona: "junior dev"
+    confusion_points: []
