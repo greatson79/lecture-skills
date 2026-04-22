@@ -1,10 +1,29 @@
 {
   "phases": [
-    { "dir": "0-foundation", "status": "pending" },
-    { "dir": "1-modules-core", "status": "pending" },
-    { "dir": "2-modules-content", "status": "pending" },
-    { "dir": "3-modules-validation", "status": "pending" },
-    { "dir": "4-e2e-test", "status": "pending" },
-    { "dir": "5-deploy", "status": "pending" }
+    {
+      "dir": "0-foundation",
+      "status": "completed",
+      "completed_at": "2026-04-22T15:02:24+0900"
+    },
+    {
+      "dir": "1-modules-core",
+      "status": "pending"
+    },
+    {
+      "dir": "2-modules-content",
+      "status": "pending"
+    },
+    {
+      "dir": "3-modules-validation",
+      "status": "pending"
+    },
+    {
+      "dir": "4-e2e-test",
+      "status": "pending"
+    },
+    {
+      "dir": "5-deploy",
+      "status": "pending"
+    }
   ]
 }
