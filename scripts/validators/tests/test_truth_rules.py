@@ -86,6 +86,27 @@ def test_f4_blocks_fabricated_variants():
         assert rule_f4_no_fabricated_proof(sot)["status"] == "fail", bad
 
 
+def test_f4_catches_cardnews_fabrication():
+    from validators.truth_rules import rule_f4_no_fabricated_proof
+    sot = {"promo": {"cardnews": {"slides": [{"text": "수강생 100명 돌파!"}]}, "copy": {}}}
+    assert rule_f4_no_fabricated_proof(sot)["status"] == "fail"
+
+
+def test_f4_cardnews_clean_passes():
+    from validators.truth_rules import rule_f4_no_fabricated_proof
+    sot = {"promo": {"cardnews": {"slides": [{"text": "실무 중심 강의입니다"}]}, "copy": {}}}
+    assert rule_f4_no_fabricated_proof(sot)["status"] == "pass"
+
+
+def test_f4_card_texts_none_safe():
+    """카드뉴스 없거나 slides 누락이면 빈 리스트(기존 스텁 동작 보존)."""
+    from validators.truth_rules import _card_texts
+    assert _card_texts({}) == []
+    assert _card_texts({"promo": {}}) == []
+    assert _card_texts({"promo": {"cardnews": {}}}) == []
+    assert _card_texts({"promo": {"cardnews": {"slides": None}}}) == []
+
+
 def test_f2_fails_on_unverified_evidence_reference():
     """claim이 존재하는 evidence를 가리켜도 그 evidence가 verified=false면 orphan."""
     from validators.truth_rules import rule_f2_orphan_claims

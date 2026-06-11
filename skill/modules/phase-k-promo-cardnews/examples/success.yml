@@ -1,0 +1,87 @@
+# 예시 — Phase K 성공 케이스 (강의 홍보 카드뉴스 5장 생성 완료)
+#
+# intake.extensions.cardnews == true 로 갈래 β(홍보)가 선택된 강의에서,
+# meta·intake·design·content 를 읽어 1080×1080 카드 5장을 생성한 결과.
+#
+# 핵심:
+#   - meta.branch_status.promo 가 분기 상태의 단일 권위 소스 (= k_complete)
+#   - cardnews.slides[] 가 5장 모두 채워짐 (HR-F4 날조 스캔 대상)
+#   - 베네핏은 design.outcomes 기반 변환 — 수치·효과 날조 없음
+#   - 일시 문구는 meta.event.date 와 정합 (HR-F3)
+#   - 교회 sns-cardnews 미참조, 강의 홍보 전용 디자인
+
+meta:
+  title: "마케팅 실무자용 GA4 도입 90분 워크숍"
+  status: phase_k_complete
+  duration_min: 90
+  previous_status: phase_h_complete
+  branch_status:
+    promo: k_complete       # ← 분기 상태 단일 권위 소스
+  event:
+    date: "2026-07-05"
+    place: "강남 세미나실 A"
+    apply_url: "https://lecture.example.com/ga4"
+
+intake:
+  audience:
+    role: "마케팅 실무자"
+    level: intermediate
+    count: 12
+    prior_knowledge: "UA 기본 사용 경험 있음"
+    motivation: "GA4 이벤트 기반 모델 이해 부족"
+  duration:
+    total_min: 90
+    sessions: []
+  format: offline
+  constraints:
+    - "프로젝터 있음"
+  deliverables:
+    - "교안"
+    - "슬라이드"
+  extensions:
+    cardnews: true          # ← 갈래 β 게이트. true 라서 Phase K 가 실행됨
+
+# 베네핏 변환의 원천. outcomes[].statement → 학습자 베네핏 문구.
+design:
+  outcomes:
+    - id: "O1"
+      statement: "GA4 이벤트 기반 데이터 모델을 설명할 수 있다"
+      bloom: understand
+      evidence_refs: ["A1"]
+    - id: "O2"
+      statement: "전환 이벤트를 직접 설정할 수 있다"
+      bloom: apply
+      evidence_refs: ["ACT1"]
+  assessments: []
+  moves: []
+
+content:
+  glossary:
+    - term: "이벤트(Event)"
+      definition: "GA4에서 사용자 상호작용을 측정하는 기본 단위"
+  slides: []
+  activities: []
+
+# Phase K 산출물 — 이 모듈이 쓰는 유일한 섹션
+promo:
+  cardnews:
+    slides_path: "output/2026-07-ga4-workshop/promo/slides.md"
+    png_paths:
+      - "output/2026-07-ga4-workshop/promo/slide-1.png"
+      - "output/2026-07-ga4-workshop/promo/slide-2.png"
+      - "output/2026-07-ga4-workshop/promo/slide-3.png"
+      - "output/2026-07-ga4-workshop/promo/slide-4.png"
+      - "output/2026-07-ga4-workshop/promo/slide-5.png"
+    slides:
+      - role: cover
+        text: "마케팅 실무자용 GA4 도입 90분 워크숍 · 2026년 7월 5일"
+      - role: problem
+        text: "UA는 익숙한데 GA4 이벤트 모델은 막막한 마케터를 위해 — 무엇이 달라졌고 어디서부터 손대야 할까요?"
+      - role: benefit
+        text: "GA4 이벤트 기반 모델을 내 말로 설명할 수 있게 됩니다. 전환 이벤트를 직접 설정하는 법까지 손에 익혀 갑니다."
+      - role: structure
+        text: "90분, 개념 정리 → 실습 → 적용 순으로 진행합니다. 실무 사례로 바로 따라 할 수 있게 구성했습니다."
+      - role: cta
+        text: "지금 신청하세요. 2026년 7월 5일, 강남 세미나실 A에서 만나요."
+    status: "k_complete"
+  status: "k_complete"

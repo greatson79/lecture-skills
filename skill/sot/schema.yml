@@ -501,6 +501,15 @@ properties:
         properties:
           slides_path: { type: string }
           png_paths: { type: array, items: { type: string } }
+          slides:
+            type: array
+            description: "각 카드 슬라이드의 텍스트(HR-F4 날조 스캔 대상). Phase K가 기록."
+            items:
+              type: object
+              additionalProperties: false
+              properties:
+                role: { type: string, enum: ["cover", "problem", "benefit", "structure", "cta"] }
+                text: { type: string }
           status: { type: string }
       copy:
         type: object

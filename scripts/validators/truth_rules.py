@@ -118,8 +118,18 @@ FABRICATION_PATTERNS = [
 
 
 def _card_texts(sot: dict) -> list[str]:
-    """카드뉴스 slides.md 파싱은 Task 11에서 연결; 현재 빈 리스트 스텁."""
-    return []
+    """promo.cardnews.slides 의 각 슬라이드 text 를 반환.
+
+    카드뉴스 텍스트도 HR-F4 날조 패턴 스캔 대상이다. 카드뉴스가 없거나
+    slides 가 누락이면 빈 리스트(기존 스텁 동작 보존 — None 안전).
+    """
+    cardnews = (sot.get("promo", {}) or {}).get("cardnews", {}) or {}
+    slides = cardnews.get("slides") or []
+    return [
+        s["text"]
+        for s in slides
+        if isinstance(s, dict) and isinstance(s.get("text"), str) and s["text"]
+    ]
 
 
 def rule_f4_no_fabricated_proof(sot: dict) -> dict[str, Any]:
