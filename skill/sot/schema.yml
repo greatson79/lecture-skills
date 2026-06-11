@@ -34,11 +34,23 @@ properties:
           - phase_g_complete
           - phase_h_ready
           - phase_h_complete
+          - phase_i_ready
+          - phase_i_complete
+          - phase_j_complete
+          - phase_k_complete
+          - phase_l_blocked
+          - phase_l_complete
       duration_min:
         type: integer
         minimum: 30
       previous_status:
         type: string
+      branch_status:
+        type: object
+        additionalProperties: false
+        properties:
+          nlm: { type: string, enum: ["skipped", "i_running", "i_complete", "j_running", "j_complete", "error"] }
+          promo: { type: string, enum: ["skipped", "k_running", "k_complete", "l_running", "l_blocked", "l_complete", "error"] }
 
   intake:
     type: object
@@ -90,6 +102,19 @@ properties:
         type: array
         items:
           type: string
+      extensions:
+        type: object
+        additionalProperties: false
+        properties:
+          nlm_report: { type: boolean }
+          cardnews: { type: boolean }
+          sns:
+            type: object
+            additionalProperties: false
+            properties:
+              facebook: { type: boolean }
+              instagram: { type: boolean }
+              blog: { type: boolean }
 
   design:
     type: object
@@ -183,6 +208,22 @@ properties:
               type: array
               items:
                 type: string
+      axes: { type: array, items: { type: string } }
+      evidence:
+        type: array
+        items:
+          type: object
+          required: [id, axis, claim, source_url, verified]
+          additionalProperties: false
+          properties:
+            id: { type: string }
+            axis: { type: string }
+            claim: { type: string }
+            source_url: { type: string }
+            source_quote: { type: string }
+            reliability: { type: string, enum: ["high", "medium", "low"] }
+            verified: { type: boolean }
+            verification_note: { type: string }
 
   spine:
     type: object
@@ -308,6 +349,16 @@ properties:
                 type: string
             contingency:
               type: string
+      factual_claims:
+        type: array
+        items:
+          type: object
+          required: [id, text]
+          additionalProperties: false
+          properties:
+            id: { type: string }
+            text: { type: string }
+            evidence_id: { type: ["string", "null"] }
 
   artifacts:
     type: object
@@ -410,3 +461,38 @@ properties:
                 severity:
                   type: string
                   enum: [low, medium, high]
+
+  nlm:
+    type: object
+    additionalProperties: false
+    properties:
+      notebook_id: { type: string }
+      source_ids: { type: array, items: { type: string } }
+      report:
+        type: object
+        additionalProperties: false
+        properties:
+          artifact_id: { type: string }
+          format: { type: string }
+          local_path: { type: string }
+      status: { type: string }
+
+  promo:
+    type: object
+    additionalProperties: false
+    properties:
+      cardnews:
+        type: object
+        additionalProperties: false
+        properties:
+          slides_path: { type: string }
+          png_paths: { type: array, items: { type: string } }
+          status: { type: string }
+      copy:
+        type: object
+        additionalProperties: false
+        properties:
+          facebook: { type: string }
+          instagram: { type: string }
+          blog: { type: string }
+      status: { type: string }

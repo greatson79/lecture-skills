@@ -2,6 +2,9 @@ meta:
   title: "마케팅 실무자용 GA4 도입 90분 워크숍"
   status: phase_h_complete
   duration_min: 90
+  branch_status:
+    nlm: "skipped"
+    promo: "skipped"
 
 intake:
   audience:
@@ -27,6 +30,10 @@ intake:
     - "복습과제"
     - "Q&A 대응집"
     - "준비 가이드"
+  extensions:
+    nlm_report: false
+    cardnews: false
+    sns: { facebook: false, instagram: false, blog: false }
 
 design:
   outcomes:
