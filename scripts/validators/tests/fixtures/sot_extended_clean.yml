@@ -140,5 +140,5 @@ nlm:
 
 promo:
   cardnews: { slides_path: "output/x/slides.md", png_paths: ["output/x/slide-1.png"], status: "complete" }
-  copy: { facebook: "...", instagram: "...", blog: "" }
+  copy: { facebook: "이번 강의는 비전문가도 실무에 바로 쓸 수 있도록 구성했습니다. 함께해요.", instagram: "새로운 강의 오픈! 자세한 내용은 프로필 링크에서 확인하세요 📌", blog: "" }
   status: "complete"

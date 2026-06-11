@@ -47,6 +47,7 @@ properties:
         type: string
       branch_status:
         type: object
+        description: "런타임 분기 상태의 단일 권위 소스. nlm.status·promo.status·promo.cardnews.status는 요약/표시용이며 충돌 시 branch_status가 우선."
         additionalProperties: false
         properties:
           nlm: { type: string, enum: ["skipped", "i_running", "i_complete", "j_running", "j_complete", "error"] }
@@ -187,6 +188,7 @@ properties:
     properties:
       evidence_pack:
         type: array
+        description: "강의 콘텐츠 설계용 소스 자료 (E-ID, design.outcomes.evidence_refs가 참조). 팩트체크 감사 추적은 research.evidence를 사용."
         items:
           type: object
           required: [id, type, content, source, year, relevance]
@@ -208,15 +210,20 @@ properties:
               type: array
               items:
                 type: string
-      axes: { type: array, items: { type: string } }
+      axes:
+        type: array
+        items:
+          type: string
+          enum: ["statistics", "cases", "faq", "counterarguments", "citations", "trends", "expert_opinions", "visuals"]
       evidence:
         type: array
+        description: "팩트체크 감사 추적 (ev-ID, content.factual_claims.evidence_id가 참조). HR-F1/F2가 verified·source_url을 검사. 콘텐츠 설계 소스는 evidence_pack."
         items:
           type: object
           required: [id, axis, claim, source_url, verified]
           additionalProperties: false
           properties:
-            id: { type: string }
+            id: { type: string, pattern: "^ev-[0-9]+$" }
             axis: { type: string }
             claim: { type: string }
             source_url: { type: string }
