@@ -231,7 +231,7 @@ properties:
           additionalProperties: false
           properties:
             id: { type: string, pattern: "^ev-[0-9]+$" }
-            axis: { type: string }
+            axis: { type: string, enum: ["statistics", "cases", "faq", "counterarguments", "citations", "trends", "expert_opinions", "visuals"] }
             claim: { type: string }
             source_url: { type: string }
             source_quote: { type: string }
