@@ -62,3 +62,25 @@ def test_f3_f4_pass_on_clean():
     sot = _load("sot_extended_clean.yml")
     assert rule_f3_promo_meta_consistency(sot)["status"] in ("pass", "skip")
     assert rule_f4_no_fabricated_proof(sot)["status"] == "pass"
+
+
+def test_f3_date_normalization_rejects_substring_false_pass():
+    from validators.truth_rules import _date_matches
+    assert _date_matches("2026-07-01", "1월 2일") is False   # 과거 false-pass 케이스
+    assert _date_matches("2026-07-01", "7월 1일") is True
+    assert _date_matches("2026-07-01", "2026-07-01") is True
+
+
+def test_f4_allows_legitimate_copy():
+    from validators.truth_rules import rule_f4_no_fabricated_proof
+    sot = {"promo": {"copy": {
+        "facebook": "강의 후기를 남겨주세요. 환불 보장 정책을 운영합니다.",
+        "instagram": "", "blog": ""}}}
+    assert rule_f4_no_fabricated_proof(sot)["status"] == "pass"
+
+
+def test_f4_blocks_fabricated_variants():
+    from validators.truth_rules import rule_f4_no_fabricated_proof
+    for bad in ["합격 보장", "후기 50건", "수강생 후기 폭발", "98% 만족", "검증된 효과"]:
+        sot = {"promo": {"copy": {"facebook": bad, "instagram": "", "blog": ""}}}
+        assert rule_f4_no_fabricated_proof(sot)["status"] == "fail", bad

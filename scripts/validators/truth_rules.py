@@ -59,10 +59,24 @@ def rule_f2_orphan_claims(sot: dict) -> dict[str, Any]:
     }
 
 
+def _parse_date_token(token: str) -> tuple[int, int] | None:
+    """'N월N일' 또는 'YYYY-MM-DD'에서 (month, day) 추출. 실패 시 None."""
+    m = re.search(r"(\d{1,2})월\s?(\d{1,2})일", token)
+    if m:
+        return (int(m.group(1)), int(m.group(2)))
+    m = re.search(r"\d{4}-(\d{2})-(\d{2})", token)
+    if m:
+        return (int(m.group(1)), int(m.group(2)))
+    return None
+
+
 def _date_matches(meta_date: str, promo_token: str) -> bool:
-    """promo 날짜 토큰의 숫자들이 모두 meta.event.date 안에 존재하면 일치로 본다."""
-    nums = re.findall(r"\d+", promo_token)
-    return all(n in meta_date for n in nums) if nums else False
+    """meta 날짜와 promo 토큰을 (month, day) 정수쌍으로 정규화해 정확히 비교."""
+    meta_md = _parse_date_token(meta_date)
+    promo_md = _parse_date_token(promo_token)
+    if meta_md is None or promo_md is None:
+        return False
+    return meta_md == promo_md
 
 
 def rule_f3_promo_meta_consistency(sot: dict) -> dict[str, Any]:
@@ -80,8 +94,9 @@ def rule_f3_promo_meta_consistency(sot: dict) -> dict[str, Any]:
     issues = []
     dates = re.findall(r"\d{1,2}월\s?\d{1,2}일|\d{4}-\d{2}-\d{2}", copies)
     if event.get("date") and dates:
-        if not any(_date_matches(event["date"], d) for d in dates):
-            issues.append(f"promo date {dates} != meta {event['date']}")
+        mismatched = [d for d in dates if not _date_matches(event["date"], d)]
+        if mismatched:
+            issues.append(f"promo date(s) {mismatched} != meta {event['date']}")
     passed = len(issues) == 0
     return {
         "rule": "F3",
@@ -92,12 +107,13 @@ def rule_f3_promo_meta_consistency(sot: dict) -> dict[str, Any]:
 
 
 FABRICATION_PATTERNS = [
-    r"\d+\s*%\s*(만족|효과)",
-    r"수강생\s*\d+",
-    r"검증된\s*효과",
-    r"후기",
-    r"보장",
-    r"100\s*%\s*성공",
+    r"\d+\s*%\s*(만족|성공|합격|효과)",      # 98% 만족, 100% 합격
+    r"수강생\s*\d+\s*[명%]",                  # 수강생 98명/98%
+    r"검증된\s*효과",                          # "검증된 효과"
+    r"후기\s*\d+\s*건",                        # 후기 50건
+    r"수강생\s*후기",                          # 날조 후기 맥락
+    r"(합격|효과|성공)\s*보장",                # 합격 보장 (환불 보장은 제외)
+    r"100\s*%\s*(성공|합격|보장)",            # 100% 성공/합격/보장
 ]
 
 
