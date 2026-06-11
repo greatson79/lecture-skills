@@ -35,7 +35,7 @@ on_blocked: phase_a_blocked
 - `duration.sessions`: 차시 목록 (단회차면 빈 배열 `[]`)
 - `format`: 강의 형식 — enum: online / offline / hybrid
 - `constraints`: 환경 제약 목록 (예: ["프로젝터 있음", "인터넷 있음"])
-- `deliverables`: 원하는 산출물 목록 (기본값: 7종 전체)
+- `deliverables`: 원하는 산출물 목록 (기본값: 8종 전체)
 - `extensions`: 확장 옵션 (강의 산출물 외 부가 결과물 선택) — `intake` 섹션 하위에 기록
   - `extensions.nlm_report`: NotebookLM 요약보고서 생성 여부 (bool, 기본값 `false`)
   - `extensions.cardnews`: 홍보 카드뉴스 생성 여부 (bool, 기본값 `false`)

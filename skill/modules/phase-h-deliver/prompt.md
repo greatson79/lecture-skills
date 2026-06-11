@@ -8,13 +8,36 @@ assert sot.meta.status == "phase_g_complete"
 
 상태가 `phase_g_complete`가 아니면 Phase G를 먼저 완료하세요.
 
+### 진실성 배포 게이트 (HR-F1~F4)
+
+H 진입(대외 전달) 전에 진실성 규칙을 통과해야 한다:
+
+```bash
+python3 skill/scripts/verify_truth_rules.py output/{강의이름}/lecture-sot.yml
+# exit 0 → 진입 허용 / exit 1(위반)·3(에러) → 차단
+```
+
+위반 시(orphan claim·미검증 evidence·홍보 meta 불일치·날조 사회적 증거 등 EDGE-CASES §9 🔴 케이스) 해소·재검증 후에만 H를 진행한다.
+
+### 분기 완료 게이트 (F8)
+
+opt-in 갈래를 선택했으면 일괄 전달 전에 분기가 마감돼야 한다:
+
+```python
+assert sot.meta.branch_status.nlm   in {"j_complete", "skipped"}   # 갈래 α
+assert sot.meta.branch_status.promo in {"l_complete", "skipped"}   # 갈래 β
+```
+
+- 갈래 β를 선택한 경우 `promo`가 `l_complete`이려면 **L의 Hook 5(사용자 홍보 문구 확인)** 가 통과돼야 한다.
+- **autopilot이라도 Hook 5 미통과 상태로 홍보물을 일괄 전달하지 않는다.**
+
 ---
 
 ## 실행 절차
 
 ### 1. artifacts 확인
 
-`SOT.artifacts`에서 7종 파일 경로를 읽는다.
+`SOT.artifacts`에서 8종 파일 경로를 읽는다.
 
 ```yaml
 필수 키:
@@ -62,8 +85,23 @@ assert sot.meta.status == "phase_g_complete"
 | Q&A 대응집 | computer://{qa_guide_docx} |
 | 강의자 준비 가이드 | computer://{prep_guide_docx} |
 
+### 선택 산출물 (opt-in 갈래)
+
+`intake.extensions` 선택 항목에 한해 아래를 함께 전달한다. 미선택 갈래는 출력하지 않는다.
+
+| 구분 | 산출물 경로 | 조건 |
+|------|-------------|------|
+| NLM 요약보고서 | computer://{SOT.nlm.report.local_path} | `extensions.nlm_report` |
+| 홍보 카드뉴스 | computer://{SOT.promo.cardnews.png_paths} | `extensions.cardnews` |
+| SNS 문구(페북) | {SOT.promo.copy.facebook} | `extensions.sns.facebook` |
+| SNS 문구(인스타) | {SOT.promo.copy.instagram} | `extensions.sns.instagram` |
+| SNS 문구(블로그) | {SOT.promo.copy.blog} | `extensions.sns.blog` |
+
+> **NLM 보고서 고지(R4)**: NotebookLM 요약보고서는 **업로드 자료의 요약일 뿐 사실 검증이 아니다**. 진실성은 상류(C~F) 게이트가 보장한다.
+
 ### 검증 결과
 
+- 진실성 규칙(HR-F1~F4): `verify_truth_rules.py` 통과 (배포 게이트)
 - Hard Rules: 6/6 통과 (또는 실패 항목 명시)
 - 교수자 워크스루(G2): {이슈 수}개 발견 ({HIGH n개, MEDIUM n개, LOW n개})
 - 학습자 워크스루(G3): {혼란 지점 수}개 발견 ({HIGH n개, MEDIUM n개, LOW n개})
@@ -93,6 +131,9 @@ meta:
 | 시간 조정 | spine + content + artifacts + validation | D → E → F → G → H |
 | 특정 슬라이드 수정 | content(해당 슬라이드) + artifacts + validation | E(해당 슬롯) → F → G → H |
 | 리서치 보강 | research + content + artifacts + validation | C → E → F → G → H |
+| 보고서 다시 (α) | nlm.report | J → H |
+| 카드뉴스 디자인 수정 (β) | promo.cardnews | K → L → H |
+| 홍보 문구 톤 변경 (β) | promo.copy | L → (Hook 5) → H |
 
 ### 재작업 실행 방법
 

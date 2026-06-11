@@ -13,7 +13,7 @@ on_blocked: phase_g_blocked
 
 # phase-g-validate — 3중 검증 오케스트레이션
 
-7종 산출물을 기계 검증(G1) → 교수자 워크스루(G2) → 학습자 워크스루(G3) 순서로 검증하고 결과를 SOT.validation에 저장한다.
+8종 산출물을 기계 검증(G1) → 교수자 워크스루(G2) → 학습자 워크스루(G3) 순서로 검증하고 결과를 SOT.validation에 저장한다.
 
 ## 입력 (reads_sot)
 

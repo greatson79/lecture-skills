@@ -1,6 +1,6 @@
 # lecture-design-v2-modular
 
-주제·대상·강의시간 세 가지 입력으로 **7종 강의 패키지**를 자동 생성하는 Cowork/Claude Code 스킬. 시간 척추(Time Spine) 모델로 시간 초과를 구조적으로 방지하고, SOT(Single Source of Truth) 기반으로 모든 산출물 간 일관성을 보장한다.
+주제·대상·강의시간 세 가지 입력으로 **8종 강의 패키지**(docx × 7 + pptx × 1)를 자동 생성하는 Cowork/Claude Code 스킬. 선택(opt-in)으로 NotebookLM 요약보고서·홍보 카드뉴스·SNS 문구도 생성한다. 시간 척추(Time Spine) 모델로 시간 초과를 구조적으로 방지하고, SOT(Single Source of Truth) 기반으로 모든 산출물 간 일관성을 보장한다.
 
 비전문가 강사가 교안을 읽으며 진행하는 것만으로 전문가처럼 보일 수 있도록, 완전 낭독 스크립트·비유·Q&A 대응집·전환 문장을 포함한다.
 
