@@ -9,9 +9,10 @@ Exit codes:
     1 — 하나 이상의 규칙 실패
     3 — SOT 파싱 에러 / 인자 누락 / 파일 없음
 
-핵심 결정: 런타임 스크립트가 빌드측 scripts/validators/truth_rules.py 를 sys.path 로
-참조한다(단일 출처 유지, 중복 코드 방지). 배포(dist)에 scripts/validators 가
-동봉되지 않는 구조라면 truth_rules.py 복사가 필요하다.
+핵심 결정(런타임 자족): truth_rules.py 는 번들 내 skill/scripts/ 에 동거 복사본을 둔다.
+local-first 로 임포트하고, 빌드 환경(전체 repo)에서는 빌드측 scripts/validators/ 를
+폴백으로 둔다. 이로써 skill/ 만 배포된 dist 번들에서도 ModuleNotFoundError 없이 동작한다.
+정본은 scripts/validators/truth_rules.py 이며 빌드 시 skill/scripts/truth_rules.py 로 동기화한다.
 """
 from __future__ import annotations
 
@@ -20,16 +21,26 @@ from pathlib import Path
 
 import yaml
 
-# truth_rules.py 는 빌드측 scripts/validators/ 에 있다. 런타임에서도 동일 로직을 참조한다.
+# local-first: 번들 내 skill/scripts/truth_rules.py 를 우선 임포트.
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "scripts" / "validators"))
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
 
-from truth_rules import (  # noqa: E402
-    rule_f1_evidence_verified,
-    rule_f2_orphan_claims,
-    rule_f3_promo_meta_consistency,
-    rule_f4_no_fabricated_proof,
-)
+try:
+    from truth_rules import (  # noqa: E402
+        rule_f1_evidence_verified,
+        rule_f2_orphan_claims,
+        rule_f3_promo_meta_consistency,
+        rule_f4_no_fabricated_proof,
+    )
+except ImportError:  # 빌드측 폴백(전체 repo 환경에서만 도달)
+    sys.path.insert(0, str(ROOT / "scripts" / "validators"))
+    from truth_rules import (  # noqa: E402
+        rule_f1_evidence_verified,
+        rule_f2_orphan_claims,
+        rule_f3_promo_meta_consistency,
+        rule_f4_no_fabricated_proof,
+    )
 
 RULES = (
     rule_f1_evidence_verified,
