@@ -1,0 +1,30 @@
+# 예시 — Phase J 폴백 케이스 (NlmUnavailable → ask_question 합성 요약)
+#
+# nlm CLI 미설치 또는 report create/download 실패로 nlm_adapter 가
+# NlmUnavailable 을 던진 경우. ask_question 종합 합성으로 대체하되,
+# "정식 보고서가 아닌 합성 요약"임을 명시한다.
+#
+# 핵심:
+#   - nlm.report.format == "synthesized-summary (fallback)" 로 구분 기록
+#   - artifact_id 는 "fallback" (스튜디오 artifact 없음)
+#   - local_path 파일 상단에 합성 고지 문구 삽입됨 (prompt.md 4단계 참조)
+#   - 사용자에게도 "정식 보고서 아님" 명시 보고
+#   - 진실성 근거는 여전히 상류 검증 — 합성 요약도 안전망이 아니다 (grounding ≠ 진실)
+
+meta:
+  title: "마케팅 실무자용 GA4 도입 90분 워크숍"
+  status: phase_j_complete
+  duration_min: 90
+  previous_status: phase_i_complete
+  branch_status:
+    nlm: j_complete
+
+nlm:
+  notebook_id: "nb-ga4-workshop-7f3a"
+  source_ids:
+    - "src-ga4-content-001"
+  status: "j_complete"
+  report:
+    artifact_id: "fallback"
+    format: "synthesized-summary (fallback)"
+    local_path: "output/마케팅-실무자용-GA4-도입-90분-워크숍/nlm-요약보고서.md"

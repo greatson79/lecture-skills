@@ -1,0 +1,64 @@
+# 예시 — Phase I 성공 케이스 (NotebookLM 업로드 완료)
+#
+# intake.extensions.nlm_report == true 로 갈래 α 가 선택된 강의에서,
+# 검증 통과한 SOT.content 를 md 번들로 추출해 NotebookLM 노트북에 업로드한 결과.
+#
+# 핵심:
+#   - meta.branch_status.nlm 이 분기 상태의 단일 권위 소스 (= i_complete)
+#   - nlm.notebook_id 와 source_ids 가 채워짐 (업로드 0건이면 i_complete 금지)
+#   - 업로드 대상은 SOT.content (상류에서 verified=true 만 통과한 콘텐츠)
+
+meta:
+  title: "마케팅 실무자용 GA4 도입 90분 워크숍"
+  status: phase_i_complete
+  duration_min: 90
+  previous_status: phase_h_complete
+  branch_status:
+    nlm: i_complete
+
+intake:
+  audience:
+    role: "마케팅 실무자"
+    level: intermediate
+    count: 12
+    prior_knowledge: "UA 기본 사용 경험 있음"
+    motivation: "GA4 이벤트 기반 모델 이해 부족"
+  duration:
+    total_min: 90
+    sessions: []
+  format: offline
+  constraints:
+    - "프로젝터 있음"
+  deliverables:
+    - "교안"
+    - "슬라이드"
+  extensions:
+    nlm_report: true   # ← 갈래 α 게이트. true 라서 Phase I 가 실행됨
+
+# 업로드의 원천. build_bundle(SOT) 가 slides.title/body 를 md 로 추출한다.
+content:
+  glossary:
+    - term: "이벤트(Event)"
+      definition: "GA4에서 사용자 상호작용을 측정하는 기본 단위"
+  slides:
+    - id: "S1"
+      block_ref: "B1"
+      outcome_refs: ["O1"]
+      title: "GA4 이벤트 기반 모델 개요"
+      body:
+        - "GA4는 세션이 아닌 이벤트 중심으로 데이터를 수집한다"
+        - "모든 상호작용이 이벤트로 기록된다"
+      visuals: ["이벤트 흐름 다이어그램"]
+      script:
+        explain_simple: "GA4는 클릭·스크롤 같은 모든 행동을 '이벤트'로 본다."
+        analogy: "UA가 '방문 묶음'이라면 GA4는 '행동 낱개'를 센다."
+        fallback_phrase: "세션 단위로 생각하던 습관을 잠시 내려놓으세요."
+        transition: "그럼 이벤트가 실제로 어떻게 기록되는지 보겠습니다."
+  activities: []
+
+# Phase I 산출물 — 이 모듈이 쓰는 유일한 섹션
+nlm:
+  notebook_id: "nb-ga4-workshop-7f3a"
+  source_ids:
+    - "src-ga4-content-001"
+  status: "i_complete"
