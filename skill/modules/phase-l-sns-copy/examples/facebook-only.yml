@@ -1,0 +1,61 @@
+# 예시 — Phase L 부분 생성 (페이스북만 선택, 인스타·블로그 미선택)
+#
+# intake.extensions.sns.facebook 만 true 인 경우. 인스타그램이 미선택이므로
+# 카드뉴스 의존 캡션을 만들지 않고, 페이스북 문구만 생성한다.
+#
+# 핵심:
+#   - 선택된 채널만 promo.copy 에 기록 (instagram·blog 키 생략)
+#   - 인스타 미선택이라 promo.cardnews 없이도 정상 동작
+#   - 일시·신청처 meta.event 정합 (HR-F3), 날조 없음 (HR-F4)
+#   - l_blocked + Hook 5 사람 검토 대기
+
+meta:
+  title: "주니어 개발자를 위한 단위 테스트 입문 2시간"
+  status: phase_k_complete
+  duration_min: 120
+  previous_status: phase_k_complete
+  branch_status:
+    promo: l_blocked
+  event:
+    date: "2026-08-12"
+    place: "온라인 (Zoom)"
+    apply_url: "https://lecture.example.com/unit-test"
+
+intake:
+  audience:
+    role: "주니어 백엔드 개발자"
+    level: beginner
+  duration:
+    total_min: 120
+    sessions: []
+  format: online
+  extensions:
+    cardnews: false             # 카드뉴스 미생성 — 인스타 캡션 의존 대상 없음
+    sns:
+      facebook: true            # ← 페이스북만 선택
+      instagram: false
+      blog: false
+
+design:
+  outcomes:
+    - id: "O1"
+      statement: "단위 테스트의 목적과 구조를 설명할 수 있다"
+      bloom: understand
+      evidence_refs: ["A1"]
+    - id: "O2"
+      statement: "함수 단위 테스트를 직접 작성할 수 있다"
+      bloom: apply
+      evidence_refs: ["ACT1"]
+  assessments: []
+  moves: []
+
+promo:
+  # 인스타 미선택 + cardnews:false 라 promo.cardnews 없음. L 은 페북만 생성.
+  copy:
+    facebook: |
+      테스트를 왜 짜야 하는지는 알지만, 막상 첫 줄을 어디서 시작할지 막막하다는 이야기를 자주 듣습니다.
+      문제는 도구가 아니라 무엇을 검증할지 정하는 기준이 없는 데 있습니다.
+      이 입문 과정은 2시간 동안 단위 테스트의 목적과 구조를 먼저 정리합니다.
+      이어서 함수 단위 테스트를 직접 작성하는 과정을 따라 하며 손에 익혀 갑니다.
+      2026년 8월 12일 온라인(Zoom)으로 진행합니다. 신청은 https://lecture.example.com/unit-test 에서 받습니다.
+  status: "l_blocked"

@@ -1,0 +1,101 @@
+# 예시 — Phase L 성공 케이스 (페북·인스타·블로그 3채널 문구 생성 완료)
+#
+# intake.extensions.sns 의 세 채널이 모두 true 로 선택된 강의에서,
+# meta·design·promo(카드뉴스)를 읽어 채널별 홍보 문구를 1패스 생성한 결과.
+#
+# 핵심:
+#   - writing-workflow 를 대화형 호출하지 않고 참조파일만 로드해 1패스 생성 (F6)
+#   - 인스타 캡션은 promo.cardnews 이미지를 참조하고 300자 이내 + 해시태그
+#   - 일시·장소·신청처는 meta.event 와 정합 (HR-F3) — "7월 5일", 신청처 일치
+#   - 날조 사회적 증거 없음 (HR-F4) — 만족도·합격률·보장 문구 없음
+#   - 대외 발행물이므로 branch_status.promo = l_blocked + Hook 5 사람 검토 대기
+
+meta:
+  title: "마케팅 실무자용 GA4 도입 90분 워크숍"
+  status: phase_k_complete        # ← 선행조건. Phase K 완료 후 L 실행
+  duration_min: 90
+  previous_status: phase_k_complete
+  branch_status:
+    promo: l_blocked              # ← 분기 상태 단일 권위 소스. 사람 검토 대기
+  event:
+    date: "2026-07-05"
+    place: "강남 세미나실 A"
+    apply_url: "https://lecture.example.com/ga4"
+
+intake:
+  audience:
+    role: "마케팅 실무자"
+    level: intermediate
+  duration:
+    total_min: 90
+    sessions: []
+  format: offline
+  extensions:
+    cardnews: true
+    sns:                          # ← 갈래 β L 게이트. 세 채널 모두 선택됨
+      facebook: true
+      instagram: true
+      blog: true
+
+# 가치/베네핏 문구의 원천. outcomes[].statement → 학습자 이득 문구.
+design:
+  outcomes:
+    - id: "O1"
+      statement: "GA4 이벤트 기반 데이터 모델을 설명할 수 있다"
+      bloom: understand
+      evidence_refs: ["A1"]
+    - id: "O2"
+      statement: "전환 이벤트를 직접 설정할 수 있다"
+      bloom: apply
+      evidence_refs: ["ACT1"]
+  assessments: []
+  moves: []
+
+# Phase L 산출물 — 이 모듈이 쓰는 유일한 섹션
+promo:
+  # Phase K 산출물(인스타 캡션이 참조). L 은 cardnews 를 읽기만 한다.
+  cardnews:
+    slides_path: "output/2026-07-ga4-workshop/promo/slides.md"
+    png_paths:
+      - "output/2026-07-ga4-workshop/promo/slide-1.png"
+      - "output/2026-07-ga4-workshop/promo/slide-2.png"
+      - "output/2026-07-ga4-workshop/promo/slide-3.png"
+      - "output/2026-07-ga4-workshop/promo/slide-4.png"
+      - "output/2026-07-ga4-workshop/promo/slide-5.png"
+    slides:
+      - role: cover
+        text: "마케팅 실무자용 GA4 도입 90분 워크숍 · 2026년 7월 5일"
+      - role: cta
+        text: "지금 신청하세요. 2026년 7월 5일, 강남 세미나실 A에서 만나요."
+    status: "k_complete"
+
+  # Phase L 이 쓰는 채널별 문구 (HR-F3/F4 스캔 대상)
+  copy:
+    facebook: |
+      UA는 손에 익었는데 GA4로 넘어오니 화면부터 낯설다는 이야기를 자주 듣습니다.
+      문제는 도구가 바뀐 것이 아니라 데이터를 보는 단위가 이벤트 중심으로 바뀐 데 있습니다.
+      이 워크숍은 90분 동안 GA4 이벤트 모델을 내 말로 설명할 수 있는 수준까지 정리합니다.
+      전환 이벤트를 직접 설정하는 과정을 실습으로 따라 하며 손에 익혀 갑니다.
+      2026년 7월 5일, 강남 세미나실 A에서 진행합니다. 신청은 https://lecture.example.com/ga4 에서 받습니다.
+    instagram: |
+      UA는 익숙한데 GA4는 막막하다면, 90분이면 이벤트 모델을 내 말로 정리할 수 있습니다.
+      전환 이벤트 설정까지 실습으로 가져가세요. 신청은 프로필 링크에서.
+      2026년 7월 5일 · 강남 세미나실 A
+
+      #GA4 #구글애널리틱스 #마케팅실무 #데이터분석 #이벤트추적 #전환설정 #마케터워크숍 #실무교육
+    blog: |
+      ## 누구를 위한 강의인가
+
+      UA 환경에는 익숙하지만 GA4 이벤트 기반 모델 앞에서 막막함을 느끼는 마케팅 실무자를 위한 90분 워크숍입니다.
+      도구 사용법을 나열하기보다, 데이터를 보는 단위가 어떻게 바뀌었는지부터 정리합니다.
+
+      ## 무엇을 얻는가
+
+      첫째, GA4 이벤트 기반 데이터 모델을 내 말로 설명할 수 있게 됩니다.
+      둘째, 전환 이벤트를 직접 설정하는 과정을 실습으로 익혀 현업에 바로 적용합니다.
+
+      ## 신청 안내
+
+      일시는 2026년 7월 5일이며, 장소는 강남 세미나실 A입니다.
+      신청은 https://lecture.example.com/ga4 에서 받습니다.
+  status: "l_blocked"
