@@ -84,3 +84,15 @@ def test_f4_blocks_fabricated_variants():
     for bad in ["합격 보장", "후기 50건", "수강생 후기 폭발", "98% 만족", "검증된 효과"]:
         sot = {"promo": {"copy": {"facebook": bad, "instagram": "", "blog": ""}}}
         assert rule_f4_no_fabricated_proof(sot)["status"] == "fail", bad
+
+
+def test_f2_fails_on_unverified_evidence_reference():
+    """claim이 존재하는 evidence를 가리켜도 그 evidence가 verified=false면 orphan."""
+    from validators.truth_rules import rule_f2_orphan_claims
+    sot = {
+        "research": {"evidence": [{"id": "ev-009", "verified": False, "source_url": ""}]},
+        "content": {"factual_claims": [{"id": "claim-x", "text": "...", "evidence_id": "ev-009"}]},
+    }
+    r = rule_f2_orphan_claims(sot)
+    assert r["status"] == "fail"
+    assert "claim-x" in r["detail"]
