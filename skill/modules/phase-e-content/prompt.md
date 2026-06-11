@@ -139,14 +139,63 @@ activity 블록에도 해당 `slide_slots`의 슬라이드 작성 포함 (활동
 
 ---
 
-## Step 6: SOT 작성 및 완료
+## Step 6: E-gate (Phase E 종료 검증 — 사실 무오류)
 
-모든 블록 처리 완료 후:
+생성된 content에 리서치에 없던 새 사실주장(통계·인용 창작)이 침투했는지 검사하는 1차 게이트.
+**분류·검증은 콘텐츠 생성자와 분리된 주체가 수행한다**(자가검증 맹점 회피). H가 최종 백스톱.
+
+### 6a. 출처 필요 사실주장 추출 (분리된 분류 에이전트)
+
+생성된 content를 **분리된 분류 에이전트**(`classify_claims` 계약)에 넘겨
+**'출처 필요 사실주장'만** 추출한다. 분류 결과는 `validate_classification`으로 형식 검증한다.
+
+- **포함**: 통계·고유수치·날짜·인용·검증 가능한 사실 단언
+  (예: "B2B 마케팅팀의 63%가...", "UA는 2024년 7월 종료").
+- **제외(화이트리스트)**: 일반상식, 비유·예시("마치 ~처럼", "요리에 비유하면"),
+  교육적 서술("세 가지를 기억하세요"), 강사 추론·의견, 용어 정의.
+- **모든 문장을 넣지 않는다.** 과차단(over-blocking)은 결함이다.
+
+추출한 각 주장을 `content.factual_claims`에 `{id, text, evidence_id}` 형식으로 기록한다.
+
+### 6b. evidence_id 역참조
+
+각 주장에 `evidence_id`를 부여한다. **`research.evidence`의 `verified: true` 항목(ev-ID)** 과 매칭한다.
+
+- 매칭되는 검증 evidence가 있으면 그 ev-ID를 `evidence_id`에 기록.
+- 매칭이 없거나 가리킬 evidence가 미검증(`verified: false`)이면 `evidence_id: null`(= orphan).
+- **주의**: `research.evidence`(팩트체크 감사 추적, ev-ID)와 `research.evidence_pack`(콘텐츠 소스, E-ID)은
+  서로 다른 섹션이다. E-gate가 참조하는 것은 `research.evidence`이다.
+
+### 6c. HR-F2 검사
+
+```bash
+python3 skill/scripts/verify_truth_rules.py <sot 경로>
+```
+
+`[FAIL] HR-F2 orphan_claims` 가 나오면 orphan 목록을 확인한다.
+
+### 6d. orphan 재작업
+
+orphan(미참조 또는 미검증 evidence 참조)이 있으면 **해당 슬롯을 재작업**한다.
+
+- 1순위: 그 주장을 뒷받침하는 검증 evidence를 확보하여 `evidence_id` 연결.
+- 검증 evidence를 끝내 확보하지 못하면 → 해당 슬라이드 script에서 그 사실주장 표현을 수정.
+- **재작업 3회 실패** 시: 그 주장을 **제거**하거나 **"미확인" 프레이밍**("아직 검증되지 않았지만…")으로만
+  남긴다. 검증 안 된 사실에 결론을 기대는 **하중 주장(load-bearing claim)은 금지**한다. 이 처리를 보고에 남긴다.
+
+`verify_truth_rules.py`가 **exit 0**(orphan 0)이 될 때까지 반복한다. exit 0이어야 Step 7로 진행한다.
+
+---
+
+## Step 7: SOT 작성 및 완료
+
+모든 블록 처리 + E-gate 통과 후:
 
 1. `content.glossary` 확정 기록
 2. `content.slides` 전체 기록
 3. `content.activities` 전체 기록
-4. `meta.status = phase_e_complete` 로 갱신
+4. `content.factual_claims` 기록 (E-gate 산출, orphan 0 상태)
+5. `meta.status = phase_e_complete` 로 갱신
 
 ---
 
@@ -159,4 +208,7 @@ activity 블록에도 해당 `slide_slots`의 슬라이드 작성 포함 (활동
 | research 없이 통계 인용 | 플레이스홀더 `[통계 필요: 주제]` + 경고 기록 (이 플레이스홀더만 허용) |
 | body 불릿 7개 초과 | 즉시 인라인 축소 |
 | activity duration 미달 | duration_min 상향 조정 |
+| E-gate: orphan claim 발견 (HR-F2 fail) | 해당 슬롯 재작업 — evidence 연결 또는 표현 수정. 3회 실패 시 제거/"미확인" 라벨 |
+| E-gate: verify_truth_rules exit ≠ 0 | orphan 0 될 때까지 6d 반복. exit 0 전 Phase F 진입 차단 |
+| 일반상식·비유를 factual_claims에 등록 (과차단) | 분류 기준 재적용 — 화이트리스트 항목 제거 |
 | SOT content 작성 실패 | phase_e_error 기록 + error_message |
