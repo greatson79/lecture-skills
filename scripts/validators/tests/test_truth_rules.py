@@ -1,0 +1,28 @@
+"""Tests for truth_rules.py — 진실성 Hard Rules HR-F1~F4 (pass/fail cases)."""
+from pathlib import Path
+import sys
+
+import yaml
+
+# Match existing import convention (test_verify_hard_rules.py):
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from validators.truth_rules import rule_f1_evidence_verified
+
+FIX = Path(__file__).parent / "fixtures"
+
+
+def _load(name: str) -> dict:
+    return yaml.safe_load((FIX / name).read_text(encoding="utf-8"))
+
+
+def test_f1_passes_when_all_evidence_verified():
+    sot = _load("sot_extended_clean.yml")
+    r = rule_f1_evidence_verified(sot)
+    assert r["status"] == "pass"
+
+
+def test_f1_fails_on_unverified_evidence():
+    sot = _load("sot_unverified.yml")
+    r = rule_f1_evidence_verified(sot)
+    assert r["status"] == "fail"
+    assert "ev-002" in r["detail"]
