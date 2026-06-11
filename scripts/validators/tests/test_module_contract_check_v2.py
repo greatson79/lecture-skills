@@ -206,3 +206,70 @@ def test_sample_module_has_examples():
         pytest.skip("_sample module not yet created")
     examples = list((sample_dir / "examples").glob("*.yml")) + list((sample_dir / "examples").glob("*.md"))
     assert len(examples) >= 1, "examples/ must have at least one .yml or .md file"
+
+
+# ---------------------------------------------------------------------------
+# E. write-conflict — prerequisite-chain awareness (sequential co-write allowed)
+# ---------------------------------------------------------------------------
+
+def test_sequential_cowrite_is_not_conflict():
+    """A precedes B (B.prerequisite_status == A.on_complete): co-writing 'nlm' is safe."""
+    fms = {
+        "phase-i": {
+            "prerequisite_status": "phase_h_complete",
+            "on_complete": "phase_x_complete",
+            "writes_sot": ["nlm"],
+        },
+        "phase-j": {
+            "prerequisite_status": "phase_x_complete",
+            "on_complete": "phase_y_complete",
+            "writes_sot": ["nlm"],
+        },
+    }
+    errors = check_write_conflicts(fms, False)
+    assert errors == [], f"sequential co-write must not conflict, got: {errors}"
+
+
+def test_transitive_sequential_cowrite_is_not_conflict():
+    """A → C → E chain: A and E co-writing a section is still sequential (transitive)."""
+    fms = {
+        "phase-a": {"prerequisite_status": "start", "on_complete": "a_done", "writes_sot": ["promo"]},
+        "phase-c": {"prerequisite_status": "a_done", "on_complete": "c_done", "writes_sot": ["other"]},
+        "phase-e": {"prerequisite_status": "c_done", "on_complete": "e_done", "writes_sot": ["promo"]},
+    }
+    errors = check_write_conflicts(fms, False)
+    assert errors == [], f"transitive sequential co-write must not conflict, got: {errors}"
+
+
+def test_concurrent_cowrite_is_conflict():
+    """C and D share the same prerequisite_status (both start from z) — concurrent, conflict."""
+    fms = {
+        "phase-c": {"prerequisite_status": "phase_z_complete", "on_complete": "c_done", "writes_sot": ["promo"]},
+        "phase-d": {"prerequisite_status": "phase_z_complete", "on_complete": "d_done", "writes_sot": ["promo"]},
+    }
+    errors = check_write_conflicts(fms, False)
+    assert len(errors) == 1, f"expected exactly 1 conflict, got: {errors}"
+    assert "conflict" in errors[0]
+    assert "promo" in errors[0]
+
+
+def test_cycle_defense_does_not_hang():
+    """A cyclic prerequisite chain must not loop forever; concurrent pair still flagged."""
+    fms = {
+        "mod-x": {"prerequisite_status": "y_done", "on_complete": "x_done", "writes_sot": ["sec"]},
+        "mod-y": {"prerequisite_status": "x_done", "on_complete": "y_done", "writes_sot": ["sec"]},
+    }
+    # x precedes y (y.prereq == x.on_complete) AND y precedes x — they form a cycle,
+    # so they are treated as sequentially linked (no conflict). Must terminate.
+    errors = check_write_conflicts(fms, False)
+    assert isinstance(errors, list)  # primarily: it returns without hanging
+
+
+def test_legacy_no_prereq_fields_still_conflicts():
+    """Modules with no prerequisite_status/on_complete (legacy) co-writing a section conflict."""
+    fms = {
+        "mod-a": {"writes_sot": ["design"]},
+        "mod-b": {"writes_sot": ["design", "content"]},
+    }
+    errors = check_write_conflicts(fms, False)
+    assert any("conflict" in e and "design" in e for e in errors)

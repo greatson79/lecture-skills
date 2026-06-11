@@ -205,19 +205,74 @@ def validate_contract(
     return errors, warnings
 
 
+def _build_precedence(all_frontmatters: dict[str, dict]):
+    """Return a `precedes(a, b)` predicate aware of prerequisite_status → on_complete chains.
+
+    Module A *precedes* module B when there is a forward chain of modules
+    M0=A, M1, ..., Mk=B where each Mi.on_complete == M(i+1).prerequisite_status.
+    Modules linked this way run sequentially, so co-writing the same SOT section
+    is safe (sequential co-write), not a concurrent-write conflict.
+    """
+    # produces: status value -> [modules whose prerequisite_status == that value]
+    consumers: dict[str, list[str]] = {}
+    for name, fm in all_frontmatters.items():
+        prereq = fm.get("prerequisite_status")
+        if prereq:
+            consumers.setdefault(prereq, []).append(name)
+
+    def precedes(a: str, b: str) -> bool:
+        if a == b:
+            return False
+        visited: set[str] = set()
+        # BFS forward from a's on_complete status
+        frontier: list[str] = [a]
+        while frontier:
+            cur = frontier.pop()
+            if cur in visited:
+                continue
+            visited.add(cur)
+            cur_status = all_frontmatters.get(cur, {}).get("on_complete")
+            if not cur_status:
+                continue
+            for nxt in consumers.get(cur_status, []):
+                if nxt == b:
+                    return True
+                if nxt not in visited:
+                    frontier.append(nxt)
+        return False
+
+    return precedes
+
+
 def check_write_conflicts(all_frontmatters: dict[str, dict], fix_suggestions: bool) -> list[str]:
     section_writers: dict[str, list[str]] = {}
     for module_name, fm in all_frontmatters.items():
         for section in fm.get("writes_sot", []):
             section_writers.setdefault(section, []).append(module_name)
 
+    precedes = _build_precedence(all_frontmatters)
+
     errors: list[str] = []
     for section, writers in section_writers.items():
-        if len(writers) > 1:
-            msg = f"writes_sot conflict: section '{section}' claimed by {writers}"
+        if len(writers) <= 1:
+            continue
+        # A conflict exists only for pairs that can run concurrently — i.e. neither
+        # module (transitively) precedes the other. Sequential co-writes are safe.
+        conflict_pairs: list[list[str]] = []
+        for i in range(len(writers)):
+            for j in range(i + 1, len(writers)):
+                a, b = writers[i], writers[j]
+                if not (precedes(a, b) or precedes(b, a)):
+                    conflict_pairs.append(sorted([a, b]))
+        if conflict_pairs:
+            msg = (
+                f"writes_sot conflict: section '{section}' concurrently claimed by "
+                f"{conflict_pairs if len(conflict_pairs) > 1 else conflict_pairs[0]}"
+            )
             errors.append(msg)
             if fix_suggestions:
-                print(f"  FIX: Only one module may own writes to '{section}'. Reassign or split responsibilities.")
+                print(f"  FIX: Section '{section}' is written by modules with no prerequisite chain between them. "
+                      f"Make them sequential (prerequisite_status → on_complete) or split responsibilities.")
     return errors
 
 
