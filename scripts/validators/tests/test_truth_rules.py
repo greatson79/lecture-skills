@@ -6,7 +6,7 @@ import yaml
 
 # Match existing import convention (test_verify_hard_rules.py):
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from validators.truth_rules import rule_f1_evidence_verified
+from validators.truth_rules import rule_f1_evidence_verified, rule_f2_orphan_claims
 
 FIX = Path(__file__).parent / "fixtures"
 
@@ -26,3 +26,16 @@ def test_f1_fails_on_unverified_evidence():
     r = rule_f1_evidence_verified(sot)
     assert r["status"] == "fail"
     assert "ev-002" in r["detail"]
+
+
+def test_f2_passes_when_claims_have_evidence_refs():
+    sot = _load("sot_extended_clean.yml")
+    r = rule_f2_orphan_claims(sot)
+    assert r["status"] == "pass"
+
+
+def test_f2_fails_on_orphan_claim():
+    sot = _load("sot_orphan.yml")
+    r = rule_f2_orphan_claims(sot)
+    assert r["status"] == "fail"
+    assert "claim-2" in r["detail"]
