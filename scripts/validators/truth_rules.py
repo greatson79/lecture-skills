@@ -11,6 +11,7 @@ HR-F2: 출처로 추적되지 않는 사실주장은 강의에 사실로 진입 
 """
 from __future__ import annotations
 
+import re
 from typing import Any
 
 
@@ -55,4 +56,67 @@ def rule_f2_orphan_claims(sot: dict) -> dict[str, Any]:
         "name": "orphan_claims",
         "status": "pass" if passed else "fail",
         "detail": "no orphans" if passed else f"orphan/unverified-ref claims: {orphans}",
+    }
+
+
+def _date_matches(meta_date: str, promo_token: str) -> bool:
+    """promo 날짜 토큰의 숫자들이 모두 meta.event.date 안에 존재하면 일치로 본다."""
+    nums = re.findall(r"\d+", promo_token)
+    return all(n in meta_date for n in nums) if nums else False
+
+
+def rule_f3_promo_meta_consistency(sot: dict) -> dict[str, Any]:
+    """HR-F3: promo 문구의 날짜가 meta.event.date 와 정합한지 검사."""
+    event = sot.get("meta", {}).get("event", {}) or {}
+    copy = sot.get("promo", {}).get("copy", {}) or {}
+    copies = " ".join(v for v in copy.values() if v)
+    if not copies.strip():
+        return {
+            "rule": "F3",
+            "name": "promo_meta_consistency",
+            "status": "skip",
+            "detail": "no promo copy",
+        }
+    issues = []
+    dates = re.findall(r"\d{1,2}월\s?\d{1,2}일|\d{4}-\d{2}-\d{2}", copies)
+    if event.get("date") and dates:
+        if not any(_date_matches(event["date"], d) for d in dates):
+            issues.append(f"promo date {dates} != meta {event['date']}")
+    passed = len(issues) == 0
+    return {
+        "rule": "F3",
+        "name": "promo_meta_consistency",
+        "status": "pass" if passed else "fail",
+        "detail": issues or "consistent",
+    }
+
+
+FABRICATION_PATTERNS = [
+    r"\d+\s*%\s*(만족|효과)",
+    r"수강생\s*\d+",
+    r"검증된\s*효과",
+    r"후기",
+    r"보장",
+    r"100\s*%\s*성공",
+]
+
+
+def _card_texts(sot: dict) -> list[str]:
+    """카드뉴스 slides.md 파싱은 Task 11에서 연결; 현재 빈 리스트 스텁."""
+    return []
+
+
+def rule_f4_no_fabricated_proof(sot: dict) -> dict[str, Any]:
+    """HR-F4: promo 전체에서 조작된 사회적 증거 금지패턴 스캔."""
+    copy = sot.get("promo", {}).get("copy", {}) or {}
+    copies = " ".join(v for v in copy.values() if v)
+    cardnews = " ".join(_card_texts(sot))
+    blob = copies + " " + cardnews
+    hits = [p for p in FABRICATION_PATTERNS if re.search(p, blob)]
+    passed = len(hits) == 0
+    return {
+        "rule": "F4",
+        "name": "no_fabricated_proof",
+        "status": "pass" if passed else "fail",
+        "detail": "clean" if passed else f"fabrication patterns: {hits}",
     }

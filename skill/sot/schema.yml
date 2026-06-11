@@ -52,6 +52,13 @@ properties:
         properties:
           nlm: { type: string, enum: ["skipped", "i_running", "i_complete", "j_running", "j_complete", "error"] }
           promo: { type: string, enum: ["skipped", "k_running", "k_complete", "l_running", "l_blocked", "l_complete", "error"] }
+      event:
+        type: object
+        additionalProperties: false
+        properties:
+          date: { type: string }
+          place: { type: string }
+          apply_url: { type: string }
 
   intake:
     type: object

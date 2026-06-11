@@ -6,7 +6,12 @@ import yaml
 
 # Match existing import convention (test_verify_hard_rules.py):
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from validators.truth_rules import rule_f1_evidence_verified, rule_f2_orphan_claims
+from validators.truth_rules import (
+    rule_f1_evidence_verified,
+    rule_f2_orphan_claims,
+    rule_f3_promo_meta_consistency,
+    rule_f4_no_fabricated_proof,
+)
 
 FIX = Path(__file__).parent / "fixtures"
 
@@ -39,3 +44,21 @@ def test_f2_fails_on_orphan_claim():
     r = rule_f2_orphan_claims(sot)
     assert r["status"] == "fail"
     assert "claim-2" in r["detail"]
+
+
+def test_f3_fails_when_promo_date_mismatches_meta():
+    sot = _load("sot_promo_violation.yml")
+    r = rule_f3_promo_meta_consistency(sot)
+    assert r["status"] == "fail"
+
+
+def test_f4_fails_on_fabricated_testimonial():
+    sot = _load("sot_promo_violation.yml")
+    r = rule_f4_no_fabricated_proof(sot)
+    assert r["status"] == "fail"
+
+
+def test_f3_f4_pass_on_clean():
+    sot = _load("sot_extended_clean.yml")
+    assert rule_f3_promo_meta_consistency(sot)["status"] in ("pass", "skip")
+    assert rule_f4_no_fabricated_proof(sot)["status"] == "pass"
