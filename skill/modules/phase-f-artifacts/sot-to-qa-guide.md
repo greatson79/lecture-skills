@@ -3,6 +3,28 @@
 Q&A 대응집은 비전문가 강사가 청중 질문에 막히지 않도록 하는 핵심 안전망이다.
 "모를 때" 우아하게 넘기는 문장까지 포함한다.
 
+## 출처노트 집행 (URL 병기) — 진실성 규칙 (필수)
+
+> **AI 기억으로 출처를 지어내지 말 것.** 출처는 반드시 `research.evidence`에서 `evidence_id`로 역참조한 것만 표기한다(절대기준 — 사실 무오류).
+
+전문가 답변이 통계·고유수치·인용 등 검증 가능한 사실에 근거할 때마다:
+
+1. 그 근거가 `content.factual_claims[]`의 어느 항목에서 왔는지 찾아 그 `evidence_id`를 읽는다.
+2. `evidence_id`로 `research.evidence[]`를 역참조해 `{source_url, source_quote}`를 가져온다.
+3. 그 출처를 **답변 끝에 URL 병기**로 부착한다: `(근거: {source_url})`.
+4. `evidence_id`가 있는 사실주장은 **출처 병기 없이 답변에 싣지 않는다**(출처노트 누락 금지). 근거 없는 일반 안내·회피 문장에는 출처를 붙이지 않는다.
+
+```python
+claims = {c['id']: c for c in sot.get('content', {}).get('factual_claims', [])}
+evidence = {e['id']: e for e in sot.get('research', {}).get('evidence', [])}
+
+def answer_source(claim_id):
+    ev_id = claims.get(claim_id, {}).get('evidence_id')
+    if not ev_id:                      # orphan은 E-gate(HR-F2)에서 이미 차단됨
+        return ""
+    return f"(근거: {evidence[ev_id]['source_url']})"  # research.evidence에서만 읽는다 (기억 금지)
+```
+
 ## 문서 구조
 
 ### 표지

@@ -3,6 +3,31 @@
 교안은 강의자가 읽으면서 강의할 수 있는 완전한 낭독 스크립트다.
 비전문가 강사가 전문가처럼 보이게 하는 핵심 산출물.
 
+## 출처노트 집행 (각주) — 진실성 규칙 (필수)
+
+> **AI 기억으로 출처를 지어내지 말 것.** 출처는 반드시 `research.evidence`에서 `evidence_id`로 역참조한 것만 표기한다(절대기준 — 사실 무오류).
+
+스크립트 본문에 통계·고유수치·인용·검증 가능한 사실 단언이 들어갈 때마다:
+
+1. 해당 문장이 `content.factual_claims[]`의 어느 항목에서 왔는지 찾아 그 `evidence_id`를 읽는다.
+2. `evidence_id`로 `research.evidence[]`를 역참조해 `{source_url, source_quote}`를 가져온다.
+3. 그 출처를 **해당 스크립트 문단 끝에 각주**로 부착한다: `[출처: {source_url}]` (필요 시 `source_quote` 요약 병기).
+4. `evidence_id`가 있는 사실주장은 **각주 없이 본문에 싣지 않는다**(출처노트 누락 금지).
+
+```python
+# factual_claims → evidence 역참조 (모델 기억 인용 금지)
+claims = {c['id']: c for c in sot.get('content', {}).get('factual_claims', [])}
+evidence = {e['id']: e for e in sot.get('research', {}).get('evidence', [])}
+
+def source_footnote(claim_id):
+    ev_id = claims.get(claim_id, {}).get('evidence_id')
+    if not ev_id:                      # orphan은 E-gate(HR-F2)에서 이미 차단됨
+        return ""
+    ev = evidence[ev_id]               # research.evidence에서만 읽는다 (기억 금지)
+    return f"[출처: {ev['source_url']}]"
+# 스크립트 문단에 사실주장이 포함되면 source_footnote(claim_id)를 문단 끝 각주로 부착
+```
+
 ## 문서 구조
 
 ### 표지

@@ -76,8 +76,9 @@ CLI 가용성 실패(`create`/`download`)일 때만 진입.
    - `artifact_id`: 스튜디오 artifact 식별자(폴백 시 비워두거나 `"fallback"`).
    - `format`: `"Briefing Doc"`(정상) 또는 `"synthesized-summary (fallback)"`(폴백).
    - `local_path`: `"output/{강의이름}/nlm-요약보고서.md"`.
-2. `SOT.meta.branch_status.nlm = "j_complete"` 전이.
-3. `SOT.meta.status = "phase_j_complete"` 전이.
+2. `SOT.meta.branch_status.nlm = "j_complete"` 전이(갈래 α 마감 — 분기 상태의 단일 권위 소스).
+3. 하네스 `on_complete: phase_j_complete` 이벤트로 갈래 α 완료를 알린다.
+   - **주의**: 갈래 α·β가 G 후 병렬 실행되므로 분기 모듈은 `meta.status`(메인 체인 상태)를 **덮어쓰지 않는다**. `meta.status`의 `phase_h_complete` 전이는 H가 `branch_status.nlm`·`branch_status.promo` 두 갈래 완료를 확인한 뒤 수행한다.
 4. 사용자 보고: 보고서 경로, 생성 방식(정식/합성 폴백), 진실성 주의(아래) 안내.
 
 ## 진실성 주의 (보고 시 반드시 전달)

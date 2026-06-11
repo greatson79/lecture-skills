@@ -1,6 +1,6 @@
 ---
 module_id: phase-k-promo-cardnews
-prerequisite_status: phase_h_complete
+prerequisite_status: phase_g_complete
 reads_sot: [meta, intake, design, content]
 writes_sot: [promo]
 invokes_agents: []
@@ -13,15 +13,17 @@ on_blocked: phase_k_blocked
 
 # Phase K — 강의 홍보 카드뉴스 (갈래 β, opt-in)
 
-완성·전달된 강의를 홍보하기 위한 **1080×1080 카드뉴스 5장**을 생성한다.
+G 검증을 통과한 강의 콘텐츠를 홍보하기 위한 **1080×1080 카드뉴스 5장**을 생성한다.
 이 모듈은 **선택적 확장**이며 `intake.extensions.cardnews == true` 일 때만 실행된다.
+
+> **실행 위치(PRD 모델)**: 갈래 β는 **G 검증 통과 후, H 최종 전달 전**에 실행된다(`A→B→C★→D→E→[E-gate]→F→G→(α: I→J ∥ β: K→L)→H`). H는 두 갈래(α·β) 완료를 `branch_status`로 기다리는 **최종 통합 전달**이다. F 산출물·G 검증은 이미 완료된 상태이므로 홍보물은 **검증 통과 콘텐츠 기반**으로 만든다(H 전달 이후가 아니다).
 
 > **강의 홍보 전용 디자인**으로 신규 제작한다. 교회 설교용 `sns-cardnews` 템플릿을
 > 재사용하지 않으며, 복음비트 게이트도 적용하지 않는다(콘텐츠 성격이 다름).
 
 ## 선행조건
 
-- `SOT.meta.status == phase_h_complete` (강의 패키지가 완성·전달된 뒤 홍보물 생성)
+- `SOT.meta.status == phase_g_complete` (3중 검증 통과한 콘텐츠 기반 홍보물 생성. H 최종 전달 전 분기 실행)
 - `SOT.intake.extensions.cardnews == true` — `false`/미설정이면 갈래 β 전체 스킵
   (`SOT.meta.branch_status.promo = "skipped"` 기록 후 종료)
 - Node.js 18+ 와 `puppeteer` 설치 필요(슬라이드 PNG 캡처). 미설치 시 에러 **P-1** 안내.

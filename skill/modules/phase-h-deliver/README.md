@@ -11,13 +11,19 @@ on_error: phase_h_error
 on_blocked: phase_h_blocked
 ---
 
-# Phase H: 전달 (Deliver)
+# Phase H: 전달 (Deliver) — 최종 통합 전달
 
 ## 목적
 
-강의 패키지 완성을 사용자에게 알리고, **8종 강의 패키지**(docx × 7 + pptx × 1) 링크와 요약을 전달한다.
-opt-in 갈래(α NLM · β 홍보)를 선택한 경우, **선택된 보고서/홍보물도 함께 일괄 전달**한다.
+H는 **최종 통합 전달**이다. **8종 강의 패키지**(docx × 7 + pptx × 1) 링크와 요약을 전달하고,
+opt-in 갈래(α NLM · β 홍보)를 선택한 경우 **선택된 보고서/홍보물도 함께 일괄 전달**한다.
 재작업 요청 시 어떤 Phase를 재실행해야 하는지 안내한다.
+
+> **실행 모델(PRD)**: `A→B→C★→D→E→[E-gate]→F→G→(α: I→J ∥ β: K→L)→H`.
+> 갈래 α·β는 **G 검증 통과 후 H 전달 전**에 병렬 실행되며, H는 두 갈래의 산출(α=`SOT.nlm`, β=`SOT.promo`)을 포함해 한 번에 전달한다.
+> 정적 선행조건(`prerequisite_status`)은 **G 후 적격**이지만, **실제 전달은 런타임 게이트**로 보류된다:
+> H는 `branch_status.nlm`·`branch_status.promo`가 **모두 `complete` 또는 `skipped`가 될 때까지**(갈래 β는 L의 Hook 5 통과 포함) 전달을 보류하고 분기 완료를 기다린다.
+> 즉 분기 산출물은 "H 이후"가 아니라 **"H가 기다리는 입력"**이다.
 
 ## 일괄 전달 대상 (분기 전달)
 
@@ -46,7 +52,7 @@ opt-in 갈래(α NLM · β 홍보)를 선택한 경우, **선택된 보고서/�
    - `meta.branch_status.promo ∈ {complete(l_complete)·skipped}`
    - **갈래 β 선택 시**: L의 **Hook 5(사용자 홍보 문구 확인)** 통과 후에만 `promo`가 `l_complete`가 된다. **autopilot이라도 사람 승인 없이 홍보물을 H로 완주 전달하지 않는다**(대외 발행물 — 의도된 게이트).
 
-> **참고 — 분기 실행 순서**: 현재 I/J/K/L 모듈은 핵심 강의 패키지 전달(H) 이후 실행되도록 `prerequisite_status: phase_h_complete`로 구현되어 있다. 즉 H는 (1) 강의 패키지 전달 → (2) 선택 갈래 실행 → (3) 갈래 산출물을 포함한 최종 요약, 순으로 두 번 요약될 수 있다. 어느 경우든 위 4·5 게이트(진실성·사람 검토)는 **모든 대외 전달 전에** 충족돼야 한다.
+> **분기 실행 순서(PRD 모델)**: I/J/K/L 모듈은 **G 검증 통과 후**(`prerequisite_status: phase_g_complete`) H 전달 전에 갈래 α·β로 병렬 실행된다. H는 정적으로는 `phase_g_complete` 후 적격이지만, **실제 전달은 위 5번 런타임 게이트**(`branch_status` 두 갈래 완료 + 갈래 β의 Hook 5)로 보류된다. 두 갈래가 마감(complete/skipped)되면 H가 강의 패키지 + 갈래 산출물을 **한 번에** 통합 전달한다. 위 4·5 게이트(진실성·사람 검토)는 **모든 대외 전달 전에** 충족돼야 한다.
 
 ## 실행 파일
 

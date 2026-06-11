@@ -1,6 +1,7 @@
 # Phase I 실행 절차 — NotebookLM 자료 업로드
 
 > 갈래 α(opt-in). `SOT.intake.extensions.nlm_report == true` 일 때만 실행.
+> 실행 위치: **G 검증 통과 후, H 최종 전달 전**(`…→F→G→(α: I→J ∥ β: K→L)→H`). H가 분기 완료를 기다린다.
 > 도구: `skill/scripts/md_bundle.py`(build_bundle), `nlm` CLI(v0.5.27).
 
 ## 0. 게이트 확인 (필수 — 가장 먼저)
@@ -9,7 +10,7 @@
    - `true` 가 아니면(또는 미설정) → 갈래 α 스킵:
      - `SOT.meta.branch_status.nlm = "skipped"` 기록
      - 사용자에게 "NotebookLM 확장 미선택 — Phase I/J 스킵" 안내 후 종료.
-2. `SOT.meta.status == "phase_h_complete"` 확인. 아니면 즉시 중단(상류 미완).
+2. `SOT.meta.status == "phase_g_complete"` 확인(3중 검증 완료). 아니면 즉시 중단(상류 미완).
 3. 실행 시작 시 `SOT.meta.branch_status.nlm = "i_running"` 기록.
 
 ## 1. nlm CLI · 인증 확인
@@ -79,8 +80,9 @@ nlm source add {notebook_id} \
 ## 5. SOT 기록 + 상태 전이
 
 1. `SOT.nlm.notebook_id`, `SOT.nlm.source_ids`, `SOT.nlm.status = "i_complete"` 기록.
-2. `SOT.meta.branch_status.nlm = "i_complete"` 전이.
-3. `SOT.meta.status = "phase_i_complete"` 전이.
+2. `SOT.meta.branch_status.nlm = "i_complete"` 전이(분기 상태의 단일 권위 소스).
+3. 하네스 `on_complete: phase_i_complete` 이벤트로 J 진입을 트리거한다.
+   - **주의**: 갈래 α·β가 G 후 병렬 실행되므로 분기 모듈은 `meta.status`(메인 체인 상태)를 **덮어쓰지 않는다**. 분기 진행은 `branch_status.nlm`/`branch_status.promo`로만 추적하고, `meta.status`는 H가 분기 완료를 확인한 뒤 `phase_h_complete`로 전이한다.
 4. 사용자에게 보고: 노트북명, 업로드된 소스 수, 다음 단계(Phase J 요약보고서) 안내.
 
 ## 에러 처리 요약

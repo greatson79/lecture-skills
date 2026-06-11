@@ -1,6 +1,6 @@
 ---
 module_id: phase-i-nlm-upload
-prerequisite_status: phase_h_complete
+prerequisite_status: phase_g_complete
 reads_sot: [meta, intake, artifacts, content]
 writes_sot: [nlm]
 invokes_agents: []
@@ -13,12 +13,14 @@ on_blocked: phase_i_blocked
 
 # Phase I — NotebookLM 자료 업로드 (갈래 α, opt-in)
 
-검증 통과한 강의 콘텐츠를 NotebookLM 노트북에 업로드해, Phase J 요약보고서 생성의 소스로 삼는다.
+검증(G) 통과한 강의 콘텐츠를 NotebookLM 노트북에 업로드해, Phase J 요약보고서 생성의 소스로 삼는다.
 이 모듈은 **선택적 확장**이며 `intake.extensions.nlm_report == true` 일 때만 실행된다.
+
+> **실행 위치(PRD 모델)**: 갈래 α는 **G 검증 통과 후, H 최종 전달 전**에 실행된다(`A→B→C★→D→E→[E-gate]→F→G→(α: I→J ∥ β: K→L)→H`). H는 두 갈래(α·β) 완료를 `branch_status`로 기다리는 **최종 통합 전달**이다. 즉 부가 자료는 H 이후가 아니라 **H가 기다리는 분기 산출물**이다.
 
 ## 선행조건
 
-- `SOT.meta.status == phase_h_complete` (본 강의 패키지가 완성·전달된 뒤 부가 자료 생성)
+- `SOT.meta.status == phase_g_complete` (3중 검증 통과한 콘텐츠 기반 부가 자료 생성. H 최종 전달 전 분기 실행)
 - `SOT.intake.extensions.nlm_report == true` — `false` 또는 미설정이면 갈래 α 전체 스킵
   (`SOT.meta.branch_status.nlm = "skipped"` 기록 후 종료)
 - `nlm` CLI 가 PATH 에 있어야 함. 없으면 `$HOME/.local/bin` 을 PATH 에 추가해야 할 수 있다.

@@ -4,11 +4,13 @@
 입력은 오직 `SOT.meta` / `SOT.intake` / `SOT.design` / `SOT.content` 에서만 읽고,
 출력은 오직 `SOT.promo` 에만 쓴다. 다른 SOT 섹션을 수정하지 마라.
 
+> 실행 위치: **G 검증 통과 후, H 최종 전달 전**(`…→F→G→(α: I→J ∥ β: K→L)→H`). H가 분기 완료를 기다린다.
+
 ## 0. 게이트
 
 - `SOT.intake.extensions.cardnews != true` → 즉시 스킵.
   `SOT.meta.branch_status.promo = "skipped"` 기록 후 종료.
-- `SOT.meta.status != phase_h_complete` → 중단(강의 패키지 미완 상태에서 홍보물 생성 금지).
+- `SOT.meta.status != phase_g_complete` → 중단(G 검증 미통과 콘텐츠로 홍보물 생성 금지). F 산출물·G 검증이 완료된 콘텐츠만 홍보 대상으로 삼는다.
 
 ## 1. 카드별 데이터 추출 (5장)
 

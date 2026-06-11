@@ -44,14 +44,17 @@ output/{YYYY-MM-slug}/
 ## 워크플로우 — 메인 8 Phase (A~H) + opt-in 갈래 (I·J·K·L)
 
 ```
-A 인테이크★ → B 백워드설계 → C★ 리서치강화 → D 시간척추 → E 콘텐츠 → [E-gate] → F 산출물 → G 3중검증 → H 전달
-   │(확장옵션 수집)                                       (HR-F2 1차)        (+출처노트)            (HR-F1~F4 게이트)
+A 인테이크★ → B 백워드설계 → C★ 리서치강화 → D 시간척추 → E 콘텐츠 → [E-gate] → F 산출물 → G 3중검증 → (α: I→J ∥ β: K→L) → H 최종통합전달
+   │(확장옵션 수집)                                       (HR-F2 1차)        (+출처노트)        (G 후 분기 병렬)      (HR-F1~F4 게이트 + 분기완료 대기)
    │
    └─ 옵션 OFF → A~H만 실행 (갈래 생략, branch_status: skipped)
-      옵션 ON  → 강의 패키지 전달 후 갈래 α·β 병렬 실행:
+      옵션 ON  → G 검증 통과 후 H 전달 전에 갈래 α·β 병렬 실행, H가 두 갈래 완료를 기다려 일괄 전달:
                   갈래 α (NLM):  I NLM업로드 → J NLM보고서        → SOT.nlm
                   갈래 β (홍보): K 홍보카드뉴스 → L SNS문구[Hook 5] → SOT.promo
 ```
+
+> **단일 모델**: 분기 산출물은 "H 이후"가 아니라 **"H가 기다리는 입력"**이다. H는 최종 통합 전달이며,
+> `branch_status.nlm`·`branch_status.promo`가 모두 `complete`/`skipped`가 될 때까지(갈래 β는 Hook 5 통과 포함) 전달을 보류한다.
 
 ### opt-in 분기 규약
 
@@ -60,7 +63,7 @@ A 인테이크★ → B 백워드설계 → C★ 리서치강화 → D 시간척
 - **갈래 분리**: 갈래 α는 `SOT.nlm`에만, 갈래 β는 `SOT.promo`에만 쓴다 → 동시 실행 충돌 없음(모듈 독립성).
 - **갈래 내부 의존**: α는 J가 I에 의존, β는 L이 K의 인스타 이미지에 의존.
 - **사람 게이트(Hook 5)**: 갈래 β의 L(SNS 문구)은 대외 발행물이므로 `branch_status.promo = "l_blocked"`로 멈춰 **사용자 검토·승인** 후에만 완료된다. autopilot이라도 사람 승인 없이 발행 산출물을 완주하지 않는다.
-- **실행 위치**: 신규 I·J·K·L 모듈은 `prerequisite_status: phase_h_complete` — 핵심 강의 패키지 전달(H) 이후 갈래를 실행한다.
+- **실행 위치**: 갈래 진입 모듈 I·K는 `prerequisite_status: phase_g_complete` — **G 검증 통과 후, H 전달 전**에 갈래를 실행한다(분기 내부는 I→J, K→L 순차). H는 두 갈래 완료를 `branch_status`로 기다려 일괄 전달하는 **최종 통합 전달**이다. (분기 모듈은 `meta.status`를 덮어쓰지 않고 `branch_status`로만 분기 상태를 추적; `meta.status`의 `phase_h_complete` 전이는 H가 분기 완료 확인 후 수행.)
 
 > **트리거 정리**: 메인 체인 A~H는 항상 실행. I/J/K/L은 `intake.extensions`의 해당 플래그가 `true`일 때만 실행.
 
@@ -180,7 +183,7 @@ A 인테이크★ → B 백워드설계 → C★ 리서치강화 → D 시간척
 ### opt-in 갈래 모듈 (Phase A에서 선택 시)
 
 #### Phase I: NotebookLM 자료 업로드 (갈래 α)
-- **선행조건**: `intake.extensions.nlm_report == true`, `meta.status == phase_h_complete`
+- **선행조건**: `intake.extensions.nlm_report == true`, `meta.status == phase_g_complete` (G 검증 후, H 전달 전)
 - **읽기 SOT**: `meta`·`intake`·`artifacts`·`content` / **출력**: `nlm`(notebook_id·source_ids)
 - **도구**: `nlm` CLI (docx 업로드 불가 → 검증 통과 콘텐츠를 md 번들로 추출해 업로드). 미검증 자료 업로드 금지.
 - **상세**: `modules/phase-i-nlm-upload/README.md`
@@ -192,7 +195,7 @@ A 인테이크★ → B 백워드설계 → C★ 리서치강화 → D 시간척
 - **상세**: `modules/phase-j-nlm-report/README.md`
 
 #### Phase K: 홍보 카드뉴스 (갈래 β)
-- **선행조건**: `intake.extensions.cardnews == true`, `meta.status == phase_h_complete`
+- **선행조건**: `intake.extensions.cardnews == true`, `meta.status == phase_g_complete` (G 검증 후, H 전달 전)
 - **읽기 SOT**: `meta`·`intake`·`design`·`content`(검증분) / **출력**: `promo.cardnews`(1080² PNG)
 - **도구**: 강의 홍보 전용 HTML 템플릿(anti-template, sns-cardnews 미재사용) + Puppeteer 캡처
 - **사실 제한**: 베네핏은 `design.outcomes`/검증 리서치 한정. 효과 단언·수치 날조 금지(HR-F3/F4).

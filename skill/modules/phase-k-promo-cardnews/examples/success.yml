@@ -14,7 +14,7 @@ meta:
   title: "마케팅 실무자용 GA4 도입 90분 워크숍"
   status: phase_k_complete
   duration_min: 90
-  previous_status: phase_h_complete
+  previous_status: phase_g_complete   # 갈래 β는 G 검증 통과 후 실행(H 최종 전달 전)
   branch_status:
     promo: k_complete       # ← 분기 상태 단일 권위 소스
   event:

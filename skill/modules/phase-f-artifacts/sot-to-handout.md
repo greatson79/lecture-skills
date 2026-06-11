@@ -3,6 +3,32 @@
 핸드아웃은 강의 후에도 참고할 수 있는 요약본이다.
 **워크시트(강의 중 활동지)와 절대 혼합하지 않는다** — ADR-010.
 
+## 출처노트 집행 (인라인 출처표기) — 진실성 규칙 (필수)
+
+> **AI 기억으로 출처를 지어내지 말 것.** 출처는 반드시 `research.evidence`에서 `evidence_id`로 역참조한 것만 표기한다(절대기준 — 사실 무오류).
+
+핵심 내용·요약에 통계·고유수치·인용이 들어갈 때마다:
+
+1. 해당 문장이 `content.factual_claims[]`의 어느 항목에서 왔는지 찾아 그 `evidence_id`를 읽는다.
+2. `evidence_id`로 `research.evidence[]`를 역참조해 `{source_url, source_quote}`를 가져온다.
+3. 그 출처를 **통계·인용 옆 인라인 표기**로 부착한다: `(출처: {도메인}, {source_quote 요약})`.
+4. `evidence_id`가 있는 사실주장은 **출처표기 없이 본문에 싣지 않는다**(출처노트 누락 금지).
+
+```python
+claims = {c['id']: c for c in sot.get('content', {}).get('factual_claims', [])}
+evidence = {e['id']: e for e in sot.get('research', {}).get('evidence', [])}
+
+def inline_source(claim_id):
+    ev_id = claims.get(claim_id, {}).get('evidence_id')
+    if not ev_id:                      # orphan은 E-gate(HR-F2)에서 이미 차단됨
+        return ""
+    ev = evidence[ev_id]               # research.evidence에서만 읽는다 (기억 금지)
+    domain = ev['source_url'].split('/')[2] if '//' in ev['source_url'] else ev['source_url']
+    return f"(출처: {domain}, {ev['source_quote'][:40]})"
+```
+
+(`research.evidence_pack`의 `type: citation` 항목은 참고자료 섹션에 별도 정리하되, 본문 사실주장의 출처는 위 `factual_claims → evidence` 역참조를 따른다.)
+
 ## 핸드아웃 ≠ 워크시트
 
 | 핸드아웃 | 워크시트 |

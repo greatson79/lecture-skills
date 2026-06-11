@@ -3,6 +3,29 @@
 슬라이드는 발표용 시각 자료다. 강의자 노트에 스크립트를 포함한다.
 body 불릿 ≤ 7 Hard Rule 3을 반드시 준수한다.
 
+## 출처노트 집행 (출처 캡션) — 진실성 규칙 (필수)
+
+> **AI 기억으로 출처를 지어내지 말 것.** 출처는 반드시 `research.evidence`에서 `evidence_id`로 역참조한 것만 표기한다(절대기준 — 사실 무오류).
+
+통계·고유수치·인용이 실린 슬라이드마다:
+
+1. 해당 불릿이 `content.factual_claims[]`의 어느 항목에서 왔는지 찾아 그 `evidence_id`를 읽는다.
+2. `evidence_id`로 `research.evidence[]`를 역참조해 `{source_url, source_quote}`를 가져온다.
+3. 그 출처를 **슬라이드 하단 출처 캡션**(작은 회색 텍스트)으로 부착한다: `출처: {source_url}`.
+4. `evidence_id`가 있는 사실주장은 **출처 캡션 없이 슬라이드에 싣지 않는다**(출처노트 누락 금지). 비주얼 플레이스홀더와 별도 텍스트 박스로 둔다.
+
+```python
+claims = {c['id']: c for c in sot.get('content', {}).get('factual_claims', [])}
+evidence = {e['id']: e for e in sot.get('research', {}).get('evidence', [])}
+
+def source_caption(claim_id):
+    ev_id = claims.get(claim_id, {}).get('evidence_id')
+    if not ev_id:                      # orphan은 E-gate(HR-F2)에서 이미 차단됨
+        return ""
+    return f"출처: {evidence[ev_id]['source_url']}"  # research.evidence에서만 읽는다 (기억 금지)
+# 통계 슬라이드 하단에 작은 회색(0x99,0x99,0x99) 캡션 텍스트 박스로 추가
+```
+
 ## 슬라이드 구조
 
 각 `content.slides` 항목을 슬라이드 1장으로 변환:
