@@ -27,3 +27,10 @@ intake:
     - "복습과제"
     - "Q&A 대응집"
     - "준비 가이드"
+  extensions:
+    nlm_report: false
+    cardnews: false
+    sns:
+      facebook: false
+      instagram: false
+      blog: false

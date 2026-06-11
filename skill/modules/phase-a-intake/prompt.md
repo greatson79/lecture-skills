@@ -67,6 +67,41 @@
 
 ---
 
+## 3.5단계: 확장 옵션 수집 (AskUserQuestion 1문항, 복수선택)
+
+필수 정보(주제·대상·시간)를 모두 확보한 뒤, 강의 산출물 외에 추가로 만들 부가 결과물을 수집한다. `AskUserQuestion` **1문항 복수선택(multi-select)** 으로 한 번에 묻는다.
+
+**질문 문구 (명확하게):**
+
+> "강의 산출물 외에 추가로 만들어 드릴 항목이 있나요? (복수 선택 가능, 없으면 선택하지 않으셔도 됩니다)"
+
+**선택지:**
+
+| 선택지 | SOT 매핑 | 설명 |
+|--------|---------|------|
+| NotebookLM 요약보고서 | `extensions.nlm_report` | 강의 내용을 NotebookLM으로 요약한 리포트 |
+| 홍보 카드뉴스 | `extensions.cardnews` | 강의 홍보용 카드뉴스 이미지 |
+| SNS 페이스북 문구 | `extensions.sns.facebook` | 페이스북 홍보 게시 문구 |
+| SNS 인스타그램 문구 | `extensions.sns.instagram` | 인스타그램 홍보 게시 문구 |
+| SNS 블로그 문구 | `extensions.sns.blog` | 블로그 홍보 게시 문구 |
+
+**기록 원칙 (사실 무오류 — 안전 기본값):**
+
+- 선택된 항목만 `true`, **선택되지 않은 항목은 반드시 `false`** 로 기록한다(누락·생략 금지).
+- 사용자가 아무것도 선택하지 않으면 **모든 항목을 `false`** 로 기록한다.
+- AI가 임의로 옵션을 `true`로 만들지 않는다 — 사용자 명시 선택만 반영한다.
+
+**인스타그램 ↔ 카드뉴스 의존 규칙 (CRITICAL):**
+
+인스타그램 캡션은 카드뉴스 이미지를 전제로 작성되므로, **인스타그램이 선택되었는데 카드뉴스가 선택되지 않은 경우** 다음을 안내한다:
+
+> "인스타그램 홍보 문구는 카드뉴스 이미지에 맞춰 작성됩니다. 카드뉴스도 함께 만들어 드릴까요? (원하지 않으시면 이미지 없는 텍스트 캡션만 작성합니다.)"
+
+- 사용자가 **동의** → `extensions.cardnews: true`로 함께 설정.
+- 사용자가 **거부** → `extensions.cardnews: false` 유지. 인스타그램은 텍스트 캡션만 작성됨(이후 Phase L에서 이 상태를 그대로 따른다).
+
+---
+
 ## 4단계: SOT.intake 작성
 
 모든 필수 정보를 확보한 후 다음 구조로 `SOT.intake`를 작성한다.
@@ -95,6 +130,13 @@ intake:
     - "핸드아웃"
     - "워크시트"
     - "복습과제"
+  extensions:
+    nlm_report: <true | false>   # 3.5단계에서 선택된 값, 미선택 시 false
+    cardnews: <true | false>
+    sns:
+      facebook: <true | false>
+      instagram: <true | false>
+      blog: <true | false>
 ```
 
 **필드별 주의사항:**
@@ -103,6 +145,7 @@ intake:
 - `format`: 정확히 `online`, `offline`, `hybrid` 중 하나
 - `deliverables`: 사용자가 별도 요청하지 않으면 위 8종 기본값 사용
 - `constraints`: 언급이 없으면 빈 배열 `[]`
+- `extensions`: 3.5단계 선택 결과. **선택되지 않은 항목은 반드시 `false`**, 전부 미선택이면 5개 모두 `false`. AI가 임의로 `true` 설정 금지
 
 ---
 

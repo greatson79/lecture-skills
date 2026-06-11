@@ -36,6 +36,14 @@ on_blocked: phase_a_blocked
 - `format`: 강의 형식 — enum: online / offline / hybrid
 - `constraints`: 환경 제약 목록 (예: ["프로젝터 있음", "인터넷 있음"])
 - `deliverables`: 원하는 산출물 목록 (기본값: 7종 전체)
+- `extensions`: 확장 옵션 (강의 산출물 외 부가 결과물 선택) — `intake` 섹션 하위에 기록
+  - `extensions.nlm_report`: NotebookLM 요약보고서 생성 여부 (bool, 기본값 `false`)
+  - `extensions.cardnews`: 홍보 카드뉴스 생성 여부 (bool, 기본값 `false`)
+  - `extensions.sns.facebook`: 페이스북 홍보 문구 생성 여부 (bool, 기본값 `false`)
+  - `extensions.sns.instagram`: 인스타그램 홍보 문구 생성 여부 (bool, 기본값 `false`)
+  - `extensions.sns.blog`: 블로그 홍보 문구 생성 여부 (bool, 기본값 `false`)
+
+> `extensions`는 `intake` 섹션의 하위 필드이므로 `writes_sot`의 `intake` 선언으로 이미 포함된다. 별도 top-level 선언을 추가하지 않는다(스키마 top-level 섹션이 아니므로 contract check 위반).
 
 `meta.status`를 `phase_a_complete`로 업데이트한다.
 
@@ -45,9 +53,11 @@ on_blocked: phase_a_blocked
 
 1. 사용자 초기 요청에서 주제·대상·시간 파악
 2. 빠진 정보를 `AskUserQuestion`으로 질문 (최대 3개 압축)
-3. 모든 필수 정보 확보 후 SOT.intake 작성
-4. `meta.status: phase_a_complete` 업데이트
-5. `blocked` + `blocked_reason: "인테이크 카드 사용자 확인 필요"` → Hook 1
+3. 필수 정보(주제·대상·시간) 확보 후 확장 옵션 수집 (`AskUserQuestion` 1문항 복수선택: NLM 요약보고서 / 홍보 카드뉴스 / SNS 페이스북·인스타그램·블로그). 미선택 시 모두 `false`
+4. 인스타그램 선택 + 카드뉴스 미선택 시: 카드뉴스 자동 포함 안내 (캡션이 카드뉴스 이미지에 의존). 거부 시 텍스트 캡션만
+5. 모든 필수 정보 확보 후 SOT.intake 작성 (`extensions` 포함)
+6. `meta.status: phase_a_complete` 업데이트
+7. `blocked` + `blocked_reason: "인테이크 카드 사용자 확인 필요"` → Hook 1
 
 ## 검증
 
