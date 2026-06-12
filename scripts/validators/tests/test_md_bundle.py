@@ -10,15 +10,38 @@ from md_bundle import build_bundle
 
 
 def test_bundle_includes_content():
+    # 스키마와 일치: body 는 불릿 string 배열(type: array, maxItems 7).
     sot = {
         "meta": {"title": "T"},
         "content": {
             "factual_claims": [{"id": "c1", "text": "검증됨", "evidence_id": "ev-001"}],
-            "slides": [{"title": "S1", "body": "본문"}],
+            "slides": [{"title": "S1", "body": ["불릿1", "불릿2"]}],
         },
     }
     md = build_bundle(sot)
-    assert "# T" in md and "S1" in md and "본문" in md
+    assert "# T" in md and "S1" in md and "불릿1" in md and "불릿2" in md
+
+
+def test_bundle_body_list_does_not_crash():
+    # 회귀: body 가 list 면 과거 "\n".join(lines) 가 TypeError 로 크래시했다.
+    sot = {"meta": {"title": "T"}, "content": {"slides": [{"title": "S1", "body": ["a", "b", "c"]}]}}
+    md = build_bundle(sot)
+    assert "S1" in md and "a\nb\nc" in md
+
+
+def test_bundle_body_string_backward_compat():
+    # 하위호환: body 가 string 이어도 안전하게 처리한다.
+    sot = {"meta": {"title": "T"}, "content": {"slides": [{"title": "S1", "body": "본문"}]}}
+    md = build_bundle(sot)
+    assert "S1" in md and "본문" in md
+
+
+def test_bundle_body_empty_or_missing():
+    # body 가 빈 list / 빈 string / 누락이어도 KeyError·TypeError 없이 동작한다.
+    for body in ([], "", None):
+        slide = {"title": "S1"} if body is None else {"title": "S1", "body": body}
+        md = build_bundle({"meta": {"title": "T"}, "content": {"slides": [slide]}})
+        assert "S1" in md
 
 
 def test_bundle_defaults_title_when_missing():

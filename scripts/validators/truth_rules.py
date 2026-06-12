@@ -80,23 +80,29 @@ def _date_matches(meta_date: str, promo_token: str) -> bool:
 
 
 def rule_f3_promo_meta_consistency(sot: dict) -> dict[str, Any]:
-    """HR-F3: promo 문구의 날짜가 meta.event.date 와 정합한지 검사."""
+    """HR-F3: promo 문구 + 카드뉴스 텍스트의 날짜가 meta.event.date 와 정합한지 검사.
+
+    promo.copy 가 비어도 카드뉴스(_card_texts)에 날짜가 있으면 스캔한다.
+    (cardnews=true·sns=false 시나리오에서 카드 표지/CTA 날짜 누설 차단.)
+    """
     event = sot.get("meta", {}).get("event", {}) or {}
     copy = sot.get("promo", {}).get("copy", {}) or {}
     copies = " ".join(v for v in copy.values() if v)
-    if not copies.strip():
+    card_text = " ".join(_card_texts(sot))           # 카드뉴스 텍스트도 스캔
+    blob = (copies + " " + card_text).strip()
+    if not blob:
         return {
             "rule": "F3",
             "name": "promo_meta_consistency",
             "status": "skip",
-            "detail": "no promo copy",
+            "detail": "no promo copy or cardnews",
         }
     issues = []
-    dates = re.findall(r"\d{1,2}월\s?\d{1,2}일|\d{4}-\d{2}-\d{2}", copies)
+    dates = re.findall(r"\d{1,2}월\s?\d{1,2}일|\d{4}-\d{2}-\d{2}", blob)
     if event.get("date") and dates:
         mismatched = [d for d in dates if not _date_matches(event["date"], d)]
         if mismatched:
-            issues.append(f"promo date(s) {mismatched} != meta {event['date']}")
+            issues.append(f"promo/cardnews date(s) {mismatched} != meta {event['date']}")
     passed = len(issues) == 0
     return {
         "rule": "F3",

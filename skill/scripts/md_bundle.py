@@ -25,7 +25,12 @@ def build_bundle(sot: dict) -> str:
     for slide in (content.get("slides") or []):
         slide = slide or {}
         lines.append(f"## {slide.get('title', '')}")
-        lines.append(slide.get("body", ""))
+        # 스키마상 body 는 불릿 string 배열(type: array). 하위호환으로 string·누락도 허용.
+        body = slide.get("body") or []
+        if isinstance(body, list):
+            lines.append("\n".join(str(x) for x in body))
+        else:
+            lines.append(str(body))
         lines.append("")
 
     return "\n".join(lines)

@@ -107,6 +107,26 @@ def test_f4_card_texts_none_safe():
     assert _card_texts({"promo": {"cardnews": {"slides": None}}}) == []
 
 
+def test_f3_catches_cardnews_date_mismatch_when_copy_empty():
+    from validators.truth_rules import rule_f3_promo_meta_consistency
+    sot = {"meta": {"event": {"date": "2026-09-01"}},
+           "promo": {"copy": {}, "cardnews": {"slides": [{"role": "cover", "text": "10월 15일 개강!"}]}}}
+    assert rule_f3_promo_meta_consistency(sot)["status"] == "fail"
+
+
+def test_f3_cardnews_date_consistent_passes():
+    from validators.truth_rules import rule_f3_promo_meta_consistency
+    sot = {"meta": {"event": {"date": "2026-09-01"}},
+           "promo": {"copy": {}, "cardnews": {"slides": [{"role": "cover", "text": "9월 1일 개강!"}]}}}
+    assert rule_f3_promo_meta_consistency(sot)["status"] == "pass"
+
+
+def test_f3_skips_when_no_copy_or_cardnews():
+    from validators.truth_rules import rule_f3_promo_meta_consistency
+    sot = {"meta": {"event": {"date": "2026-09-01"}}, "promo": {"copy": {}}}
+    assert rule_f3_promo_meta_consistency(sot)["status"] == "skip"
+
+
 def test_f2_fails_on_unverified_evidence_reference():
     """claim이 존재하는 evidence를 가리켜도 그 evidence가 verified=false면 orphan."""
     from validators.truth_rules import rule_f2_orphan_claims

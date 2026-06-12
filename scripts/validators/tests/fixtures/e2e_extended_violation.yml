@@ -159,7 +159,8 @@ promo:
     png_paths: ["output/x/slide-1.png"]
     status: "complete"
     slides:
-      - text: "7월 15일, 비전문가를 위한 실무 강의가 열립니다."
+      # 위반 (d): 카드뉴스 날짜 누설 — meta.event.date=2026-07-15 인데 "8월 20일" (HR-F3 fail)
+      - text: "8월 20일, 비전문가를 위한 실무 강의가 열립니다."
       - text: "현장에서 바로 적용할 수 있는 단위 테스트 실습 중심."
   copy:
     # 위반 (c): 날조된 사회적 증거 — "수강생 98% 만족"은 검증 근거 없는 홍보 날조 (HR-F4 fail)

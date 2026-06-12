@@ -91,6 +91,8 @@ python3 skill/scripts/verify_truth_rules.py output/{강의이름}/lecture-sot.ym
 - 사용자가 `promo.copy` 를 검토·승인하면 `phase_l_complete`(= `branch_status.promo = "l_complete"`)로 전이.
 - 모듈 `on_complete` 는 `phase_l_blocked`(사람 게이트 대기 상태). 완료 전이는 사람 승인 후에만.
 
+> **분기 error/blocked 상태 정합 (CRITICAL)**: L 의 분기 상태(`l_running`·`l_blocked`·`l_complete`)와 error 는 모두 `branch_status.promo` enum 으로만 추적한다. P-3~P-5 같은 에러는 재생성·폴백으로 처리하고 `meta.status` 에 `phase_l_error` 같은 값을 쓰지 않는다. `meta.status` 에 쓰는 값은 enum 에 존재하는 `phase_l_blocked`·`phase_l_complete` 뿐이므로 분기 error/blocked 가 `sot_validate` 를 깨지 않는다.
+
 ## 7. 자기검토 체크
 
 - [ ] `writing-workflow` 를 **대화형 호출하지 않고 참조파일만** 로드했는가(F6)?

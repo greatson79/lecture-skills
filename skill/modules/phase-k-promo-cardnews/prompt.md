@@ -49,8 +49,10 @@
 `capture.js` 가 `MODULE_NOT_FOUND`/puppeteer 부재로 실패하면:
 - PNG 없이 `slides.md`·`slide-preview.html` 만 남긴다.
 - `SOT.promo.cardnews.slides[]`(텍스트)·`slides_path` 는 기록하되 `png_paths` 는 빈 배열.
-- `SOT.meta.branch_status.promo` 는 전이하지 않고 **blocked** 상태로 둔다.
+- `SOT.meta.branch_status.promo` 는 전이하지 않고(`k_running` 유지) `promo.cardnews.status = "blocked"`(표시용)만 기록한다.
 - 사용자에게 `npm i puppeteer` 후 재실행 안내.
+
+> **분기 error/blocked 상태 정합 (CRITICAL)**: 분기 모듈은 error·blocked 시에도 `meta.status`(메인 체인 상태)에 `phase_k_error` 같은 값을 쓰지 않는다. 분기 진행·에러는 `branch_status.promo`(enum: …`l_blocked`·`error`)로만 추적하고, P-1 같은 blocked 는 `branch_status` 미전이 + `promo.cardnews.status`(표시용)로 표현한다. `meta.status`는 H가 두 갈래 완료를 확인한 뒤에만 전이하므로 분기 error/blocked 가 enum 위반으로 `sot_validate` 를 깨지 않는다.
 
 ## 3. SOT 기록 (writes_sot: promo)
 
