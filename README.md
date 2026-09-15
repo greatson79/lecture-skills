@@ -1,4 +1,5 @@
 # lecture_skill_build
+> 이 저장소가 Wave AI Networks의 강의 설계 스킬 정본입니다.
 
 강의 기획 스킬 `lecture-design-v2-modular` 의 **빌드 프로젝트** (Harness 기반).
 
