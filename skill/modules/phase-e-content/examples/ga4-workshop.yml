@@ -1,0 +1,429 @@
+meta:
+  title: "마케팅 실무자용 GA4 도입 90분 워크숍"
+  status: phase_e_complete
+  duration_min: 90
+
+intake:
+  audience:
+    role: "마케팅 실무자"
+    level: intermediate
+    count: 12
+    prior_knowledge: "UA(Universal Analytics) 기본 사용 경험 있음. GA4는 계정만 생성한 상태."
+    motivation: "UA 종료 후 GA4로 전환해야 하나 이벤트 기반 모델 이해 부족"
+  duration:
+    total_min: 90
+    sessions: []
+  format: offline
+  constraints:
+    - "프로젝터 있음"
+    - "인터넷 있음"
+    - "개인 노트북 지참"
+  deliverables:
+    - "교안"
+    - "핸드아웃"
+    - "워크시트"
+    - "슬라이드"
+    - "큐시트"
+    - "복습과제"
+    - "Q&A 대응집"
+    - "준비 가이드"
+
+design:
+  outcomes:
+    - id: O1
+      statement: "GA4 이벤트 모델의 구조(이벤트·파라미터·사용자 속성)를 설명할 수 있다"
+      bloom: understand
+      evidence_refs: [A1, ACT1]
+    - id: O2
+      statement: "본인 업무 맥락에서 맞춤 이벤트 3개를 GA4 스키마로 설계할 수 있다"
+      bloom: apply
+      evidence_refs: [ACT1, A2]
+    - id: O3
+      statement: "GA4 보고서에서 이벤트 데이터를 해석하여 마케팅 의사결정에 활용할 수 있다"
+      bloom: analyze
+      evidence_refs: [ACT2, A3]
+  assessments:
+    - id: A1
+      type: quiz
+      targets: [O1]
+      description: "GA4 이벤트 구성요소 3가지를 단답형으로 작성"
+    - id: A2
+      type: peer_review
+      targets: [O2]
+      description: "팀원이 설계한 이벤트 스키마를 상호 평가"
+    - id: A3
+      type: observation
+      targets: [O3]
+      description: "데모 보고서에서 인사이트 1개를 도출하는 과정 관찰"
+    - id: ACT1
+      type: practice
+      targets: [O1, O2]
+      description: "본인 업무 이벤트 3개를 GA4 naming convention으로 재설계"
+    - id: ACT2
+      type: practice
+      targets: [O3]
+      description: "샘플 GA4 보고서에서 캠페인 성과 인사이트 도출"
+  moves:
+    - id: M1
+      type: lecture
+      serves: [O1]
+      minutes: 15
+    - id: M2
+      type: worked_example
+      serves: [O1, O2]
+      minutes: 10
+    - id: M3
+      type: practice
+      serves: [O2]
+      minutes: 25
+    - id: M4
+      type: lecture
+      serves: [O3]
+      minutes: 10
+    - id: M5
+      type: practice
+      serves: [O3]
+      minutes: 15
+
+research:
+  evidence_pack:
+    - id: E1
+      type: stat
+      content: "B2B 마케팅팀의 63%가 GA4 이벤트 설계에서 naming convention 문제를 보고 (Gartner 2025)"
+      source: "https://www.gartner.com/en/marketing/research/ga4-adoption-2025"
+      year: 2025
+      relevance: [O2]
+    - id: E2
+      type: case
+      content: "이커머스 A사는 맞춤 이벤트 도입 후 전환 추적 정확도 40% 향상"
+      source: "https://blog.google/products/marketingplatform/analytics/ga4-success-stories/"
+      year: 2025
+      relevance: [O2, O3]
+    - id: E3
+      type: faq
+      content: "UA 목표(Goal)와 GA4 전환 이벤트(Conversion Event)의 차이점은?"
+      source: "https://support.google.com/analytics/answer/12028236"
+      year: 2024
+      relevance: [O1]
+    - id: E4
+      type: counter
+      content: "GA4 이벤트 과다 설계 시 보고서 복잡도 증가 — 핵심 이벤트 10개 이내 권장"
+      source: "https://measureschool.com/ga4-event-best-practices/"
+      year: 2025
+      relevance: [O2]
+    - id: E5
+      type: citation
+      content: "이벤트 기반 분석은 사용자 여정의 미시적 행동을 포착하여 세션 기반 모델의 한계를 극복한다 (Kaushik 2024)"
+      source: "https://www.kaushik.net/avinash/event-driven-analytics/"
+      year: 2024
+      relevance: [O1, O3]
+
+spine:
+  total_min: 90
+  blocks:
+    - id: B1
+      start_min: 0
+      duration_min: 5
+      type: opening
+      slide_slots: [1, 2]
+      activity_ref: null
+      checkpoint: "출석 확인, 와이파이 연결"
+    - id: B2
+      start_min: 5
+      duration_min: 15
+      type: body
+      slide_slots: [3, 4, 5]
+      activity_ref: null
+      checkpoint: null
+    - id: B3
+      start_min: 20
+      duration_min: 10
+      type: body
+      slide_slots: [6, 7]
+      activity_ref: null
+      checkpoint: "퀴즈 A1 실시"
+    - id: B4
+      start_min: 30
+      duration_min: 25
+      type: activity
+      slide_slots: [8]
+      activity_ref: ACT1
+      checkpoint: "타이머 20분"
+    - id: B5
+      start_min: 55
+      duration_min: 5
+      type: break
+      slide_slots: []
+      activity_ref: null
+      checkpoint: "휴식 안내"
+    - id: B6
+      start_min: 60
+      duration_min: 10
+      type: body
+      slide_slots: [9, 10]
+      activity_ref: null
+      checkpoint: null
+    - id: B7
+      start_min: 70
+      duration_min: 15
+      type: activity
+      slide_slots: [11]
+      activity_ref: ACT2
+      checkpoint: "타이머 12분"
+    - id: B8
+      start_min: 85
+      duration_min: 5
+      type: close
+      slide_slots: [12, 13]
+      activity_ref: null
+      checkpoint: "과제 안내, 설문 링크"
+
+content:
+  glossary:
+    - term: "이벤트(Event)"
+      definition: "GA4에서 사용자 행동을 측정하는 기본 단위. 페이지 뷰, 클릭, 구매 등 모든 행동이 이벤트로 수집됨."
+    - term: "파라미터(Parameter)"
+      definition: "이벤트에 부가 정보를 전달하는 키-값 쌍. 예: page_title='홈페이지', item_name='GA4 워크숍'."
+    - term: "사용자 속성(User Property)"
+      definition: "개별 사용자의 특성을 정의하는 속성. 세션을 넘어 지속됨. 예: membership_level='premium'."
+    - term: "전환 이벤트(Conversion Event)"
+      definition: "비즈니스 목표 달성으로 표시한 특정 이벤트. UA의 목표(Goal)에 해당. GA4에서 직접 지정."
+    - term: "맞춤 이벤트(Custom Event)"
+      definition: "자동 수집·향상된 측정에 포함되지 않는, 직접 정의하는 이벤트. 업무 고유의 행동 추적에 사용."
+
+  slides:
+    - id: S1
+      block_ref: B1
+      outcome_refs: []
+      title: "환영 — 오늘 90분 후 여러분이 할 수 있는 것"
+      body:
+        - "강사 소개 (30초)"
+        - "학습목표 3가지"
+        - "진행 순서 안내"
+        - "준비물 확인 (노트북, 워크시트)"
+      visuals: ["아젠다 타임라인 그래픽 — 90분을 4구간으로 나눈 시각화"]
+      script:
+        explain_simple: "안녕하세요, 오늘 90분 동안 GA4 이벤트 설계를 함께 배워보겠습니다. 끝나면 세 가지를 할 수 있습니다. 첫째, GA4 이벤트 구조를 설명할 수 있습니다. 둘째, 본인 업무에 맞는 맞춤 이벤트 3개를 직접 설계할 수 있습니다. 셋째, GA4 보고서에서 데이터를 읽고 마케팅 의사결정에 활용할 수 있습니다."
+        analogy: "오늘은 요리 기초 과정과 같습니다. 재료(이벤트 구조)를 알고, 레시피를 만들고(이벤트 설계), 맛을 평가(보고서 해석)하는 법을 배웁니다."
+        fallback_phrase: "각 내용은 곧 상세히 다루겠습니다. 지금은 큰 그림만 잡아두세요."
+        transition: "그럼 먼저 GA4가 왜 지금 우리에게 중요한지부터 짚어보겠습니다."
+
+    - id: S2
+      block_ref: B1
+      outcome_refs: [O1]
+      title: "UA 종료 — 이제 GA4가 표준이다"
+      body:
+        - "UA 서비스 종료 (2024년 7월)"
+        - "세션 기반 → 이벤트 기반 모델 전환"
+        - "크로스 플랫폼(웹+앱) 통합 추적"
+        - "기존 UA 보고서와 데이터 구조 완전히 다름"
+      visuals: ["UA vs GA4 핵심 차이점 비교표 — 데이터 단위/보고서 구조/크로스 플랫폼 여부"]
+      script:
+        explain_simple: "UA는 2024년 7월에 서비스를 종료했습니다. GA4가 유일한 Google Analytics 표준입니다. UA와 GA4의 가장 큰 차이는 데이터를 수집하는 단위입니다. UA는 세션, 즉 방문 단위로 데이터를 묶었습니다. GA4는 모든 것을 이벤트라는 단위로 수집합니다. 이 변화 덕분에 사용자가 웹과 앱을 오가는 행동을 하나의 흐름으로 추적할 수 있게 됐습니다."
+        analogy: "UA가 일기장이라면 GA4는 SNS 타임라인입니다. 일기장은 하루 단위로 끊기지만, 타임라인은 행동 하나하나가 즉시 독립적으로 기록됩니다."
+        fallback_phrase: "UA와 GA4의 기술적 차이에 대해 더 알고 싶으시면, 핸드아웃 2페이지에 상세 비교표가 있으니 나중에 확인해주세요."
+        transition: "그러면 이 이벤트라는 것이 구체적으로 어떤 구조인지 들어가봅시다."
+
+    - id: S3
+      block_ref: B2
+      outcome_refs: [O1]
+      title: "GA4 이벤트 구조 — 3계층을 기억하라"
+      body:
+        - "이벤트(Event): 사용자 행동의 기본 단위"
+        - "파라미터(Parameter): 이벤트에 붙는 부가 정보"
+        - "사용자 속성(User Property): 사용자 개인의 특성"
+      visuals: ["3계층 피라미드 다이어그램 — 이벤트가 최상단, 파라미터와 사용자 속성이 하위"]
+      script:
+        explain_simple: "GA4의 데이터 구조는 세 층으로 이루어집니다. 가장 기본이 이벤트입니다. 이벤트는 사용자가 취하는 행동 하나하나입니다. 페이지를 본 것도 이벤트, 버튼을 클릭한 것도 이벤트입니다. 이벤트에 상세 정보를 붙이는 것이 파라미터입니다. 예를 들어 '페이지 조회' 이벤트에 '어떤 페이지를 봤는지' 정보가 파라미터입니다. 마지막으로 사용자 속성은 그 행동을 한 사람이 누구인지 정의합니다."
+        analogy: "택배에 비유하면 이렇습니다. 이벤트는 택배 상자 자체입니다. 파라미터는 그 상자 안의 내용물과 송장입니다. 사용자 속성은 받는 사람의 고객 프로필 카드입니다."
+        fallback_phrase: "이 부분은 실습에서 직접 만들어보면 훨씬 명확해집니다. 지금은 세 가지가 있다는 것만 기억해두세요."
+        transition: "이 세 가지 요소를 실제 GA4에서 어떻게 활용하는지, 이벤트 유형부터 살펴보겠습니다."
+
+    - id: S4
+      block_ref: B2
+      outcome_refs: [O1, O2]
+      title: "맞춤 이벤트 — 오늘의 핵심"
+      body:
+        - "자동 수집 이벤트: first_visit, session_start (설정 불필요)"
+        - "향상된 측정: page_view, scroll, click (켜기만 하면 됨)"
+        - "맞춤 이벤트: 직접 정의 (오늘 집중할 내용)"
+        - "주의: 핵심 이벤트 10개 이내 권장 (E4)"
+      visuals: ["3가지 이벤트 유형 비교표 — 설정 난이도·활용 용도·예시"]
+      script:
+        explain_simple: "GA4 이벤트는 크게 세 종류입니다. 첫째, GA4가 자동으로 수집하는 이벤트입니다. first_visit(첫 방문), session_start(세션 시작) 같은 것들로 별도 설정이 필요 없습니다. 둘째, 향상된 측정 이벤트입니다. GA4 설정에서 스위치만 켜면 page_view, scroll, 링크 클릭 등을 자동으로 수집합니다. 셋째, 맞춤 이벤트입니다. 우리 업무에만 있는 특정 행동을 직접 정의하는 것입니다. 오늘 우리가 집중할 것이 바로 이 맞춤 이벤트입니다. 한 가지 주의할 점은, Gartner 2025 조사에 따르면 핵심 이벤트는 10개 이내로 유지하는 것이 보고서 복잡도를 낮춥니다."
+        analogy: "자동차로 치면 자동 이벤트는 기본 계기판(속도계, RPM), 향상된 측정은 블랙박스(기본 탑재), 맞춤 이벤트는 내가 직접 달은 대시캠입니다. 대시캠을 어디에 달고 무엇을 녹화할지는 내가 정합니다."
+        fallback_phrase: "각 이벤트 유형의 전체 목록은 핸드아웃 3페이지에 정리되어 있습니다. 나중에 참고해주세요."
+        transition: "그러면 이 맞춤 이벤트를 어떻게 이름 짓는지, naming convention을 알아봅시다."
+
+    - id: S5
+      block_ref: B2
+      outcome_refs: [O2]
+      title: "이벤트 명명 규칙 — 규칙이 곧 자산이다"
+      body:
+        - "snake_case 사용 (예: purchase_complete)"
+        - "동사_목적어 구조 권장"
+        - "40자 이내, 영문 소문자만"
+        - "좋은 예: form_submit, video_play"
+        - "나쁜 예: FormSubmit, 폼제출, f_s"
+      visuals: ["좋은 예 vs 나쁜 예 비교표 — 5쌍 이상, 이유 포함"]
+      script:
+        explain_simple: "이벤트 이름을 짓는 규칙이 있습니다. 영문 소문자에 언더스코어를 사용하는 snake_case 방식입니다. 동사와 목적어를 조합합니다. purchase_complete(구매 완료), form_submit(폼 제출)처럼 만들면 됩니다. 40자 이내, 영문 소문자만 사용하세요. Gartner 2025 조사에서 B2B 마케팅팀의 63%가 naming convention 문제로 데이터 품질 저하를 경험했습니다. 처음부터 규칙을 잡으면 나중에 이 비용을 피할 수 있습니다."
+        analogy: "파일 폴더명 규칙 정하는 것과 같습니다. 규칙 없이 쌓으면 6개월 후 자신도 찾기 어렵습니다. 처음 10분 투자가 나중 10시간을 아낍니다."
+        fallback_phrase: "Naming convention에 관한 더 상세한 규칙은 핸드아웃 3페이지 체크리스트를 확인해주세요. 예약어 목록도 거기에 있습니다."
+        transition: "이론은 여기까지입니다. 이제 실제 예시를 하나 같이 만들어보겠습니다."
+
+    - id: S6
+      block_ref: B3
+      outcome_refs: [O1, O2]
+      title: "Live Example — 리드 생성 이벤트 함께 설계"
+      body:
+        - "시나리오: B2B SaaS, 데모 신청 추적"
+        - "이벤트: demo_request_submit"
+        - "파라미터: form_location, company_size, plan_type"
+        - "사용자 속성: industry, user_role"
+      visuals: ["완성된 이벤트 설계 워크시트 — 예시 값 채워진 상태. 이커머스 A사 사례(E2) 참조."]
+      script:
+        explain_simple: "B2B SaaS 회사에서 데모 신청을 추적한다고 해봅시다. 이벤트 이름은 demo_request_submit입니다. 동사(request, submit)와 목적어(demo)가 명확하죠. 여기에 파라미터 세 가지를 붙입니다. 폼이 어디 있었는지(form_location), 회사 규모(company_size), 관심 플랜(plan_type)입니다. 사용자 속성으로는 산업군(industry)과 직책(user_role)을 추가합니다. 이렇게 설계하면 나중에 '제조업 중소기업의 엔터프라이즈 플랜 관심도'처럼 세밀한 분석이 가능합니다. 실제로 이커머스 A사는 맞춤 이벤트 도입 후 전환 추적 정확도가 40% 향상됐습니다."
+        analogy: "주문서를 작성하는 것과 같습니다. 이벤트는 주문서 양식, 파라미터는 상품명·수량·배송지, 사용자 속성은 고객 카드의 정보입니다. 주문서(이벤트)만 있으면 뭘 주문했는지 알고, 고객 카드(사용자 속성)가 있으면 어떤 고객인지 압니다."
+        fallback_phrase: "이 예시의 전체 코드 구현은 오늘 범위를 벗어납니다. 코드 구현이 궁금하신 분은 핸드아웃 마지막 페이지의 개발자 전달 가이드를 참고해주세요."
+        transition: "자, 이제 여러분 업무 버전으로 만들어봅시다. 간단히 오늘 배운 것을 확인하고 실습으로 넘어가겠습니다."
+
+    - id: S7
+      block_ref: B3
+      outcome_refs: [O1]
+      title: "체크포인트 — GA4 이벤트 3요소"
+      body:
+        - "Q1: GA4 데이터 수집의 기본 단위는?"
+        - "Q2: 이벤트에 부가 정보를 전달하는 것은?"
+        - "Q3: 사용자 개인 특성을 정의하는 것은?"
+      visuals: ["퀴즈 슬라이드 — 숫자 크게, 타이머 아이콘 포함"]
+      script:
+        explain_simple: "앞에서 배운 내용을 간단히 확인해봅시다. 세 문제입니다. 30초씩 드릴 테니 워크시트 체크포인트 칸에 적어주세요."
+        analogy: "이건 시험이 아니라 여행 중 지도 확인하기입니다. 우리가 어디까지 왔는지 같이 점검하는 겁니다."
+        fallback_phrase: "답이 바로 생각 안 나시면 슬라이드 3번을 잠깐 보셔도 됩니다."
+        transition: "30초가 됐습니다. 정답을 확인하겠습니다."
+
+    - id: S8
+      block_ref: B4
+      outcome_refs: [O2]
+      title: "실습 안내 — 나만의 GA4 이벤트 설계 (20분)"
+      body:
+        - "워크시트 A 1페이지 펴기"
+        - "목표: 내 업무 이벤트 3개 설계"
+        - "각 이벤트마다: 이름·파라미터·사용자속성 작성"
+        - "20분 후 팀 내 교차 피드백 5분"
+      visuals: ["빈 워크시트 A 1페이지 — 이벤트명/파라미터/사용자속성 입력칸 3개"]
+      script:
+        explain_simple: "워크시트 A 1페이지를 펴주세요. 본인 업무에서 추적하고 싶은 사용자 행동 3개를 골라 GA4 이벤트로 설계합니다. 각 이벤트마다 이름(snake_case), 파라미터 최소 2개, 사용자 속성 1개를 작성하세요. 20분 드리겠습니다. 막히면 핸드아웃의 naming convention 체크리스트를 활용하세요."
+        analogy: "제가 보여드린 demo_request_submit 예시를 여러분 업무 버전으로 만드는 겁니다. 마케팅 담당자라면 newsletter_subscribe, campaign_click 같은 것을 생각해보세요."
+        fallback_phrase: "아직 추적할 이벤트가 뭔지 모르겠다면, 지금 가장 자주 업무에서 보고하는 지표 3개를 먼저 적어보세요. 거기서 이벤트가 나옵니다."
+        transition: "20분이 됐습니다. 3인 1조로 서로 설계한 이벤트를 피드백해주세요. 5분 드리겠습니다."
+
+    - id: S9
+      block_ref: B6
+      outcome_refs: [O3]
+      title: "GA4 보고서 3화면 — 어디서 무엇을 본다"
+      body:
+        - "실시간 보고서: 지금 이 순간 접속자 행동"
+        - "이벤트 보고서: 이벤트별 발생 횟수·사용자"
+        - "탐색 보고서: 커스텀 분석 (세그먼트·퍼널)"
+      visuals: ["GA4 보고서 스크린샷 3장 — 각 화면의 핵심 수치 하이라이트"]
+      script:
+        explain_simple: "이벤트를 설계했으면 그 데이터가 어디서 어떻게 나타나는지 알아야 합니다. GA4 보고서는 크게 세 화면입니다. 실시간 보고서는 지금 이 순간 사이트에서 무슨 일이 일어나는지 보여줍니다. 이벤트 보고서는 정의한 이벤트가 얼마나 발생했고, 몇 명의 사용자가 그 이벤트를 일으켰는지 집계합니다. 탐색 보고서는 우리가 원하는 질문에 맞춰 데이터를 자유롭게 구성할 수 있는 고급 분석 도구입니다. Kaushik(2024)이 강조하듯, 이벤트 기반 분석의 강점은 사용자 여정의 미시적 행동을 포착하는 것입니다."
+        analogy: "이벤트를 설계하는 것이 씨앗을 심는 것이라면, 보고서는 열매를 수확하고 맛을 평가하는 도구입니다."
+        fallback_phrase: "보고서 화면 상세 조작법은 오늘 범위를 다소 벗어납니다. 핸드아웃 마지막 섹션에 화면별 조작 가이드를 정리해두었으니 참고해주세요."
+        transition: "이제 실제 샘플 데이터로 보고서를 읽어봅시다."
+
+    - id: S10
+      block_ref: B6
+      outcome_refs: [O3]
+      title: "보고서 해석 — 이벤트 수 vs 사용자 수"
+      body:
+        - "이벤트 수: 이벤트 발생 총 횟수"
+        - "사용자 수: 해당 이벤트를 발생시킨 고유 사용자"
+        - "전환율 = 전환 이벤트 사용자 수 ÷ 전체 사용자 수"
+        - "세그먼트 비교: 그룹별 행동 차이 확인"
+      visuals: ["샘플 보고서 — 이벤트 수/사용자 수 열 하이라이트 + 전환율 계산 수식"]
+      script:
+        explain_simple: "보고서에서 가장 헷갈리는 것이 '이벤트 수'와 '사용자 수'의 차이입니다. 이벤트 수는 특정 이벤트가 총 몇 번 발생했는지입니다. 사용자 수는 그 이벤트를 일으킨 고유한 사람의 수입니다. 한 사람이 같은 이벤트를 10번 발생시킬 수 있으니, 항상 이벤트 수가 사용자 수보다 많거나 같습니다. 전환율은 전환 이벤트를 발생시킨 사용자 수를 전체 방문 사용자 수로 나눈 값입니다."
+        analogy: "카페로 생각해봅시다. '매장 방문 횟수'가 이벤트 수, '방문한 고객 수'가 사용자 수입니다. 단골이 10번 왔다면 방문 횟수(10)와 고객 수(1)가 다릅니다."
+        fallback_phrase: "전환율 계산이 복잡하게 느껴지시면, 핸드아웃에 정리된 공식 한 줄을 기억하시면 됩니다. '전환 이벤트 사용자 ÷ 전체 사용자 × 100'입니다."
+        transition: "이론으로 배운 것을 실제 샘플 데이터로 직접 확인해봅시다."
+
+    - id: S11
+      block_ref: B7
+      outcome_refs: [O3]
+      title: "실습 안내 — 샘플 보고서 인사이트 도출 (12분)"
+      body:
+        - "워크시트 B 확인 (샘플 GA4 보고서 데이터)"
+        - "목표: 캠페인 성과 인사이트 1개 도출"
+        - "12분 작업 → 2인 공유 → 전체 발표"
+      visuals: ["샘플 보고서 데이터 미리보기 — 캠페인명/이벤트수/사용자수/전환율 포함"]
+      script:
+        explain_simple: "워크시트 B를 펴주세요. 샘플 GA4 보고서 데이터가 있습니다. 이 데이터에서 '어떤 캠페인이 가장 효과적인지' 인사이트 1개를 도출하세요. 단순히 숫자를 읽는 것이 아니라, '왜 이 캠페인이 더 효과적인지' 이유까지 생각해보세요. 12분 드리겠습니다."
+        analogy: "탐정이 증거를 모아 결론을 내리듯, 데이터에서 이야기를 찾아주세요. 숫자 자체가 아니라 숫자가 말하는 의미가 인사이트입니다."
+        fallback_phrase: "어디서부터 시작할지 모르겠다면, 먼저 전환율이 가장 높은 캠페인을 찾고, 왜 그런지 다른 열과 비교해보세요."
+        transition: "12분이 됐습니다. 먼저 옆 분과 인사이트를 공유하고, 대표 발표 한 분 부탁드리겠습니다."
+
+    - id: S12
+      block_ref: B8
+      outcome_refs: [O1, O2, O3]
+      title: "오늘 배운 것 — 3가지 핵심 요약"
+      body:
+        - "1. GA4 이벤트 3계층: 이벤트·파라미터·사용자 속성"
+        - "2. 맞춤 이벤트 설계: snake_case + 동사_목적어"
+        - "3. 보고서 해석: 이벤트 수 vs 사용자 수 + 전환율"
+      visuals: ["3가지 핵심 요약 인포그래픽 — 각 항목에 아이콘과 핵심 예시"]
+      script:
+        explain_simple: "오늘 90분 동안 세 가지를 배웠습니다. 첫째, GA4 이벤트 구조의 세 층(이벤트·파라미터·사용자 속성)입니다. 둘째, naming convention을 지켜 맞춤 이벤트를 설계하는 방법입니다. 여러분은 이미 본인 업무 이벤트 3개를 직접 설계했습니다. 셋째, 보고서에서 이벤트 수와 사용자 수를 구분하고 전환율을 계산하는 방법입니다. 샘플 데이터에서 인사이트도 도출해봤습니다."
+        analogy: "오늘은 요리 기초 수업이었습니다. 재료를 알고(이벤트 구조), 직접 레시피를 만들고(이벤트 설계), 음식의 맛을 평가(보고서 해석)했습니다. 다음은 실제 주방에서 요리하는 일입니다."
+        fallback_phrase: "오늘 배운 내용 중 더 깊이 알고 싶은 부분이 있으시면 Q&A 시간이나 메일로 언제든 질문해주세요."
+        transition: "마지막으로 다음 단계와 복습 과제를 안내드리겠습니다."
+
+    - id: S13
+      block_ref: B8
+      outcome_refs: []
+      title: "다음 단계 — 내일부터 할 수 있는 것"
+      body:
+        - "복습 과제: GA4 데모 계정에서 맞춤 이벤트 1개 등록"
+        - "추천 자료: Google Analytics 아카데미 (무료)"
+        - "설문 QR 코드 (2분 소요)"
+      visuals: ["QR 코드 2개 (설문 + GA4 데모 계정 링크) + 과제 한 줄 요약"]
+      script:
+        explain_simple: "복습 과제로 GA4 데모 계정에 접속해서 오늘 설계한 이벤트 중 1개를 실제로 등록해보시기 바랍니다. 방법은 복습과제 문서에 단계별로 안내되어 있습니다. 그리고 QR 코드로 오늘 강의 설문에 응답해주시면 감사하겠습니다. 2분이면 됩니다."
+        analogy: "오늘은 연습장에 이벤트를 그렸습니다. 과제는 실제 GA4라는 캔버스에 그리는 것입니다."
+        fallback_phrase: "과제 진행 중 막히시면 핸드아웃 FAQ 섹션을 먼저 확인하시고, 그래도 해결이 안 되면 메일로 연락 주세요."
+        transition: "수고하셨습니다. 오늘 배운 것이 여러분 업무에 바로 도움이 되길 바랍니다. 감사합니다."
+
+  activities:
+    - id: ACT1
+      block_ref: B4
+      goal: "본인 업무 이벤트 3개를 GA4 스키마(이름·파라미터·사용자속성)로 설계한다"
+      duration_min: 25
+      raw_min: 20
+      materials:
+        - "워크시트 A (이벤트 설계 시트)"
+        - "핸드아웃 (naming convention 체크리스트 참조)"
+        - "포스트잇 (선택사항 — 이벤트 아이디어 브레인스토밍용)"
+      steps:
+        - "(2분) 강사: 워크시트 A 구조 설명 + 지시사항 전달"
+        - "(5분) 개인: 추적할 이벤트 3개 선정 (현재 업무에서 가장 중요한 행동 3가지)"
+        - "(10분) 개인: 각 이벤트의 이름·파라미터 최소 2개·사용자 속성 1개 작성"
+        - "(5분) 3인 1조: 서로의 이벤트 설계를 교차 확인 (naming convention 준수 여부, 파라미터 충분성)"
+        - "(3분) 전체: 대표 사례 1건 발표 + 강사 피드백"
+      contingency: "시간 부족 시 마지막 전체 발표를 생략하고 팀 내 피드백으로 마무리. 실습 자체(개인 작성)는 절대 생략하지 않는다."
+
+    - id: ACT2
+      block_ref: B7
+      goal: "샘플 GA4 보고서에서 캠페인 성과 인사이트를 1개 도출하고 근거와 함께 설명한다"
+      duration_min: 15
+      raw_min: 12
+      materials:
+        - "워크시트 B (샘플 GA4 보고서 데이터 — 캠페인명/이벤트수/사용자수/전환율 포함)"
+        - "필기구"
+      steps:
+        - "(2분) 강사: 워크시트 B 구조 설명 + 분석 질문 제시 ('어떤 캠페인이 가장 효과적인가?')"
+        - "(7분) 개인: 데이터 분석 + 인사이트 1개 기록 (숫자 + 이유)"
+        - "(3분) 2인 1조: 인사이트 공유 및 비교"
+        - "(3분) 전체: 대표 발표 1건 + 강사 코멘트"
+      contingency: "시간 부족 시 2인 공유를 생략하고 개인 작업 결과를 바로 전체 발표로 연결. 발표자가 없을 경우 강사가 데이터를 직접 해석하며 시범."

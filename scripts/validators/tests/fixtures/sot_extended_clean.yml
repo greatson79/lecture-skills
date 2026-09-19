@@ -1,0 +1,144 @@
+meta:
+  title: "테스트 강의"
+  status: phase_h_complete
+  duration_min: 90
+  branch_status:
+    nlm: "j_complete"
+    promo: "l_complete"
+
+intake:
+  audience:
+    role: "developer"
+    level: intermediate
+    count: 10
+    prior_knowledge: "basic Python"
+    motivation: "learn testing"
+  duration:
+    total_min: 90
+    sessions: []
+  format: offline
+  constraints: ["projector"]
+  deliverables: ["교안", "슬라이드"]
+  extensions:
+    nlm_report: true
+    cardnews: true
+    sns: { facebook: true, instagram: true, blog: false }
+
+design:
+  outcomes:
+    - id: O1
+      statement: "Can write unit tests"
+      bloom: apply
+      evidence_refs: [A1, ACT1]
+  assessments:
+    - id: A1
+      type: quiz
+      targets: [O1]
+      description: "Quiz on pytest basics"
+    - id: ACT1
+      type: practice
+      targets: [O1]
+      description: "Write 3 tests"
+  moves:
+    - id: M1
+      type: lecture
+      serves: [O1]
+      minutes: 20
+
+research:
+  evidence_pack:
+    - id: E1
+      type: stat
+      content: "80% of teams use pytest"
+      source: "https://example.com"
+      year: 2025
+      relevance: [O1]
+  axes: [statistics, cases, faq, counterarguments, citations, trends, expert_opinions, visuals]
+  evidence:
+    - id: "ev-001"
+      axis: "statistics"
+      claim: "성인 문해율은 X%이다"
+      source_url: "https://example.org/report"
+      source_quote: "literacy rate was X%"
+      reliability: "high"
+      verified: true
+      verification_note: "원문 p.12 확인"
+
+spine:
+  total_min: 90
+  blocks:
+    - id: B1
+      start_min: 0
+      duration_min: 90
+      type: body
+      slide_slots: [1]
+      activity_ref: ACT1
+      checkpoint: null
+
+content:
+  glossary:
+    - term: "이벤트(Event)"
+      definition: "GA4에서 사용자 행동을 측정하는 기본 단위."
+  slides:
+    - id: S1
+      block_ref: B1
+      outcome_refs: [O1]
+      title: "단위 테스트 작성"
+      body:
+        - "pytest 기본"
+      visuals: ["다이어그램"]
+      script:
+        explain_simple: "단위 테스트를 작성하는 법을 배웁니다."
+        analogy: "조립 설명서처럼 한 단계씩 따라갑니다."
+        fallback_phrase: "세부 내용은 곧 다룹니다."
+        transition: "이제 실습으로 넘어갑니다."
+  activities:
+    - id: ACT1
+      block_ref: B1
+      goal: "단위 테스트 3개 작성"
+      duration_min: 25
+      raw_min: 20
+      materials:
+        - "워크시트"
+      steps:
+        - "(2분) 지시사항 전달"
+        - "(18분) 개인 작성"
+      contingency: "시간 부족 시 2개로 축소"
+  factual_claims:
+    - id: "claim-1"
+      text: "문해율 X%"
+      evidence_id: "ev-001"
+
+artifacts:
+  slides_pptx: "output/x/슬라이드.pptx"
+  instructor_docx: "output/x/교안.docx"
+  handout_docx: "output/x/핸드아웃.docx"
+  worksheet_docx: "output/x/워크시트.docx"
+  cuesheet_docx: "output/x/큐시트.docx"
+  assignment_docx: "output/x/복습과제.docx"
+  qa_guide_docx: "output/x/qa-guide.docx"
+  prep_guide_docx: "output/x/prep-guide.docx"
+  generated_at: "2026-05-15T10:30:00+09:00"
+
+validation:
+  hard_rules:
+    - rule_id: 1
+      name: "시간 합계 = total_min ± 5"
+      status: pass
+      detail: "sum=90, total=90, diff=0"
+  g2_instructor:
+    issues: []
+  g3_learner:
+    persona: "마케팅 3년차"
+    confusion_points: []
+
+nlm:
+  notebook_id: "nb-123"
+  source_ids: ["src-1"]
+  report: { artifact_id: "art-1", format: "Briefing Doc", local_path: "output/x/nlm-요약보고서.md" }
+  status: "complete"
+
+promo:
+  cardnews: { slides_path: "output/x/slides.md", png_paths: ["output/x/slide-1.png"], status: "complete" }
+  copy: { facebook: "이번 강의는 비전문가도 실무에 바로 쓸 수 있도록 구성했습니다. 함께해요.", instagram: "새로운 강의 오픈! 자세한 내용은 프로필 링크에서 확인하세요 📌", blog: "" }
+  status: "complete"

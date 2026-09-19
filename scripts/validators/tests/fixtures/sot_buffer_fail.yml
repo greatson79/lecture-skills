@@ -1,0 +1,92 @@
+meta:
+  title: "Buffer Too Small"
+  status: phase_e_complete
+  duration_min: 30
+
+intake:
+  audience:
+    role: "dev"
+    level: beginner
+    count: 5
+    prior_knowledge: "none"
+    motivation: "learn"
+  duration:
+    total_min: 30
+    sessions: []
+  format: online
+  constraints: []
+  deliverables: ["슬라이드"]
+
+design:
+  outcomes:
+    - id: O1
+      statement: "Can do X"
+      bloom: apply
+      evidence_refs: [ACT1]
+  assessments:
+    - id: ACT1
+      type: practice
+      targets: [O1]
+      description: "Practice"
+  moves:
+    - id: M1
+      type: practice
+      serves: [O1]
+      minutes: 20
+
+research:
+  evidence_pack: []
+
+spine:
+  total_min: 30
+  blocks:
+    - id: B1
+      start_min: 0
+      duration_min: 30
+      type: activity
+      slide_slots: [1]
+      activity_ref: ACT1
+      checkpoint: null
+
+content:
+  glossary: []
+  slides:
+    - id: S1
+      block_ref: B1
+      outcome_refs: [O1]
+      title: "Activity"
+      body: ["Do it"]
+      visuals: []
+      script:
+        explain_simple: "Go"
+        analogy: "Like X"
+        fallback_phrase: "Ask"
+        transition: "Done"
+  activities:
+    - id: ACT1
+      block_ref: B1
+      goal: "Practice X"
+      duration_min: 22
+      raw_min: 20
+      materials: ["laptop"]
+      steps: ["(22min) work"]
+      contingency: "Skip sharing"
+
+artifacts:
+  slides_pptx: ""
+  instructor_docx: ""
+  handout_docx: ""
+  worksheet_docx: ""
+  cuesheet_docx: ""
+  assignment_docx: ""
+  qa_guide_docx: ""
+  prep_guide_docx: ""
+  generated_at: "2026-04-22T10:00:00+09:00"
+
+validation:
+  hard_rules: []
+  g2_instructor:
+    issues: []
+  g3_learner:
+    persona: "newbie"
+    confusion_points: []

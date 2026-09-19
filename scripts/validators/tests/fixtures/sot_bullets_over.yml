@@ -1,0 +1,84 @@
+meta:
+  title: "Too Many Bullets"
+  status: phase_e_complete
+  duration_min: 30
+
+intake:
+  audience:
+    role: "dev"
+    level: beginner
+    count: 5
+    prior_knowledge: "none"
+    motivation: "learn"
+  duration:
+    total_min: 30
+    sessions: []
+  format: online
+  constraints: []
+  deliverables: ["슬라이드"]
+
+design:
+  outcomes:
+    - id: O1
+      statement: "Can do X"
+      bloom: remember
+      evidence_refs: [A1]
+  assessments:
+    - id: A1
+      type: quiz
+      targets: [O1]
+      description: "Quiz"
+  moves:
+    - id: M1
+      type: lecture
+      serves: [O1]
+      minutes: 20
+
+research:
+  evidence_pack: []
+
+spine:
+  total_min: 30
+  blocks:
+    - id: B1
+      start_min: 0
+      duration_min: 30
+      type: body
+      slide_slots: [1]
+      activity_ref: null
+      checkpoint: null
+
+content:
+  glossary: []
+  slides:
+    - id: S1
+      block_ref: B1
+      outcome_refs: [O1]
+      title: "Overloaded"
+      body: ["1", "2", "3", "4", "5", "6", "7", "8"]
+      visuals: []
+      script:
+        explain_simple: "Too much"
+        analogy: "Like X"
+        fallback_phrase: "See handout"
+        transition: "End"
+  activities: []
+
+artifacts:
+  slides_pptx: ""
+  instructor_docx: ""
+  handout_docx: ""
+  worksheet_docx: ""
+  cuesheet_docx: ""
+  assignment_docx: ""
+  qa_guide_docx: ""
+  prep_guide_docx: ""
+  generated_at: "2026-04-22T10:00:00+09:00"
+
+validation:
+  hard_rules: []
+  g2_instructor:
+    issues: []
+  g3_learner:
+    persona: "newbie"
+    confusion_points: []

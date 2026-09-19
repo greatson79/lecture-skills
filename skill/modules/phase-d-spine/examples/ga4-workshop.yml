@@ -1,0 +1,149 @@
+meta:
+  lecture_name: 2026-05-ga4-workshop
+  duration_min: 90
+  status: phase_d_complete
+
+intake:
+  audience:
+    role: 마케팅 실무자
+    level: intermediate
+    count: 12
+    prior_knowledge: UA(유니버설 애널리틱스) 사용 경험 있음. GA4 전환 미완료.
+    motivation: 팀 내 GA4 전환 프로젝트 리드 예정
+  duration:
+    total_min: 90
+    sessions: []
+  format: offline
+  constraints:
+    - 프로젝터 있음
+    - 인터넷 있음
+    - 노트북 1인 1대
+  deliverables:
+    - 교안
+    - 핸드아웃
+    - 슬라이드
+    - 큐시트
+    - 복습과제
+
+design:
+  outcomes:
+    - id: O1
+      statement: GA4 이벤트 모델의 핵심 구성요소(이벤트명, 매개변수, 사용자 속성)를 기존 UA 모델과 비교하여 설명할 수 있다
+      bloom: understand
+      evidence_refs: [A1]
+    - id: O2
+      statement: 본인 업무의 핵심 전환 이벤트 3개를 GA4 스키마로 설계하고 이벤트명 naming convention을 적용할 수 있다
+      bloom: apply
+      evidence_refs: [A2, ACT1]
+    - id: O3
+      statement: GA4 보고서에서 이벤트 데이터를 확인하고 기본 분석을 수행할 수 있다
+      bloom: apply
+      evidence_refs: [ACT2]
+  assessments:
+    - id: A1
+      type: quiz
+      targets: [O1]
+      description: GA4 이벤트 구성요소 3가지 단답형 퀴즈 (5분)
+    - id: A2
+      type: artifact
+      targets: [O2]
+      description: 워크시트에 이벤트 설계 결과 작성
+  moves:
+    - id: M1
+      type: lecture
+      serves: [O1]
+      minutes: 20
+    - id: M2
+      type: worked_example
+      serves: [O2]
+      minutes: 10
+    - id: M3
+      type: practice
+      serves: [O2]
+      minutes: 20
+    - id: M4
+      type: practice
+      serves: [O3]
+      minutes: 15
+
+research:
+  evidence_pack:
+    - id: E1
+      type: stat
+      content: B2B 마케팅팀의 63%가 GA4 이벤트 설계에서 naming convention 문제를 보고 (Gartner 2025)
+      source: https://www.gartner.com/
+      year: 2025
+      relevance: [O2]
+    - id: E2
+      type: faq
+      content: "Q: GA4에서 UA의 '목표'는 어떻게 대체되나요? A: GA4의 '전환 이벤트'가 목표를 대체합니다."
+      source: Google Analytics 공식 문서
+      year: 2025
+      relevance: [O1]
+
+spine:
+  total_min: 90
+  blocks:
+    - id: B1
+      start_min: 0
+      duration_min: 5
+      type: opening
+      slide_slots: [1, 2]
+      activity_ref: null
+      checkpoint: "출석 확인, 노트북 준비 확인, 와이파이 연결 완료"
+    - id: B2
+      start_min: 5
+      duration_min: 5
+      type: opening
+      slide_slots: [3]
+      activity_ref: null
+      checkpoint: "오늘 학습목표 3가지 확인 (O1~O3 공유)"
+    - id: B3
+      start_min: 10
+      duration_min: 20
+      type: body
+      slide_slots: [4, 5, 6, 7]
+      activity_ref: null
+      checkpoint: null
+    - id: B4
+      start_min: 30
+      duration_min: 5
+      type: body
+      slide_slots: [8]
+      activity_ref: null
+      checkpoint: "퀴즈 A1 실시 (단답형 3문항)"
+    - id: B5
+      start_min: 35
+      duration_min: 10
+      type: body
+      slide_slots: [9, 10]
+      activity_ref: null
+      checkpoint: null
+    - id: B6
+      start_min: 45
+      duration_min: 20
+      type: activity
+      slide_slots: [11]
+      activity_ref: ACT1
+      checkpoint: "타이머 15분 설정, 결과물 워크시트 B열 작성 확인"
+    - id: B7
+      start_min: 65
+      duration_min: 10
+      type: break
+      slide_slots: []
+      activity_ref: null
+      checkpoint: "휴식 안내 (65분 경과 지점)"
+    - id: B8
+      start_min: 75
+      duration_min: 10
+      type: activity
+      slide_slots: [12]
+      activity_ref: ACT2
+      checkpoint: "GA4 실습 화면 공유 준비"
+    - id: B9
+      start_min: 85
+      duration_min: 5
+      type: close
+      slide_slots: [13, 14]
+      activity_ref: null
+      checkpoint: "복습과제 안내, 질문 수렴"

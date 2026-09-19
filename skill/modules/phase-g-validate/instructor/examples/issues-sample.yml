@@ -1,0 +1,18 @@
+g2_instructor:
+  issues:
+    - location: "교안 p.8, 15분 지점"
+      type: stumbling
+      description: "GA4 이벤트 스키마 설명에서 'dimension'이 정의 없이 등장. 비전문가 강사가 즉흥 설명해야 함."
+      severity: high
+    - location: "큐시트 35분~40분"
+      type: timing
+      description: "팀 구성(3인 1조) + 워크시트 배분 + 활동 시작 5분이 빡빡함. 실제 7~8분 필요."
+      severity: medium
+    - location: "교안 p.12, 슬라이드 8 전환"
+      type: transition
+      description: "슬라이드 7(이벤트 파라미터 개요)에서 슬라이드 8(실습 안내)로 넘어가는 연결 문장 없음."
+      severity: medium
+    - location: "교안 p.15, Q&A 섹션"
+      type: qa_risk
+      description: "'GA4와 BigQuery 연동 비용'에 대한 질문 예상되나 답변 준비 없음."
+      severity: high

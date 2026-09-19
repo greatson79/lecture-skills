@@ -1,0 +1,246 @@
+meta:
+  title: "Claude Code 클래스 — 3~6회차"
+  slug: "claudecode-class3-6"
+  version: "1.0"
+  created: "2026-05-20"
+  total_sessions: 4
+  session_duration_min: 120
+  base_curriculum: "커리큘럼 v4"
+
+intake:
+  topic: "Claude Code 클래스 3~6회차 강의 설계"
+  audience: "비개발자 일반인 (기획·마케팅·사무직), 1~2회차 수강 완료자"
+  prior_knowledge:
+    - "Claude Code 개념 이해 (챗봇 vs 에이전트)"
+    - "설치 완료 및 첫 프롬프트 경험"
+    - "4단계 워크플로우 이해 (읽기·쓰기·명령·권한)"
+    - "CLAUDE.md 기초 작성 경험"
+    - "MCP·Hooks 개념 소개 수준 인지"
+  style:
+    - "개념 설명 → 비유/사례 → 실습 → 성찰"
+    - "활동 중심, 참여형"
+    - "비개발자 언어 사용 (터미널 공포 해소)"
+  total_target: "6회 수료 후 나만의 AI 업무 시스템을 독립 운영할 수 있다"
+
+design:
+  session_3:
+    title: "MCP + Skills — AI에게 맞는 전용 명령어 만들기"
+    subtitle: "Claude Code in Action"
+    duration_min: 120
+    outcomes:
+      - "MCP가 무엇인지, 왜 필요한지 설명할 수 있다"
+      - "Gmail·Google Drive 등 MCP 2개 이상 연결하고 실제 사용할 수 있다"
+      - "Skills(.md)를 직접 작성해 나만의 전용 커맨드를 만들 수 있다"
+    key_concepts:
+      - "MCP: AI의 '손' 확장 — 외부 서비스에 접근하는 플러그인"
+      - "Skills: 자주 하는 작업을 명령어 하나로 압축"
+      - "MCP 45분 + Skills 75분 구성"
+    assessment_evidence:
+      - "MCP 1개 연결 완료 스크린샷"
+      - "나만의 Skill.md 파일 1개 작성 완료"
+
+  session_4:
+    title: "Hooks + Subagents + /loop — AI가 알아서 일하게"
+    subtitle: "자동화의 첫 번째 문"
+    duration_min: 120
+    last_updated: "2026-05-28"
+    outcomes:
+      - "지난 회차 Skills·Sub-Agent·Hooks 핵심 개념을 구조적으로 설명할 수 있다"
+      - "Hooks의 4가지 타입(PreToolUse/PostToolUse/Stop/Notification)을 구분할 수 있다"
+      - "PostToolUse Hook을 활용해 반복 검사 1개를 자동화할 수 있다"
+      - "/loop 명령어로 반복 작업을 자동화하고 중단할 수 있다"
+      - "Subagent를 소환해 병렬 작업을 수행하는 시나리오를 설계할 수 있다"
+    key_concepts:
+      - "Skills 2단계 로딩: description 상주 → 호출 시 전체 로드"
+      - "Sub-Agent 판단 기준: 심부름(독립 작업) vs 대화(왔다 갔다)"
+      - "Hooks: 특정 이벤트에 자동 실행되는 트리거"
+      - "/loop: 지정 간격으로 반복 실행, 간격 생략 시 자기 페이스"
+      - "Subagents: Claude가 Claude를 부르는 구조"
+      - "3도구 통합: MCP + Hooks + Skills 연결"
+    assessment_evidence:
+      - "settings.json에 Hook 1개 추가 완료 (스크린샷)"
+      - "/loop 실행 + Ctrl+C 중단 체험 완료"
+      - "Subagent 소환 프롬프트 작성 및 실행 결과 (스크린샷)"
+
+  session_5:
+    title: "Cowork + 직군별 비서 만들기"
+    subtitle: "내 일에 맞는 AI 파트너"
+    duration_min: 120
+    outcomes:
+      - "Cowork 개념을 이해하고 실무 작업흐름에 연결할 수 있다"
+      - "자신의 직군(기획/마케팅/행정 등)에 맞는 AI 비서 설정을 완성할 수 있다"
+      - "실제 업무 파일로 AI와 협업하는 60분 작업을 수행할 수 있다"
+    key_concepts:
+      - "Cowork: Claude와 함께 실시간으로 작업하는 방식"
+      - "직군별 CLAUDE.md 특화 설정"
+      - "전반 60분(개념+흐름) + 후반 60분(직군별 실전)"
+    assessment_evidence:
+      - "직군별 CLAUDE.md 최종본 작성"
+      - "실제 업무 과제 1개를 Claude와 완수한 결과물"
+
+  session_6:
+    title: "나만의 AI 업무 시스템 설계 + 발표"
+    subtitle: "개인 AI 시스템 완성"
+    duration_min: 120
+    outcomes:
+      - "6회 학습을 통합해 개인 AI 업무 시스템 설계도를 그릴 수 있다"
+      - "시스템 구성요소(CLAUDE.md + MCP + Hooks + Skills)를 연결해 실행할 수 있다"
+      - "자신의 시스템을 30초로 발표하고 피드백을 주고받을 수 있다"
+    key_concepts:
+      - "시스템 설계: 점들을 선으로 연결하기"
+      - "전반 60분(설계 워크숍) + 후반 60분(발표·피드백·Q&A)"
+      - "수료 이후 계속 성장하는 방법"
+    assessment_evidence:
+      - "개인 AI 시스템 설계도 1장"
+      - "30초 발표 완료"
+
+spine:
+  session_3:
+    blocks:
+      - id: "S3-B1"
+        label: "오프닝 + 복습"
+        type: "review"
+        duration_min: 10
+        description: "2회차 복습퀴즈 + 오늘 목표 공유"
+      - id: "S3-B2"
+        label: "MCP란 무엇인가"
+        type: "concept"
+        duration_min: 20
+        description: "MCP 개념, 왜 필요한가, 어떤 게 있나"
+      - id: "S3-B3"
+        label: "MCP 실습 — Gmail·Drive 연결"
+        type: "activity"
+        duration_min: 25
+        description: "MCP 2개 직접 연결 + 쿼리 실행"
+      - id: "S3-B4"
+        label: "휴식"
+        type: "break"
+        duration_min: 10
+      - id: "S3-B5"
+        label: "Skills란 무엇인가"
+        type: "concept"
+        duration_min: 15
+        description: "Skill.md 구조, 나만의 커맨드 개념"
+      - id: "S3-B6"
+        label: "Skills 실습 — 나만의 커맨드 작성"
+        type: "activity"
+        duration_min: 30
+        description: "Skill.md 템플릿 작성 + /커맨드 실행"
+      - id: "S3-B7"
+        label: "정리 + 과제 + 성찰"
+        type: "wrap"
+        duration_min: 10
+        description: "핵심 3줄 요약, 복습과제 안내, 3-2-1 성찰"
+    total_min: 120
+
+  session_4:
+    blocks:
+      - id: "S4-B1"
+        label: "오프닝 + 3회차 핵심 복습"
+        type: "review"
+        duration_min: 20
+        description: "복습 퀴즈 3문제 + Skills·Sub-Agent·Hooks 구조 복습 + 페어 설명 토론"
+      - id: "S4-B2"
+        label: "Hooks 개념 — 이벤트 기반 자동화"
+        type: "concept"
+        duration_min: 15
+        description: "4가지 Hook 타입, settings.json 구조"
+      - id: "S4-B3"
+        label: "Hooks 실습 — PostToolUse 자동화"
+        type: "activity"
+        duration_min: 20
+        description: "파일 저장 후 자동 포맷 Hook 작성"
+      - id: "S4-break"
+        label: "휴식"
+        type: "break"
+        duration_min: 10
+      - id: "S4-B4"
+        label: "/loop — 반복 실행 자동화"
+        type: "concept+activity"
+        duration_min: 10
+        description: "/loop 개념, 간격 표기법, 실습(1분 루프 실행 → Ctrl+C 중단)"
+      - id: "S4-B5"
+        label: "Subagents 개념 — Claude가 Claude를 부른다"
+        type: "concept"
+        duration_min: 10
+        description: "병렬 작업, 역할 분리, 소환 프롬프트 패턴"
+      - id: "S4-B6"
+        label: "3도구 통합 실습"
+        type: "activity"
+        duration_min: 25
+        description: "MCP + Hooks + Skills 연결 시나리오 실행"
+      - id: "S4-B7"
+        label: "정리 + 과제 + 성찰"
+        type: "wrap"
+        duration_min: 10
+        description: "핵심 3줄 요약, 과제 1~3 필수+4 선택 안내, 3-2-1 성찰"
+    total_min: 120
+
+  session_5:
+    blocks:
+      - id: "S5-B1"
+        label: "오프닝 + 복습"
+        type: "review"
+        duration_min: 10
+      - id: "S5-B2"
+        label: "Cowork 개념 + 작업흐름 설계"
+        type: "concept"
+        duration_min: 25
+        description: "Cowork vs 단순 지시, 실무 작업흐름 맵핑"
+      - id: "S5-B3"
+        label: "직군별 CLAUDE.md 설계"
+        type: "activity"
+        duration_min: 25
+        description: "기획/마케팅/행정 그룹별 CLAUDE.md 특화"
+      - id: "S5-B4"
+        label: "휴식"
+        type: "break"
+        duration_min: 10
+      - id: "S5-B5"
+        label: "직군별 실전 — 실제 업무 파일로 60분"
+        type: "activity"
+        duration_min: 40
+        description: "실제 본인 업무 파일 투입, 강사 순회 코칭"
+      - id: "S5-B6"
+        label: "결과 공유 + 성찰"
+        type: "wrap"
+        duration_min: 10
+        description: "2인 1조 결과 공유, 핵심 인사이트"
+    total_min: 120
+
+  session_6:
+    blocks:
+      - id: "S6-B1"
+        label: "오프닝 — 6회 여정 돌아보기"
+        type: "review"
+        duration_min: 10
+      - id: "S6-B2"
+        label: "AI 시스템 설계 개념"
+        type: "concept"
+        duration_min: 15
+        description: "점들을 선으로 연결하기 — 시스템 설계도 패턴"
+      - id: "S6-B3"
+        label: "개인 시스템 설계 워크숍"
+        type: "activity"
+        duration_min: 35
+        description: "템플릿 기반 개인 AI 시스템 설계도 완성"
+      - id: "S6-B4"
+        label: "휴식"
+        type: "break"
+        duration_min: 10
+      - id: "S6-B5"
+        label: "30초 발표 + 피드백"
+        type: "activity"
+        duration_min: 35
+        description: "전원 발표 (1인 30초) + 강사·동료 피드백"
+      - id: "S6-B6"
+        label: "수료 + 다음 단계 안내 + Q&A"
+        type: "wrap"
+        duration_min: 15
+        description: "수료 축하, 계속 성장하는 법, 커뮤니티 안내"
+    total_min: 120
+
+validation:
+  status: "draft"
+  reviewed_by: "강의 기획 스킬 v2"
+  notes: "Phase A 인테이크 완료. Phase B 설계 확인 필요."

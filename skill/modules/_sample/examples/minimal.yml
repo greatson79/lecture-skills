@@ -1,0 +1,17 @@
+# GA4 마케팅팀 90분 워크숍 — design 섹션 최소 예시
+design:
+  outcomes:
+    - id: O1
+      statement: "GA4 기본 이벤트 구조를 업무 맥락에서 설계할 수 있다"
+      bloom: apply
+      evidence_refs: [A1]
+  assessments:
+    - id: A1
+      type: activity
+      targets: [O1]
+      description: "실제 업무 이벤트 3개를 GA4 스키마로 재설계"
+  moves:
+    - id: M1
+      type: worked_example
+      serves: [O1]
+      minutes: 15

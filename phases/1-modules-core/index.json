@@ -2,9 +2,39 @@
   "project": "lecture-design-v2-modular",
   "phase": "1-modules-core",
   "steps": [
-    { "step": 0, "name": "phase-a-intake", "status": "pending" },
-    { "step": 1, "name": "phase-b-design", "status": "pending" },
-    { "step": 2, "name": "phase-c-research", "status": "pending" },
-    { "step": 3, "name": "phase-d-spine", "status": "pending" }
-  ]
+    {
+      "step": 0,
+      "name": "phase-a-intake",
+      "status": "completed",
+      "started_at": "2026-04-22T15:02:48+0900",
+      "summary": "phase-a-intake 모듈 완성: README+prompt+examples 생성",
+      "completed_at": "2026-04-22T15:07:11+0900"
+    },
+    {
+      "step": 1,
+      "name": "phase-b-design",
+      "status": "completed",
+      "started_at": "2026-04-22T15:07:11+0900",
+      "summary": "phase-b-design 모듈 완성: UbD 절차+bloom-verbs+examples",
+      "completed_at": "2026-04-22T15:09:26+0900"
+    },
+    {
+      "step": 2,
+      "name": "phase-c-research",
+      "status": "completed",
+      "started_at": "2026-04-22T15:09:27+0900",
+      "summary": "phase-c-research 모듈 완성: 5축 병렬 에이전트 브리핑+prompt+examples",
+      "completed_at": "2026-04-22T15:12:52+0900"
+    },
+    {
+      "step": 3,
+      "name": "phase-d-spine",
+      "status": "completed",
+      "started_at": "2026-04-22T15:12:52+0900",
+      "summary": "phase-d-spine 모듈 완성: 시간분배패턴+prompt+examples. Phase 1 전체 종료.",
+      "completed_at": "2026-04-22T15:15:45+0900"
+    }
+  ],
+  "created_at": "2026-04-22T15:02:48+0900",
+  "completed_at": "2026-04-22T15:15:45+0900"
 }

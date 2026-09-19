@@ -1,0 +1,51 @@
+{
+  "project": "lecture-design-v2-modular",
+  "phase": "6-modules-promo-nlm",
+  "description": "확장(C★·I·J·K·L·HR-F1~F4): 8축 리서치·진실성 규칙·NLM 요약보고서·홍보 카드뉴스/SNS 모듈 추가 및 진실성 배포 게이트.",
+  "steps": [
+    {
+      "step": 0,
+      "name": "sot-schema-extension",
+      "status": "completed",
+      "summary": "SOT 스키마 확장 — extensions(opt-in)·nlm·promo·branch_status 추가, evidence axis enum·ev-ID 패턴 명시. (커밋 2769280, 7a6acd2)",
+      "completed_at": "2026-06-11T22:44:22+0900"
+    },
+    {
+      "step": 1,
+      "name": "truth-rules-and-classifier",
+      "status": "completed",
+      "summary": "HR-F1(evidence 검증)·F2(orphan claim)·F3/F4(홍보 진실성) 규칙 + 사실주장 분류기 + verify_truth_rules 오케스트레이터 작성. (커밋 163535e~0027c52)",
+      "completed_at": "2026-06-11T23:14:56+0900"
+    },
+    {
+      "step": 2,
+      "name": "nlm-adapter-and-phase-boost",
+      "status": "completed",
+      "summary": "NLM 어댑터·md 번들 + Phase A 확장옵션 수집 + Phase C 8축·적대적 fact-checker + Phase E E-gate(HR-F2 1차 게이트) 보강. (커밋 ddad69e~f1f1210)",
+      "completed_at": "2026-06-11T23:31:00+0900"
+    },
+    {
+      "step": 3,
+      "name": "promo-nlm-modules",
+      "status": "completed",
+      "summary": "Phase I/J NLM 모듈 + Phase K 홍보 카드뉴스(HR-F4 카드뉴스 스캔) + Phase L SNS 문구 모듈 작성. (커밋 7044f6a~736538a)",
+      "completed_at": "2026-06-11T23:47:32+0900"
+    },
+    {
+      "step": 4,
+      "name": "validator-and-consistency-boost",
+      "status": "completed",
+      "summary": "module_contract_check 충돌검사 보강(prerequisite 체인 인지) + Phase F 출처노트 집행 + 분기 실행위치 PRD 정합(G후) + SKILL/docs 정합. (커밋 878080a, 5f32128, e760f50)",
+      "completed_at": "2026-06-12T08:51:54+0900"
+    },
+    {
+      "step": 5,
+      "name": "e2e-and-deploy-gate",
+      "status": "completed",
+      "summary": "빌드 Phase 6 등록 + 번들 패키징 결함 수정(truth_rules 런타임 자족) + 전체 진실성 사슬 E2E 픽스처 2종 + deploy_gate.py(진실성+플레이스홀더 종합 배포 게이트).",
+      "completed_at": "2026-06-12T09:00:00+0900"
+    }
+  ],
+  "created_at": "2026-06-11T22:44:22+0900",
+  "completed_at": "2026-06-12T09:00:00+0900"
+}

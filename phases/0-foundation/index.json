@@ -2,9 +2,39 @@
   "project": "lecture-design-v2-modular",
   "phase": "0-foundation",
   "steps": [
-    { "step": 0, "name": "sot-schema", "status": "pending" },
-    { "step": 1, "name": "verify-scripts", "status": "pending" },
-    { "step": 2, "name": "skill-md-skeleton", "status": "pending" },
-    { "step": 3, "name": "module-contract-template", "status": "pending" }
-  ]
+    {
+      "step": 0,
+      "name": "sot-schema",
+      "status": "completed",
+      "started_at": "2026-04-22T14:37:55+0900",
+      "completed_at": "2026-04-22T14:46:56+0900",
+      "summary": "SOT schema.yml + example.yml 검증 통과, sot_validate.py(schema+cross-ref) 및 module_contract_check.py 실제 구현 완료"
+    },
+    {
+      "step": 1,
+      "name": "verify-scripts",
+      "status": "completed",
+      "started_at": "2026-04-22T14:45:07+0900",
+      "completed_at": "2026-04-22T14:53:31+0900",
+      "summary": "verify_hard_rules.py(Rules 1-6), md_lint.py(UTF-8/empty/link/frontmatter), module_contract_check.py(conflict+status enum) 구현 완료. 35 unit tests 전체 통과."
+    },
+    {
+      "step": 2,
+      "name": "skill-md-skeleton",
+      "status": "completed",
+      "started_at": "2026-04-22T14:53:21+0900",
+      "completed_at": "2026-04-22T14:56:28+0900",
+      "summary": "SKILL.md 골격 + _module-contract.md + skill/README.md 작성 완료"
+    },
+    {
+      "step": 3,
+      "name": "module-contract-template",
+      "status": "completed",
+      "started_at": "2026-04-22T14:56:16+0900",
+      "completed_at": "2026-04-22T15:02:44+0900",
+      "summary": "모듈 계약 확정(_module-contract.md) + module_contract_check.py 강화(jsonschema/prompt분석/examples검증/fix-suggestions) + _sample 더미 모듈 생성 + 49 unit tests 전체 통과. Phase 0-foundation 전체 종료."
+    }
+  ],
+  "created_at": "2026-04-22T14:37:55+0900",
+  "completed_at": "2026-04-22T15:02:44+0900"
 }

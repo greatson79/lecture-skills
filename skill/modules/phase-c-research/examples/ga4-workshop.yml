@@ -1,0 +1,178 @@
+meta:
+  title: "마케팅 실무자용 GA4 도입 90분 워크숍"
+  status: phase_c_complete
+  duration_min: 90
+
+intake:
+  audience:
+    role: "마케팅 실무자"
+    level: intermediate
+    count: 12
+    prior_knowledge: "UA(Universal Analytics) 기본 사용 경험 있음. GA4는 계정만 생성한 상태."
+    motivation: "UA 종료 후 GA4로 전환해야 하나 이벤트 기반 모델 이해 부족"
+  duration:
+    total_min: 90
+    sessions: []
+  format: offline
+  constraints:
+    - "프로젝터 있음"
+    - "인터넷 있음"
+    - "개인 노트북 지참"
+  deliverables:
+    - "교안"
+    - "핸드아웃"
+    - "워크시트"
+    - "슬라이드"
+    - "큐시트"
+    - "복습과제"
+    - "Q&A 대응집"
+    - "준비 가이드"
+
+design:
+  outcomes:
+    - id: O1
+      statement: "GA4 이벤트 모델의 구조(이벤트·파라미터·사용자 속성)를 설명할 수 있다"
+      bloom: understand
+      evidence_refs: [A1, ACT1]
+    - id: O2
+      statement: "본인 업무 맥락에서 맞춤 이벤트 3개를 GA4 스키마로 설계할 수 있다"
+      bloom: apply
+      evidence_refs: [ACT1, A2]
+    - id: O3
+      statement: "GA4 보고서에서 이벤트 데이터를 해석하여 마케팅 의사결정에 활용할 수 있다"
+      bloom: analyze
+      evidence_refs: [ACT2, A3]
+  assessments:
+    - id: A1
+      type: quiz
+      targets: [O1]
+      description: "GA4 이벤트 구성요소 3가지를 단답형으로 작성"
+    - id: A2
+      type: peer_review
+      targets: [O2]
+      description: "팀원이 설계한 이벤트 스키마를 상호 평가"
+    - id: A3
+      type: observation
+      targets: [O3]
+      description: "데모 보고서에서 인사이트 1개를 도출하는 과정 관찰"
+    - id: ACT1
+      type: practice
+      targets: [O1, O2]
+      description: "본인 업무 이벤트 3개를 GA4 naming convention으로 재설계"
+    - id: ACT2
+      type: practice
+      targets: [O3]
+      description: "샘플 GA4 보고서에서 캠페인 성과 인사이트 도출"
+  moves:
+    - id: M1
+      type: lecture
+      serves: [O1]
+      minutes: 15
+    - id: M2
+      type: worked_example
+      serves: [O1, O2]
+      minutes: 10
+    - id: M3
+      type: practice
+      serves: [O2]
+      minutes: 25
+    - id: M4
+      type: lecture
+      serves: [O3]
+      minutes: 10
+    - id: M5
+      type: practice
+      serves: [O3]
+      minutes: 15
+
+research:
+  evidence_pack:
+    # stat 축
+    - id: E1
+      type: stat
+      content: "B2B 마케팅팀의 63%가 GA4 이벤트 설계에서 naming convention 문제를 보고했으며, 이로 인해 데이터 신뢰도가 저하됨 (Gartner 2025)"
+      source: "https://www.gartner.com/en/marketing/research/ga4-adoption-2025"
+      year: 2025
+      relevance: [O2]
+    - id: E2
+      type: stat
+      content: "GA4로 전환한 기업의 71%가 전환 추적 정확도가 UA 대비 향상됐다고 응답, 단 올바른 이벤트 설계를 전제로 함 (Google Marketing Platform 조사 2024)"
+      source: "https://marketingplatform.google.com/about/resources/ga4-transition-survey-2024/"
+      year: 2024
+      relevance: [O2, O3]
+    - id: E3
+      type: stat
+      content: "이벤트 기반 분석 도입 후 마케팅 ROI 보고 주기가 평균 30% 단축됨 — 세션 기반 모델 대비 (McKinsey Digital 2025)"
+      source: "https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/event-driven-analytics-roi"
+      year: 2025
+      relevance: [O3]
+    # case 축
+    - id: E4
+      type: case
+      content: "이커머스 A사는 GA4 맞춤 이벤트 도입 후 장바구니 이탈 지점 파악이 가능해져 전환율 40% 향상 (Google Analytics 성공 사례 2025)"
+      source: "https://blog.google/products/marketingplatform/analytics/ga4-success-stories/"
+      year: 2025
+      relevance: [O2, O3]
+    - id: E5
+      type: case
+      content: "SaaS B사는 이벤트명 표준화 없이 GA4를 도입했다가 6개월 후 보고서 데이터 혼선으로 전면 재설계 — naming convention 없는 이벤트 설계의 실패 사례 (Measureschool 케이스스터디 2024)"
+      source: "https://measureschool.com/ga4-naming-convention-failure-case/"
+      year: 2024
+      relevance: [O2]
+    - id: E6
+      type: case
+      content: "미디어 C사는 GA4 탐색 보고서 활용 후 콘텐츠별 이탈률 차이를 발견, 상위 10개 콘텐츠 집중 전략으로 광고 효율 25% 개선 (Think with Google 2024)"
+      source: "https://www.thinkwithgoogle.com/marketing-strategies/data-and-measurement/ga4-content-optimization/"
+      year: 2024
+      relevance: [O3]
+    # faq 축
+    - id: E7
+      type: faq
+      content: "UA의 목표(Goal)와 GA4의 전환 이벤트(Conversion Event)는 어떻게 다른가요?"
+      source: "https://support.google.com/analytics/answer/12028236"
+      year: 2024
+      relevance: [O1]
+    - id: E8
+      type: faq
+      content: "GA4에서 맞춤 이벤트는 몇 개까지 만들 수 있나요? 무제한으로 만들어도 되나요?"
+      source: "https://developers.google.com/analytics/devguides/collection/ga4/reference/events"
+      year: 2024
+      relevance: [O2]
+    - id: E9
+      type: faq
+      content: "이벤트 파라미터와 사용자 속성은 어떤 기준으로 구분해서 쓰나요?"
+      source: "https://support.google.com/analytics/answer/9268042"
+      year: 2024
+      relevance: [O1, O2]
+    - id: E10
+      type: faq
+      content: "GA4 이벤트를 설계한 후 데이터가 보고서에 반영되기까지 얼마나 걸리나요?"
+      source: "https://support.google.com/analytics/answer/9216061"
+      year: 2024
+      relevance: [O3]
+    # counter 축
+    - id: E11
+      type: counter
+      content: "GA4 맞춤 이벤트를 과다 설계하면 보고서 복잡도가 급증함 — 핵심 이벤트 10개 이내로 시작하여 점진적 확장 권장 (Measureschool 2025)"
+      source: "https://measureschool.com/ga4-event-best-practices/"
+      year: 2025
+      relevance: [O2]
+    - id: E12
+      type: counter
+      content: "GA4는 UA 대비 데이터 샘플링 기준이 달라 대용량 트래픽 사이트에서 탐색 보고서 정확도가 낮아질 수 있음 — BigQuery 연동 필요 (Analytics Mania 2024)"
+      source: "https://www.analyticsmania.com/post/ga4-sampling-bigquery/"
+      year: 2024
+      relevance: [O3]
+    # citation 축
+    - id: E13
+      type: citation
+      content: "이벤트 기반 분석은 사용자 여정의 미시적 행동을 포착하여 세션 기반 모델의 한계를 극복한다 — Avinash Kaushik, 디지털 마케팅 분석가 (Occam's Razor 블로그 2024)"
+      source: "https://www.kaushik.net/avinash/event-driven-analytics/"
+      year: 2024
+      relevance: [O1, O3]
+    - id: E14
+      type: citation
+      content: "데이터를 수집하는 것보다 올바른 질문을 설계하는 것이 먼저다 — Google Analytics 공식 문서, 이벤트 설계 원칙 (Google Developers 2024)"
+      source: "https://developers.google.com/analytics/devguides/collection/ga4/tag-guide"
+      year: 2024
+      relevance: [O2]

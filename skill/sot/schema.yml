@@ -1,0 +1,521 @@
+$schema: "http://json-schema.org/draft-07/schema#"
+title: "Lecture SOT (Single Source of Truth)"
+description: "Central state for lecture-design-v2-modular skill. All phases read/write through this schema."
+type: object
+required: [meta, intake, design, research, spine, content, artifacts, validation]
+additionalProperties: false
+
+properties:
+
+  meta:
+    type: object
+    required: [title, status, duration_min]
+    additionalProperties: false
+    properties:
+      title:
+        type: string
+        minLength: 1
+      status:
+        type: string
+        enum:
+          - phase_a_ready
+          - phase_a_complete
+          - phase_b_ready
+          - phase_b_complete
+          - phase_c_ready
+          - phase_c_complete
+          - phase_d_ready
+          - phase_d_complete
+          - phase_e_ready
+          - phase_e_complete
+          - phase_f_ready
+          - phase_f_complete
+          - phase_g_ready
+          - phase_g_complete
+          - phase_h_ready
+          - phase_h_complete
+          - phase_i_ready
+          - phase_i_complete
+          - phase_j_complete
+          - phase_k_complete
+          - phase_l_blocked
+          - phase_l_complete
+      duration_min:
+        type: integer
+        minimum: 30
+      previous_status:
+        type: string
+      branch_status:
+        type: object
+        description: "런타임 분기 상태의 단일 권위 소스. nlm.status·promo.status·promo.cardnews.status는 요약/표시용이며 충돌 시 branch_status가 우선."
+        additionalProperties: false
+        properties:
+          nlm: { type: string, enum: ["skipped", "i_running", "i_complete", "j_running", "j_complete", "error"] }
+          promo: { type: string, enum: ["skipped", "k_running", "k_complete", "l_running", "l_blocked", "l_complete", "error"] }
+      event:
+        type: object
+        additionalProperties: false
+        properties:
+          date: { type: string }
+          place: { type: string }
+          apply_url: { type: string }
+
+  intake:
+    type: object
+    required: [audience, duration, format, constraints, deliverables]
+    additionalProperties: false
+    properties:
+      audience:
+        type: object
+        required: [role, level, count, prior_knowledge, motivation]
+        additionalProperties: false
+        properties:
+          role:
+            type: string
+          level:
+            type: string
+            enum: [beginner, intermediate, advanced, mixed]
+          count:
+            type: integer
+            minimum: 1
+          prior_knowledge:
+            type: string
+          motivation:
+            type: string
+      duration:
+        type: object
+        required: [total_min, sessions]
+        additionalProperties: false
+        properties:
+          total_min:
+            type: integer
+            minimum: 30
+          sessions:
+            type: array
+            items:
+              type: object
+              properties:
+                session_min:
+                  type: integer
+                label:
+                  type: string
+      format:
+        type: string
+        enum: [online, offline, hybrid]
+      constraints:
+        type: array
+        items:
+          type: string
+      deliverables:
+        type: array
+        items:
+          type: string
+      extensions:
+        type: object
+        additionalProperties: false
+        properties:
+          nlm_report: { type: boolean }
+          cardnews: { type: boolean }
+          sns:
+            type: object
+            additionalProperties: false
+            properties:
+              facebook: { type: boolean }
+              instagram: { type: boolean }
+              blog: { type: boolean }
+
+  design:
+    type: object
+    required: [outcomes, assessments, moves]
+    additionalProperties: false
+    properties:
+      outcomes:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          required: [id, statement, bloom, evidence_refs]
+          additionalProperties: false
+          properties:
+            id:
+              type: string
+              pattern: "^O[0-9]+$"
+            statement:
+              type: string
+            bloom:
+              type: string
+              enum: [remember, understand, apply, analyze, evaluate, create]
+            evidence_refs:
+              type: array
+              items:
+                type: string
+      assessments:
+        type: array
+        items:
+          type: object
+          required: [id, type, targets, description]
+          additionalProperties: false
+          properties:
+            id:
+              type: string
+              pattern: "^(A|ACT)[0-9]+$"
+            type:
+              type: string
+            targets:
+              type: array
+              items:
+                type: string
+            description:
+              type: string
+      moves:
+        type: array
+        items:
+          type: object
+          required: [id, type, serves, minutes]
+          additionalProperties: false
+          properties:
+            id:
+              type: string
+              pattern: "^M[0-9]+$"
+            type:
+              type: string
+              enum: [lecture, worked_example, practice, discussion]
+            serves:
+              type: array
+              items:
+                type: string
+            minutes:
+              type: integer
+              minimum: 1
+
+  research:
+    type: object
+    required: [evidence_pack]
+    additionalProperties: false
+    properties:
+      evidence_pack:
+        type: array
+        description: "강의 콘텐츠 설계용 소스 자료 (E-ID, design.outcomes.evidence_refs가 참조). 팩트체크 감사 추적은 research.evidence를 사용."
+        items:
+          type: object
+          required: [id, type, content, source, year, relevance]
+          additionalProperties: false
+          properties:
+            id:
+              type: string
+              pattern: "^E[0-9]+$"
+            type:
+              type: string
+              enum: [stat, case, faq, counter, citation]
+            content:
+              type: string
+            source:
+              type: string
+            year:
+              type: integer
+            relevance:
+              type: array
+              items:
+                type: string
+      axes:
+        type: array
+        items:
+          type: string
+          enum: ["statistics", "cases", "faq", "counterarguments", "citations", "trends", "expert_opinions", "visuals"]
+      evidence:
+        type: array
+        description: "팩트체크 감사 추적 (ev-ID, content.factual_claims.evidence_id가 참조). HR-F1/F2가 verified·source_url을 검사. 콘텐츠 설계 소스는 evidence_pack."
+        items:
+          type: object
+          required: [id, axis, claim, source_url, verified]
+          additionalProperties: false
+          properties:
+            id: { type: string, pattern: "^ev-[0-9]+$" }
+            axis: { type: string, enum: ["statistics", "cases", "faq", "counterarguments", "citations", "trends", "expert_opinions", "visuals"] }
+            claim: { type: string }
+            source_url: { type: string }
+            source_quote: { type: string }
+            reliability: { type: string, enum: ["high", "medium", "low"] }
+            verified: { type: boolean }
+            verification_note: { type: string }
+
+  spine:
+    type: object
+    required: [total_min, blocks]
+    additionalProperties: false
+    properties:
+      total_min:
+        type: integer
+        minimum: 30
+      blocks:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          required: [id, start_min, duration_min, type]
+          additionalProperties: false
+          properties:
+            id:
+              type: string
+              pattern: "^B[0-9]+$"
+            start_min:
+              type: integer
+              minimum: 0
+            duration_min:
+              type: integer
+              minimum: 1
+            type:
+              type: string
+              enum: [opening, body, activity, break, close]
+            slide_slots:
+              type: array
+              items:
+                type: integer
+                minimum: 1
+            activity_ref:
+              type: ["string", "null"]
+            checkpoint:
+              type: ["string", "null"]
+
+  content:
+    type: object
+    required: [glossary, slides, activities]
+    additionalProperties: false
+    properties:
+      glossary:
+        type: array
+        items:
+          type: object
+          required: [term, definition]
+          additionalProperties: false
+          properties:
+            term:
+              type: string
+            definition:
+              type: string
+      slides:
+        type: array
+        items:
+          type: object
+          required: [id, block_ref, outcome_refs, title, body, visuals, script]
+          additionalProperties: false
+          properties:
+            id:
+              type: string
+              pattern: "^S[0-9]+$"
+            block_ref:
+              type: string
+            outcome_refs:
+              type: array
+              items:
+                type: string
+            title:
+              type: string
+            body:
+              type: array
+              maxItems: 7
+              items:
+                type: string
+            visuals:
+              type: array
+              items:
+                type: string
+            script:
+              type: object
+              required: [explain_simple, analogy, fallback_phrase, transition]
+              additionalProperties: false
+              properties:
+                explain_simple:
+                  type: string
+                analogy:
+                  type: string
+                fallback_phrase:
+                  type: string
+                transition:
+                  type: string
+      activities:
+        type: array
+        items:
+          type: object
+          required: [id, block_ref, goal, duration_min, raw_min, materials, steps, contingency]
+          additionalProperties: false
+          properties:
+            id:
+              type: string
+              pattern: "^ACT[0-9]+$"
+            block_ref:
+              type: string
+            goal:
+              type: string
+            duration_min:
+              type: integer
+              minimum: 1
+            raw_min:
+              type: integer
+              minimum: 1
+            materials:
+              type: array
+              items:
+                type: string
+            steps:
+              type: array
+              items:
+                type: string
+            contingency:
+              type: string
+      factual_claims:
+        type: array
+        items:
+          type: object
+          required: [id, text]
+          additionalProperties: false
+          properties:
+            id: { type: string }
+            text: { type: string }
+            evidence_id: { type: ["string", "null"] }
+
+  artifacts:
+    type: object
+    required:
+      - slides_pptx
+      - instructor_docx
+      - handout_docx
+      - worksheet_docx
+      - cuesheet_docx
+      - assignment_docx
+      - qa_guide_docx
+      - prep_guide_docx
+      - generated_at
+    additionalProperties: false
+    properties:
+      slides_pptx:
+        type: string
+      instructor_docx:
+        type: string
+      handout_docx:
+        type: string
+      worksheet_docx:
+        type: string
+      cuesheet_docx:
+        type: string
+      assignment_docx:
+        type: string
+      qa_guide_docx:
+        type: string
+      prep_guide_docx:
+        type: string
+      generated_at:
+        type: string
+        format: date-time
+
+  validation:
+    type: object
+    required: [hard_rules, g2_instructor, g3_learner]
+    additionalProperties: false
+    properties:
+      hard_rules:
+        type: array
+        items:
+          type: object
+          required: [rule_id, name, status]
+          additionalProperties: false
+          properties:
+            rule_id:
+              type: integer
+              minimum: 1
+              maximum: 6
+            name:
+              type: string
+            status:
+              type: string
+              enum: [pass, fail, skip]
+            detail:
+              type: string
+      g2_instructor:
+        type: object
+        required: [issues]
+        additionalProperties: false
+        properties:
+          issues:
+            type: array
+            items:
+              type: object
+              required: [location, description, severity]
+              additionalProperties: false
+              properties:
+                location:
+                  type: string
+                type:
+                  type: string
+                description:
+                  type: string
+                severity:
+                  type: string
+                  enum: [low, medium, high]
+      g3_learner:
+        type: object
+        required: [persona, confusion_points]
+        additionalProperties: false
+        properties:
+          persona:
+            type: string
+          confusion_points:
+            type: array
+            items:
+              type: object
+              required: [location, description, severity]
+              additionalProperties: false
+              properties:
+                location:
+                  type: string
+                type:
+                  type: string
+                description:
+                  type: string
+                severity:
+                  type: string
+                  enum: [low, medium, high]
+
+  nlm:
+    type: object
+    additionalProperties: false
+    properties:
+      notebook_id: { type: string }
+      source_ids: { type: array, items: { type: string } }
+      report:
+        type: object
+        additionalProperties: false
+        properties:
+          artifact_id: { type: string }
+          format: { type: string }
+          local_path: { type: string }
+      status: { type: string }
+
+  promo:
+    type: object
+    additionalProperties: false
+    properties:
+      cardnews:
+        type: object
+        additionalProperties: false
+        properties:
+          slides_path: { type: string }
+          png_paths: { type: array, items: { type: string } }
+          slides:
+            type: array
+            description: "각 카드 슬라이드의 텍스트(HR-F4 날조 스캔 대상). Phase K가 기록."
+            items:
+              type: object
+              additionalProperties: false
+              properties:
+                role: { type: string, enum: ["cover", "problem", "benefit", "structure", "cta"] }
+                text: { type: string }
+          status: { type: string }
+      copy:
+        type: object
+        additionalProperties: false
+        properties:
+          facebook: { type: string }
+          instagram: { type: string }
+          blog: { type: string }
+      status: { type: string }

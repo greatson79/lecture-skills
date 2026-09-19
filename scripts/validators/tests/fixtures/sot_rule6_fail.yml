@@ -1,0 +1,86 @@
+meta:
+  title: "Buffer Violation"
+  status: phase_a_ready
+  duration_min: 30
+
+intake:
+  audience:
+    role: "Dev"
+    level: beginner
+    count: 5
+    prior_knowledge: "None"
+    motivation: "Learn"
+  duration:
+    total_min: 30
+    sessions: []
+  format: offline
+  constraints: []
+  deliverables: []
+
+design:
+  outcomes:
+    - id: O1
+      statement: "Explain X"
+      bloom: understand
+      evidence_refs: []
+  assessments:
+    - id: A1
+      type: quiz
+      targets: [O1]
+      description: "Quiz"
+  moves: []
+
+research:
+  evidence_pack: []
+
+spine:
+  total_min: 30
+  blocks:
+    - id: B1
+      start_min: 0
+      duration_min: 30
+      type: activity
+      activity_ref: ACT1
+
+content:
+  glossary: []
+  slides:
+    - id: S1
+      block_ref: B1
+      outcome_refs: [O1]
+      title: "Slide"
+      body: ["a"]
+      visuals: []
+      script:
+        explain_simple: "s"
+        analogy: "a"
+        fallback_phrase: "f"
+        transition: "t"
+  activities:
+    - id: ACT1
+      block_ref: B1
+      goal: "Practice"
+      duration_min: 10
+      raw_min: 10
+      materials: ["laptop"]
+      steps: ["do it"]
+      contingency: "skip"
+
+artifacts:
+  slides_pptx: ""
+  instructor_docx: ""
+  handout_docx: ""
+  worksheet_docx: ""
+  cuesheet_docx: ""
+  assignment_docx: ""
+  qa_guide_docx: ""
+  prep_guide_docx: ""
+  generated_at: "2026-01-01T00:00:00Z"
+
+validation:
+  hard_rules: []
+  g2_instructor:
+    issues: []
+  g3_learner:
+    persona: "Newbie"
+    confusion_points: []
